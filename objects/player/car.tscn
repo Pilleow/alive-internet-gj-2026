@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://cvl6ps4827b4c" path="res://objects/player/car.gd" id="1_8f6sk"]
 [ext_resource type="Script" uid="uid://c7qv440a5i61j" path="res://objects/player/car_rumble.gd" id="2_cllrk"]
 [ext_resource type="Script" uid="uid://c37uhgpqhkoph" path="res://objects/player/car_input.gd" id="2_hbsy0"]
+[ext_resource type="Script" uid="uid://dh3c6e8rcay05" path="res://objects/player/boxes_left.gd" id="4_x7n0c"]
+[ext_resource type="Script" uid="uid://de4slocpy71j3" path="res://objects/player/arrow.gd" id="5_8gh8t"]
 [ext_resource type="Script" uid="uid://dm3kif8vtgula" path="res://objects/player/engine_sound.gd" id="4_cl8cg"]
 [ext_resource type="Script" uid="uid://bmlkh4nwnn2st" path="res://objects/player/attention_span.gd" id="4_x7n0c"]
 [ext_resource type="Texture2D" uid="uid://nx4w8h457ow3" path="res://assets/sprites/player/skull.png" id="5_8gh8t"]
@@ -103,6 +105,25 @@ zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 11.0
 
+[node name="HUD" type="CanvasLayer" parent="." unique_id=90853244]
+
+[node name="Score" type="Label" parent="HUD" unique_id=58903960]
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 74.0
+offset_bottom = 49.0
+theme_override_font_sizes/font_size = 32
+text = "3/14"
+script = ExtResource("4_x7n0c")
+
+[node name="Arrow" type="Node2D" parent="." unique_id=120369858]
+script = ExtResource("5_8gh8t")
+
+[node name="ColorRect" type="ColorRect" parent="Arrow" unique_id=2109089265]
+offset_left = 69.0
+offset_top = -20.0
+offset_right = 109.0
+offset_bottom = 20.0
 [node name="AttentionSpan" type="CanvasLayer" parent="." unique_id=989233837]
 script = ExtResource("4_x7n0c")
 

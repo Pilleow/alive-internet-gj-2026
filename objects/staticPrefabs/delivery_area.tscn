@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dawfk48n7sng5"]
+
+[ext_resource type="Script" uid="uid://bx3f44f1nek21" path="res://objects/staticPrefabs/delivery_area.gd" id="1_pa1vm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5pcp7"]
+size = Vector2(112, 60)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pa1vm"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5pcp7"]
+bg_color = Color(0.29803923, 0.5686275, 0.43529412, 1)
+
+[node name="Area2D" type="Area2D" unique_id=256333372]
+script = ExtResource("1_pa1vm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1246605435]
+shape = SubResource("RectangleShape2D_5pcp7")
+
+[node name="Timer" type="Timer" parent="." unique_id=188971977]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=213838791]
+offset_left = -56.0
+offset_top = -30.0
+offset_right = 56.0
+offset_bottom = 30.0
+color = Color(0.54509807, 0.8509804, 0.3647059, 0.33333334)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=600464697]
+custom_minimum_size = Vector2(110.68, 0)
+offset_left = -56.0
+offset_top = -74.0
+offset_right = 54.68
+offset_bottom = -53.0
+theme_override_styles/background = SubResource("StyleBoxFlat_pa1vm")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5pcp7")
+show_percentage = false
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
