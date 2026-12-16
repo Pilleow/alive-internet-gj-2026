@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://b0i0ljvsm37ho"]
+
+[ext_resource type="Script" uid="uid://cgesqw5joxnjk" path="res://levels/level.gd" id="1_level"]
+[ext_resource type="Script" uid="uid://w4fqf72o7s83" path="res://levels/example_level_ui.gd" id="2_ui"]
+
+[node name="ExampleLevel" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ExampleLevelUI" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_ui")
+
+[node name="Center" type="CenterContainer" parent="UI/ExampleLevelUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/ExampleLevelUI/Center"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/ExampleLevelUI/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Example Level"
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="UI/ExampleLevelUI/Center/VBox"]
+layout_mode = 2
+text = "Core only. Your game goes here.
+Esc / Start pauses."
+horizontal_alignment = 1
+
+[node name="CompleteButton" type="Button" parent="UI/ExampleLevelUI/Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Complete Level"
+
+[node name="FailButton" type="Button" parent="UI/ExampleLevelUI/Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Fail Level"

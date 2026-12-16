@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cbel8j3ydq82e"]
+
+[ext_resource type="Script" uid="uid://cl0jab2ijguem" path="res://core/input_hints.gd" id="1_s6w64"]
+[ext_resource type="Texture2D" uid="uid://ddld2n1qij5jl" path="res://assets/ui/crosshair.png" id="2_tmv4y"]
+
+[node name="InputHints" type="Node" unique_id=1536845337]
+script = ExtResource("1_s6w64")
+crosshair = ExtResource("2_tmv4y")

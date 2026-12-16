@@ -1,0 +1,31 @@
+extends Control
+## menu glowne: play, settings, quit
+
+@export var music: AudioStream
+
+@onready var _menu: Control = %Menu
+@onready var _play_button: Button = %PlayButton
+@onready var _settings_button: Button = %SettingsButton
+@onready var _quit_button: Button = %QuitButton
+@onready var _settings: SettingsMenu = %SettingsMenu
+
+
+func _ready() -> void:
+	# w przegladarce quit nic nie robi, wiec go nie ma
+	_quit_button.visible = not OS.has_feature("web")
+	_play_button.pressed.connect(Game.start_game)
+	_settings_button.pressed.connect(_open_settings)
+	_quit_button.pressed.connect(get_tree().quit)
+	_settings.closed.connect(_on_settings_closed)
+	Audio.play_music(music)
+	UiHelpers.setup_menu(self, _play_button)
+
+
+func _open_settings() -> void:
+	_menu.hide()
+	_settings.open()
+
+
+func _on_settings_closed() -> void:
+	_menu.show()
+	_settings_button.grab_focus()
