@@ -16,3 +16,9 @@ signal level_completed
 ## strength to max przesuniecie w pikselach
 @warning_ignore("unused_signal")
 signal shake_requested(strength: float)
+
+@warning_ignore("unused_signal")
+signal police_penalizes_player
+
+@warning_ignore("unused_signal")
+signal camera_sees_player

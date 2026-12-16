@@ -1,3 +1,4 @@
+class_name Phone
 extends CanvasLayer
 
 enum STATES {
@@ -38,7 +39,16 @@ func _ready() -> void:
 	_load_video(next_reel)
 	current_reel.play()
 	_set_paused(phone_state == STATES.HIDDEN)
+	Events.camera_sees_player.connect(check_penalty)
 
+func check_penalty():
+	if phone_state == STATES.SHOWN:
+		for cam in get_tree().get_nodes_in_group("policeCamera"):
+			if cam.sees_player:
+				cam.play_sound()
+				Events.police_penalizes_player.emit()
+				hide_phone()
+				break
 
 func _physics_process(delta: float) -> void:
 	hand.rotation_degrees = sin(Time.get_ticks_msec() / 600.0) / 7.0
@@ -51,6 +61,8 @@ func _physics_process(delta: float) -> void:
 			d *= -1
 		frame.rotation_degrees = -d * rotation_on_hidden + state_decr
 		transition_time += delta
+		if transition_time > 1.0:
+			check_penalty()
 
 	if scroll_time <= 1.0:
 		scroll_time += delta / scroll_speed
