@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ivw0vyf0t4d8" path="res://objects/player/car.tscn" id="2_bt44k"]
 [ext_resource type="PackedScene" uid="uid://c6fvf7vox5mqm" path="res://objects/staticPrefabs/wall.tscn" id="3_bt44k"]
 [ext_resource type="PackedScene" uid="uid://dawfk48n7sng5" path="res://objects/staticPrefabs/delivery_area.tscn" id="4_kx6l7"]
+[ext_resource type="PackedScene" uid="uid://2sfwnjif0ul4" path="res://objects/policeCamera/police_camera.tscn" id="5_n46q3"]
 
 [node name="ExampleLevel" type="Node2D" unique_id=1114048198]
 script = ExtResource("1_jirdo")
@@ -190,3 +191,9 @@ position = Vector2(1278, 411)
 
 [node name="DeliveryArea6" parent="." unique_id=1025469808 groups=["deliveryArea"] instance=ExtResource("4_kx6l7")]
 position = Vector2(1232, 166)
+[node name="Node2D" type="Node2D" parent="." unique_id=734005351]
+position = Vector2(0, 3)
+
+[node name="PoliceCamera" parent="." unique_id=1206527984 instance=ExtResource("5_n46q3")]
+position = Vector2(133, -308)
+rotation = 0.7853982

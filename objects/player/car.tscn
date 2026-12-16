@@ -5,18 +5,81 @@
 [ext_resource type="Script" uid="uid://c37uhgpqhkoph" path="res://objects/player/car_input.gd" id="2_hbsy0"]
 [ext_resource type="Script" uid="uid://dh3c6e8rcay05" path="res://objects/player/boxes_left.gd" id="4_x7n0c"]
 [ext_resource type="Script" uid="uid://de4slocpy71j3" path="res://objects/player/arrow.gd" id="5_8gh8t"]
+[ext_resource type="Script" uid="uid://dm3kif8vtgula" path="res://objects/player/engine_sound.gd" id="4_cl8cg"]
+[ext_resource type="Script" uid="uid://bmlkh4nwnn2st" path="res://objects/player/attention_span.gd" id="4_x7n0c"]
+[ext_resource type="Texture2D" uid="uid://nx4w8h457ow3" path="res://assets/sprites/player/skull.png" id="5_8gh8t"]
+[ext_resource type="PackedScene" uid="uid://u8gmnrvebkap" path="res://objects/phone/phone.tscn" id="7_1snei"]
+[ext_resource type="Script" uid="uid://bp2qs1ku2blab" path="res://objects/player/police_penalty.gd" id="8_c2d64"]
+[ext_resource type="Texture2D" uid="uid://bnd8cj41vaqxi" path="res://assets/sprites/policeCamera/camera_none.png" id="8_qlmiy"]
+[ext_resource type="Texture2D" uid="uid://rahb6ntmhhpu" path="res://assets/sprites/policeCamera/camera.png" id="9_5ijdb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hbit0"]
 size = Vector2(20, 42)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x7n0c"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gh8t"]
+bg_color = Color(1, 0.5255, 0.26999998, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cl8cg"]
+atlas = ExtResource("5_8gh8t")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1snei"]
+atlas = ExtResource("5_8gh8t")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qlmiy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cl8cg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1snei")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.5
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ijdb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_qlmiy")
+}],
+"loop": true,
+"name": &"off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_5ijdb")
+}],
+"loop": true,
+"name": &"on",
+"speed": 5.0
+}]
+
 [node name="Car" type="CharacterBody2D" unique_id=187657220 groups=["player"]]
 script = ExtResource("1_8f6sk")
+grip = 8.0
 
 [node name="CarInput" type="Node" parent="." unique_id=195117862]
 script = ExtResource("2_hbsy0")
 
 [node name="CarRumble" type="Node" parent="." unique_id=1721018979]
 script = ExtResource("2_cllrk")
+
+[node name="EngineSound" type="AudioStreamPlayer" parent="." unique_id=964387872]
+script = ExtResource("4_cl8cg")
+cylinders = 6
+gear_speeds = Array[float]([0.4, 0.65, 0.8, 1.0])
+loudness = 0.1
+load_cutoff = 1000.0
+clatter = 0.5
 
 [node name="Collider" type="CollisionShape2D" parent="." unique_id=1755089708]
 rotation = 1.5707964
@@ -38,7 +101,7 @@ offset_right = 19.0
 color = Color(0.78849995, 0.79472494, 0.83, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=497754533]
-zoom = Vector2(0.7, 0.7)
+zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 11.0
 
@@ -61,3 +124,61 @@ offset_left = 69.0
 offset_top = -20.0
 offset_right = 109.0
 offset_bottom = 20.0
+[node name="AttentionSpan" type="CanvasLayer" parent="." unique_id=989233837]
+script = ExtResource("4_x7n0c")
+
+[node name="ProgressBar" type="ProgressBar" parent="AttentionSpan" unique_id=1708544111]
+custom_minimum_size = Vector2(1000, 25)
+offset_left = 460.0
+offset_top = 1020.0
+offset_right = 1460.0
+offset_bottom = 1050.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/background = SubResource("StyleBoxFlat_x7n0c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8gh8t")
+value = 90.0
+
+[node name="skullBehind2" type="ColorRect" parent="AttentionSpan" unique_id=1021333584]
+offset_left = 466.0
+offset_top = 1049.0
+offset_right = 498.0
+offset_bottom = 1063.0
+color = Color(0, 0, 0, 1)
+
+[node name="skullBehind" type="ColorRect" parent="AttentionSpan" unique_id=1275795425]
+offset_left = 460.0
+offset_top = 1041.0
+offset_right = 506.0
+offset_bottom = 1054.0
+color = Color(0, 0, 0, 1)
+
+[node name="skull" type="AnimatedSprite2D" parent="AttentionSpan" unique_id=562151554]
+position = Vector2(482, 1035)
+scale = Vector2(1.0420907, 0.68359053)
+sprite_frames = SubResource("SpriteFrames_qlmiy")
+autoplay = "default"
+frame_progress = 0.24412481
+
+[node name="Phone" parent="." unique_id=179658203 instance=ExtResource("7_1snei")]
+
+[node name="PolicePenalty" type="CanvasLayer" parent="." unique_id=1265460212]
+script = ExtResource("8_c2d64")
+
+[node name="Star1" type="AnimatedSprite2D" parent="PolicePenalty" unique_id=681460423]
+position = Vector2(1622.375, 72)
+scale = Vector2(0.1850584, 0.1850584)
+sprite_frames = SubResource("SpriteFrames_5ijdb")
+animation = &"off"
+
+[node name="Star2" type="AnimatedSprite2D" parent="PolicePenalty" unique_id=1775913025]
+position = Vector2(1732.375, 72)
+scale = Vector2(0.1850584, 0.1850584)
+sprite_frames = SubResource("SpriteFrames_5ijdb")
+animation = &"off"
+
+[node name="Star3" type="AnimatedSprite2D" parent="PolicePenalty" unique_id=101427757]
+position = Vector2(1842.375, 72)
+scale = Vector2(0.1850584, 0.1850584)
+sprite_frames = SubResource("SpriteFrames_5ijdb")
+animation = &"off"

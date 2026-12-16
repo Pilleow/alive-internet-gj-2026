@@ -18,4 +18,7 @@ signal level_completed
 signal shake_requested(strength: float)
 
 @warning_ignore("unused_signal")
-signal delivery_completed
+signal police_penalizes_player
+
+@warning_ignore("unused_signal")
+signal camera_sees_player

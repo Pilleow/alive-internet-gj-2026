@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ck1alh78jhcf3" path="res://ui/lose_screen/lose_screen.gd" id="1_script"]
 
-[node name="LoseScreen" type="Control"]
+[node name="LoseScreen" type="Control" unique_id=468073911]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=196188085]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=1883706125]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,26 +28,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Menu" type="PanelContainer" parent="Center"]
+[node name="Menu" type="PanelContainer" parent="Center" unique_id=1896690645]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="Center/Menu"]
+[node name="VBox" type="VBoxContainer" parent="Center/Menu" unique_id=433854764]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Center/Menu/VBox"]
+[node name="Title" type="Label" parent="Center/Menu/VBox" unique_id=632769331]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Game Over"
 horizontal_alignment = 1
 
-[node name="RetryButton" type="Button" parent="Center/Menu/VBox"]
+[node name="RetryButton" type="Button" parent="Center/Menu/VBox" unique_id=1175625056]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 text = "Retry"
 
-[node name="MainMenuButton" type="Button" parent="Center/Menu/VBox"]
+[node name="MainMenuButton" type="Button" parent="Center/Menu/VBox" unique_id=1732278830]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
