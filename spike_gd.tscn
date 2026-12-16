@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bwqm1gkgov8s"]
+
+[ext_resource type="Script" uid="uid://cwjf87tttk842" path="res://spike.gd" id="1_a4e8l"]
+[ext_resource type="Texture2D" uid="uid://dx05i5tmb8d8r" path="res://assets/sprites/spike.png" id="2_c1dnh"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_17cce"]
+height = 64.0
+
+[node name="spike" type="Area2D" unique_id=653250612]
+script = ExtResource("1_a4e8l")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=966124613]
+shape = SubResource("CapsuleShape2D_17cce")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1372201416]
+position = Vector2(-1.1563301e-05, -3.33786e-06)
+scale = Vector2(0.11035147, 0.2226563)
+texture = ExtResource("2_c1dnh")

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://vy23j6t5kb7h"]
+
+[ext_resource type="PackedScene" path="res://spike_gd.tscn" id="1_3ovyc"]
+[ext_resource type="Script" uid="uid://chgcrde2p4pkh" path="res://objects/gd/geometry_dash_level_1.gd" id="1_b4l0q"]
+[ext_resource type="PackedScene" uid="uid://p83w4swlcdlx" path="res://Player_gd.tscn" id="2_b4l0q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ovyc"]
+size = Vector2(3545, 26)
+
+[node name="Node2D" type="Node2D" unique_id=105774755]
+script = ExtResource("1_b4l0q")
+
+[node name="spike" parent="." unique_id=653250612 instance=ExtResource("1_3ovyc")]
+position = Vector2(720, 328)
+
+[node name="spike2" parent="." unique_id=1603496318 instance=ExtResource("1_3ovyc")]
+position = Vector2(1416, 320)
+
+[node name="spike7" parent="." unique_id=1517549997 instance=ExtResource("1_3ovyc")]
+position = Vector2(1440, 320)
+
+[node name="spike8" parent="." unique_id=713350114 instance=ExtResource("1_3ovyc")]
+position = Vector2(1464, 320)
+
+[node name="spike9" parent="." unique_id=1981279426 instance=ExtResource("1_3ovyc")]
+position = Vector2(1768, 320)
+
+[node name="spike3" parent="." unique_id=1486779659 instance=ExtResource("1_3ovyc")]
+position = Vector2(1096, 320)
+
+[node name="spike4" parent="." unique_id=1872857422 instance=ExtResource("1_3ovyc")]
+position = Vector2(1064, 320)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=186778259]
+position = Vector2(280, 272)
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=1888285216]
+offset_left = -288.0
+offset_top = 80.0
+offset_right = 3256.0
+offset_bottom = 120.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1193165298]
+position = Vector2(1491.5, 93)
+shape = SubResource("RectangleShape2D_3ovyc")
+
+[node name="spike5" parent="." unique_id=1553887916 instance=ExtResource("1_3ovyc")]
+position = Vector2(2208, 664)
+
+[node name="spike6" parent="." unique_id=1226535277 instance=ExtResource("1_3ovyc")]
+position = Vector2(2184, 664)
+
+[node name="PlayerGds" parent="." unique_id=844097421 instance=ExtResource("2_b4l0q")]
+position = Vector2(280, 272)
