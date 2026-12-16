@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://u8gmnrvebkap"]
 
-[ext_resource type="Texture2D" uid="uid://c7i7wp2bl11w5" path="res://assets/sprites/phone/gotham.jpeg" id="1_5eqgk"]
 [ext_resource type="Texture2D" uid="uid://cowcmsknf6q7a" path="res://assets/sprites/phone/phone.png" id="1_5olo0"]
 [ext_resource type="Script" uid="uid://dgqnv1nl22p77" path="res://objects/phone/phone.gd" id="1_bhkrj"]
 [ext_resource type="Texture2D" uid="uid://bbw227v72o6ue" path="res://assets/sprites/phone/phone_mask.png" id="3_v606w"]
@@ -28,12 +27,20 @@ offset = Vector2(-2105.4097, -544.2396)
 [node name="reels" type="Node2D" parent="Hand/Frame/screenMask" unique_id=1083537260]
 scale = Vector2(1.0000001, 1.0000001)
 
-[node name="reel1" type="Sprite2D" parent="Hand/Frame/screenMask/reels" unique_id=1524217346]
-position = Vector2(-2224.8494, -616.8499)
+[node name="reel1" type="VideoStreamPlayer" parent="Hand/Frame/screenMask/reels" unique_id=1409450383]
+custom_minimum_size = Vector2(271.28, 589.1)
+offset_left = -2384.8496
+offset_top = -956.8499
+offset_right = -2141.8496
+offset_bottom = -424.8499
 scale = Vector2(1.1499996, 1.1499996)
-texture = ExtResource("1_5eqgk")
+expand = true
 
-[node name="reel2" type="Sprite2D" parent="Hand/Frame/screenMask/reels" unique_id=1004957116]
-position = Vector2(-2224.8499, 69.69995)
+[node name="reel2" type="VideoStreamPlayer" parent="Hand/Frame/screenMask/reels" unique_id=1336288834]
+custom_minimum_size = Vector2(271.28, 589.1)
+offset_left = -2384.8496
+offset_top = -274.34998
+offset_right = -2113.5696
+offset_bottom = 314.75
 scale = Vector2(1.1499996, 1.1499996)
-texture = ExtResource("1_5eqgk")
+expand = true
