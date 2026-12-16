@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bixofj62ri0lp" path="res://ui/win_screen/win_screen.tscn" id="3_win"]
 [ext_resource type="PackedScene" uid="uid://cydatjb5nlfxc" path="res://ui/pause_menu/pause_menu.tscn" id="5_pause"]
 [ext_resource type="PackedScene" uid="uid://bjmf37tqldqly" path="res://ui/lose_screen/lose_screen.tscn" id="6_lose"]
-[ext_resource type="PackedScene" uid="uid://b0i0ljvsm37ho" path="res://levels/example_level.tscn" id="7_example_level"]
+[ext_resource type="PackedScene" uid="uid://b0i0ljvsm37ho" path="res://levels/level_1.tscn" id="7_example_level"]
 [ext_resource type="PackedScene" uid="uid://dvydfsvitwkc1" path="res://ui/transition/transition.tscn" id="8_transition"]
 
 [node name="Game" type="Node" unique_id=601144277]
@@ -19,6 +19,7 @@ win_scene = ExtResource("3_win")
 layer = 10
 
 [node name="HudSlot" type="Control" parent="UI" unique_id=401358774]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

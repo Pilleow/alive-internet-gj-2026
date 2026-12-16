@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://b0i0ljvsm37ho"]
+
+[ext_resource type="Script" uid="uid://db1h7tdgfaxj" path="res://levels/level.gd" id="1_jirdo"]
+[ext_resource type="PackedScene" uid="uid://ivw0vyf0t4d8" path="res://objects/player/car.tscn" id="2_bt44k"]
+[ext_resource type="PackedScene" uid="uid://c6fvf7vox5mqm" path="res://objects/staticPrefabs/wall.tscn" id="3_bt44k"]
+
+[node name="ExampleLevel" type="Node2D" unique_id=1114048198]
+script = ExtResource("1_jirdo")
+
+[node name="Car" parent="." unique_id=187657220 instance=ExtResource("2_bt44k")]
+position = Vector2(1050, 141)
+
+[node name="Cross" type="Node2D" parent="." unique_id=85103192]
+
+[node name="Wall" parent="Cross" unique_id=1568387038 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Cross" unique_id=1936087534 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Cross" unique_id=769312486 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Cross" unique_id=59014836 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="Cross2" type="Node2D" parent="." unique_id=1725694154]
+position = Vector2(0, -1400)
+
+[node name="Wall" parent="Cross2" unique_id=1650546420 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Cross2" unique_id=1263837007 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Cross2" unique_id=1578440313 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Cross2" unique_id=1813166715 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="Cross3" type="Node2D" parent="." unique_id=43722878]
+position = Vector2(1400, 0)
+
+[node name="Wall" parent="Cross3" unique_id=498315622 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Cross3" unique_id=207213209 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Cross4" type="Node2D" parent="." unique_id=973604557]
+position = Vector2(1400, -1400)
+
+[node name="Wall" parent="Cross4" unique_id=11328633 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Cross4" unique_id=288043548 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Cross4" unique_id=2120175906 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Cross4" unique_id=441553543 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="Cross5" type="Node2D" parent="." unique_id=500652473]
+position = Vector2(2800, 0)
+
+[node name="Wall" parent="Cross5" unique_id=858601764 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Cross5" unique_id=1786688527 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Cross5" unique_id=1067362798 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Cross5" unique_id=1196536488 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="Cross7" type="Node2D" parent="." unique_id=1820179144]
+position = Vector2(0, 1400)
+
+[node name="Wall" parent="Cross7" unique_id=1788938290 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Cross7" unique_id=913573263 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Cross7" unique_id=101062184 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Cross7" unique_id=852911619 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="Cross8" type="Node2D" parent="." unique_id=1225762737]
+position = Vector2(1400, 1400)
+
+[node name="Wall" parent="Cross8" unique_id=1779306956 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Cross8" unique_id=40724789 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Cross8" unique_id=1919204735 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Cross8" unique_id=909617977 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="Cross9" type="Node2D" parent="." unique_id=1135387635]
+position = Vector2(2800, 1400)
+
+[node name="Wall" parent="Cross9" unique_id=1006177278 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Cross9" unique_id=660074869 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Cross9" unique_id=1665804974 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Cross9" unique_id=2090290628 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="Cross6" type="Node2D" parent="." unique_id=998587488]
+position = Vector2(2800, -1400)
+
+[node name="Wall" parent="Cross6" unique_id=826780630 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Cross6" unique_id=617060888 instance=ExtResource("3_bt44k")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Cross6" unique_id=1269596127 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Cross6" unique_id=566824827 instance=ExtResource("3_bt44k")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)

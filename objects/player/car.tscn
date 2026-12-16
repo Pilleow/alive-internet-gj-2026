@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://ivw0vyf0t4d8"]
+
+[ext_resource type="Script" uid="uid://cvl6ps4827b4c" path="res://objects/player/car.gd" id="1_8f6sk"]
+[ext_resource type="Script" uid="uid://c7qv440a5i61j" path="res://objects/player/car_rumble.gd" id="2_cllrk"]
+[ext_resource type="Script" uid="uid://c37uhgpqhkoph" path="res://objects/player/car_input.gd" id="2_hbsy0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hbit0"]
+size = Vector2(20, 42)
+
+[node name="Car" type="CharacterBody2D" unique_id=187657220]
+script = ExtResource("1_8f6sk")
+
+[node name="CarInput" type="Node" parent="." unique_id=195117862]
+script = ExtResource("2_hbsy0")
+
+[node name="CarRumble" type="Node" parent="." unique_id=1721018979]
+script = ExtResource("2_cllrk")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1755089708]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_hbit0")
+
+[node name="KolorBagaznik" type="ColorRect" parent="." unique_id=532144755]
+offset_left = 13.0
+offset_top = -11.0
+offset_right = 35.0
+offset_bottom = 23.0
+rotation = 1.5707964
+color = Color(0.89, 0.23139998, 0.23139998, 1)
+
+[node name="KolorFront" type="ColorRect" parent="KolorBagaznik" unique_id=41080116]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -8.0
+offset_right = 19.0
+color = Color(0.78849995, 0.79472494, 0.83, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=497754533]
+zoom = Vector2(0.7, 0.7)
+position_smoothing_enabled = true
+position_smoothing_speed = 11.0
