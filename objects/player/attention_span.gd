@@ -4,9 +4,13 @@ extends CanvasLayer
 
 @onready var pbar = $ProgressBar
 
+var target_value := 100.0
+
 func _ready():
-	pbar.value = AttentionSpan.value
+	target_value = AttentionSpan.value
+	pbar.value = move_toward(pbar.value, target_value, 0.5)
 
 func _physics_process(delta: float):
 	AttentionSpan.substract(delta * decay)
-	pbar.value = AttentionSpan.value
+	target_value = AttentionSpan.value
+	pbar.value = move_toward(pbar.value, target_value, abs(pbar.value - target_value) / 10)

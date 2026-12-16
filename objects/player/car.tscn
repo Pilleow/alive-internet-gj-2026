@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c7qv440a5i61j" path="res://objects/player/car_rumble.gd" id="2_cllrk"]
 [ext_resource type="Script" uid="uid://c37uhgpqhkoph" path="res://objects/player/car_input.gd" id="2_hbsy0"]
 [ext_resource type="Script" uid="uid://bmlkh4nwnn2st" path="res://objects/player/attention_span.gd" id="4_x7n0c"]
+[ext_resource type="Texture2D" uid="uid://nx4w8h457ow3" path="res://assets/sprites/player/skull.png" id="5_8gh8t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hbit0"]
 size = Vector2(20, 42)
@@ -13,6 +14,28 @@ bg_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gh8t"]
 bg_color = Color(1, 0.5255, 0.26999998, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cl8cg"]
+atlas = ExtResource("5_8gh8t")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1snei"]
+atlas = ExtResource("5_8gh8t")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qlmiy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cl8cg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1snei")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.5
+}]
 
 [node name="Car" type="CharacterBody2D" unique_id=187657220]
 script = ExtResource("1_8f6sk")
@@ -61,3 +84,24 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/background = SubResource("StyleBoxFlat_x7n0c")
 theme_override_styles/fill = SubResource("StyleBoxFlat_8gh8t")
 value = 90.0
+
+[node name="skullBehind2" type="ColorRect" parent="AttentionSpan" unique_id=1021333584]
+offset_left = 466.0
+offset_top = 1049.0
+offset_right = 498.0
+offset_bottom = 1063.0
+color = Color(0, 0, 0, 1)
+
+[node name="skullBehind" type="ColorRect" parent="AttentionSpan" unique_id=1275795425]
+offset_left = 460.0
+offset_top = 1041.0
+offset_right = 506.0
+offset_bottom = 1054.0
+color = Color(0, 0, 0, 1)
+
+[node name="skull" type="AnimatedSprite2D" parent="AttentionSpan" unique_id=562151554]
+position = Vector2(482, 1035)
+scale = Vector2(1.0420907, 0.68359053)
+sprite_frames = SubResource("SpriteFrames_qlmiy")
+autoplay = "default"
+frame_progress = 0.24412481
