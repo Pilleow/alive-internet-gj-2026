@@ -6,6 +6,10 @@
 [ext_resource type="Script" uid="uid://dm3kif8vtgula" path="res://objects/player/engine_sound.gd" id="4_cl8cg"]
 [ext_resource type="Script" uid="uid://bmlkh4nwnn2st" path="res://objects/player/attention_span.gd" id="4_x7n0c"]
 [ext_resource type="Texture2D" uid="uid://nx4w8h457ow3" path="res://assets/sprites/player/skull.png" id="5_8gh8t"]
+[ext_resource type="PackedScene" uid="uid://u8gmnrvebkap" path="res://objects/phone/phone.tscn" id="7_1snei"]
+[ext_resource type="Script" uid="uid://bp2qs1ku2blab" path="res://objects/player/police_penalty.gd" id="8_c2d64"]
+[ext_resource type="Texture2D" uid="uid://bnd8cj41vaqxi" path="res://assets/sprites/policeCamera/camera_none.png" id="8_qlmiy"]
+[ext_resource type="Texture2D" uid="uid://rahb6ntmhhpu" path="res://assets/sprites/policeCamera/camera.png" id="9_5ijdb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hbit0"]
 size = Vector2(20, 42)
@@ -38,8 +42,28 @@ animations = [{
 "speed": 1.5
 }]
 
-[node name="Car" type="CharacterBody2D" unique_id=187657220]
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ijdb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_qlmiy")
+}],
+"loop": true,
+"name": &"off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_5ijdb")
+}],
+"loop": true,
+"name": &"on",
+"speed": 5.0
+}]
+
+[node name="Car" type="CharacterBody2D" unique_id=187657220 groups=["player"]]
 script = ExtResource("1_8f6sk")
+grip = 8.0
 
 [node name="CarInput" type="Node" parent="." unique_id=195117862]
 script = ExtResource("2_hbsy0")
@@ -114,3 +138,26 @@ scale = Vector2(1.0420907, 0.68359053)
 sprite_frames = SubResource("SpriteFrames_qlmiy")
 autoplay = "default"
 frame_progress = 0.24412481
+
+[node name="Phone" parent="." unique_id=179658203 instance=ExtResource("7_1snei")]
+
+[node name="PolicePenalty" type="CanvasLayer" parent="." unique_id=1265460212]
+script = ExtResource("8_c2d64")
+
+[node name="Star1" type="AnimatedSprite2D" parent="PolicePenalty" unique_id=681460423]
+position = Vector2(1622.375, 72)
+scale = Vector2(0.1850584, 0.1850584)
+sprite_frames = SubResource("SpriteFrames_5ijdb")
+animation = &"off"
+
+[node name="Star2" type="AnimatedSprite2D" parent="PolicePenalty" unique_id=1775913025]
+position = Vector2(1732.375, 72)
+scale = Vector2(0.1850584, 0.1850584)
+sprite_frames = SubResource("SpriteFrames_5ijdb")
+animation = &"off"
+
+[node name="Star3" type="AnimatedSprite2D" parent="PolicePenalty" unique_id=101427757]
+position = Vector2(1842.375, 72)
+scale = Vector2(0.1850584, 0.1850584)
+sprite_frames = SubResource("SpriteFrames_5ijdb")
+animation = &"off"
