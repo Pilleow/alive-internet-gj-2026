@@ -28,6 +28,7 @@ var last_path := ""
 
 
 func _ready() -> void:
+	show()
 	reel_paths = _find_reels()
 	if reel_paths.is_empty():
 		push_warning("Brak plików .ogv w " + REELS_DIR)

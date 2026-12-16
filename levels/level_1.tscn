@@ -177,3 +177,4 @@ scale = Vector2(5, 5)
 position = Vector2(0, 3)
 
 [node name="Phone" parent="." unique_id=54363176 instance=ExtResource("4_kx6l7")]
+visible = false
