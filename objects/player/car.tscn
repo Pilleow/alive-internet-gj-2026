@@ -3,15 +3,17 @@
 [ext_resource type="Script" uid="uid://cvl6ps4827b4c" path="res://objects/player/car.gd" id="1_8f6sk"]
 [ext_resource type="Script" uid="uid://c7qv440a5i61j" path="res://objects/player/car_rumble.gd" id="2_cllrk"]
 [ext_resource type="Script" uid="uid://c37uhgpqhkoph" path="res://objects/player/car_input.gd" id="2_hbsy0"]
-[ext_resource type="Script" uid="uid://dh3c6e8rcay05" path="res://objects/player/boxes_left.gd" id="4_x7n0c"]
-[ext_resource type="Script" uid="uid://de4slocpy71j3" path="res://objects/player/arrow.gd" id="5_8gh8t"]
 [ext_resource type="Script" uid="uid://dm3kif8vtgula" path="res://objects/player/engine_sound.gd" id="4_cl8cg"]
 [ext_resource type="Script" uid="uid://bmlkh4nwnn2st" path="res://objects/player/attention_span.gd" id="4_x7n0c"]
 [ext_resource type="Texture2D" uid="uid://nx4w8h457ow3" path="res://assets/sprites/player/skull.png" id="5_8gh8t"]
+[ext_resource type="Script" path="res://objects/player/boxes_left.gd" id="5_lxu68"]
+[ext_resource type="Texture2D" uid="uid://byuec7tcg7w5e" path="res://assets/ui/arrow.png" id="6_6oktv"]
+[ext_resource type="Script" uid="uid://de4slocpy71j3" path="res://objects/player/arrow.gd" id="6_qdeuk"]
 [ext_resource type="PackedScene" uid="uid://u8gmnrvebkap" path="res://objects/phone/phone.tscn" id="7_1snei"]
 [ext_resource type="Script" uid="uid://bp2qs1ku2blab" path="res://objects/player/police_penalty.gd" id="8_c2d64"]
 [ext_resource type="Texture2D" uid="uid://bnd8cj41vaqxi" path="res://assets/sprites/policeCamera/camera_none.png" id="8_qlmiy"]
 [ext_resource type="Texture2D" uid="uid://rahb6ntmhhpu" path="res://assets/sprites/policeCamera/camera.png" id="9_5ijdb"]
+[ext_resource type="Script" uid="uid://cng50tb8aax2v" path="res://objects/player/screen_blur.gd" id="13_53a3t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hbit0"]
 size = Vector2(20, 42)
@@ -63,6 +65,35 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Shader" id="Shader_53a3t"]
+code = "shader_type canvas_item;
+
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
+uniform float blur_amount : hint_range(0.0, 6.0) = 0.0;
+uniform float darkness : hint_range(0.0, 1.0) = 0.0;
+uniform float edge_darkness : hint_range(0.0, 1.0) = 0.6;
+
+void fragment() {
+	vec2 offset = SCREEN_PIXEL_SIZE * exp2(blur_amount);
+	vec4 color = vec4(0.0);
+	for (int x = -1; x <= 1; x++) {
+		for (int y = -1; y <= 1; y++) {
+			color += textureLod(screen_texture, SCREEN_UV + vec2(float(x), float(y)) * offset, blur_amount);
+		}
+	}
+	color /= 9.0;
+
+	float edge = clamp(distance(SCREEN_UV, vec2(0.5)) * 1.4, 0.0, 1.0);
+	float shade = darkness * mix(1.0 - edge_darkness, 1.0, edge);
+	COLOR = vec4(color.rgb * (1.0 - shade), 1.0);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ldgbs"]
+shader = SubResource("Shader_53a3t")
+shader_parameter/blur_amount = 0.0
+shader_parameter/darkness = 0.0
+shader_parameter/edge_darkness = 0.6
+
 [node name="Car" type="CharacterBody2D" unique_id=187657220 groups=["player"]]
 script = ExtResource("1_8f6sk")
 grip = 8.0
@@ -77,7 +108,7 @@ script = ExtResource("2_cllrk")
 script = ExtResource("4_cl8cg")
 cylinders = 6
 gear_speeds = Array[float]([0.4, 0.65, 0.8, 1.0])
-loudness = 0.1
+loudness = 0.2
 load_cutoff = 1000.0
 clatter = 0.5
 
@@ -105,25 +136,25 @@ zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 11.0
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=90853244]
+[node name="BoxesDelivered" type="CanvasLayer" parent="." unique_id=90853244]
 
-[node name="Score" type="Label" parent="HUD" unique_id=58903960]
-offset_left = 15.0
-offset_top = 10.0
-offset_right = 74.0
-offset_bottom = 49.0
-theme_override_font_sizes/font_size = 32
+[node name="Score" type="Label" parent="BoxesDelivered" unique_id=58903960]
+offset_left = 42.0
+offset_top = 21.0
+offset_right = 194.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 72
 text = "3/14"
-script = ExtResource("4_x7n0c")
+script = ExtResource("5_lxu68")
 
 [node name="Arrow" type="Node2D" parent="." unique_id=120369858]
-script = ExtResource("5_8gh8t")
+script = ExtResource("6_qdeuk")
 
-[node name="ColorRect" type="ColorRect" parent="Arrow" unique_id=2109089265]
-offset_left = 69.0
-offset_top = -20.0
-offset_right = 109.0
-offset_bottom = 20.0
+[node name="Sprite2D" type="Sprite2D" parent="Arrow" unique_id=2053243886]
+position = Vector2(121, 0)
+scale = Vector2(0.006841587, 0.006841587)
+texture = ExtResource("6_6oktv")
+
 [node name="AttentionSpan" type="CanvasLayer" parent="." unique_id=989233837]
 script = ExtResource("4_x7n0c")
 
@@ -160,8 +191,6 @@ sprite_frames = SubResource("SpriteFrames_qlmiy")
 autoplay = "default"
 frame_progress = 0.24412481
 
-[node name="Phone" parent="." unique_id=179658203 instance=ExtResource("7_1snei")]
-
 [node name="PolicePenalty" type="CanvasLayer" parent="." unique_id=1265460212]
 script = ExtResource("8_c2d64")
 
@@ -182,3 +211,27 @@ position = Vector2(1842.375, 72)
 scale = Vector2(0.1850584, 0.1850584)
 sprite_frames = SubResource("SpriteFrames_5ijdb")
 animation = &"off"
+
+[node name="ScreenBlur" type="CanvasLayer" parent="." unique_id=913808145 node_paths=PackedStringArray("phone")]
+layer = 5
+script = ExtResource("13_53a3t")
+phone = NodePath("../Phone")
+recover_speed = 15.0
+grace_time = 4.0
+ramp_time = 4.0
+max_blur = 5.0
+max_darkness = 0.9
+darkness_ramp_time = 8.0
+zoom_in = 0.5
+zoom_speed = 0.4
+
+[node name="ColorRect" type="ColorRect" parent="ScreenBlur" unique_id=301896078]
+material = SubResource("ShaderMaterial_ldgbs")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Phone" parent="." unique_id=179658203 instance=ExtResource("7_1snei")]
+layer = 10

@@ -22,3 +22,6 @@ signal police_penalizes_player
 
 @warning_ignore("unused_signal")
 signal camera_sees_player
+
+@warning_ignore("unused_signal")
+signal delivery_completed

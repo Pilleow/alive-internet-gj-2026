@@ -44,6 +44,7 @@ window/size/mode.web=0
 
 player="korzen postaci gracza (modul action2d), szuka go kamera"
 policeCamera=""
+deliveryArea=""
 
 [gui]
 

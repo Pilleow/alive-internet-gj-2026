@@ -1,12 +1,13 @@
 extends CanvasLayer
 
-@export_range(0.5, 5.0) var decay: float = 3.0
+@export_range(0.5, 5.0) var decay: float = 7.0
 
 @onready var pbar = $ProgressBar
 
 var target_value := 100.0
 
 func _ready():
+	AttentionSpan.set_max()
 	target_value = AttentionSpan.value
 	pbar.value = move_toward(pbar.value, target_value, 0.5)
 

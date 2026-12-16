@@ -12,3 +12,6 @@ func substract(v: float):
 
 func set_to(v: float):
 	value = min(max_attention_span, max(min_attention_span, v))
+
+func set_max():
+	set_to(max_attention_span)

@@ -23,8 +23,8 @@ func _ready():
 
 func increment_total_delivered():
 	total_delivered += 1 
-	print(total_delivered)
-	# todo koniec poziomu tutaj
+	if total_delivered >= total_deliveryAreas:
+		Game.go_to_next_level()
 	
 func add_attention_span(v: float):
 	attention_span = min(max_attention_span, max(min_attention_span, attention_span + v))

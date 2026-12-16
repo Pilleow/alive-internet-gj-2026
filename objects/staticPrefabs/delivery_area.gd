@@ -7,7 +7,7 @@ var car: Node2D = null
 
 func _ready() -> void:
 	timer.timeout.connect(_on_timer_timeout)
-	timer.wait_time = 1
+	timer.wait_time = 0.5
 	progressbar.max_value = timer.wait_time
 	progressbar.value = 0.0
 	progressbar.visible = false
@@ -17,7 +17,7 @@ func _physics_process(_delta: float) -> void:
 	if car == null:
 		return
 	
-	if car.velocity.length() == 0:
+	if car.velocity.length() < 50:
 		if timer.is_stopped():
 			timer.start()
 		progressbar.value = timer.wait_time - timer.time_left
@@ -43,5 +43,6 @@ func _on_body_exited(body: Node2D) -> void:
 
 
 func _on_timer_timeout() -> void:
-	Events.delivery_completed.emit()
 	queue_free()
+	remove_from_group("deliveryArea")
+	Events.delivery_completed.emit()

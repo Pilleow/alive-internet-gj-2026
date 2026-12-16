@@ -11,7 +11,7 @@ const REELS_DIR := "res://assets/reels/"
 
 @export var phone_state := STATES.HIDDEN
 @export var scroll_speed := 0.5
-@export var attention_increase := 3.0
+@export var attention_increase := 8.0
 
 @onready var hand := $Hand
 @onready var frame := $Hand/Frame
@@ -63,6 +63,8 @@ func _physics_process(delta: float) -> void:
 		transition_time += delta
 		if transition_time > 1.0:
 			check_penalty()
+			if phone_state == STATES.SHOWN:
+				AttentionSpan.add(attention_increase)
 
 	if scroll_time <= 1.0:
 		scroll_time += delta / scroll_speed
