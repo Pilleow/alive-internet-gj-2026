@@ -3,9 +3,16 @@
 [ext_resource type="Script" uid="uid://cvl6ps4827b4c" path="res://objects/player/car.gd" id="1_8f6sk"]
 [ext_resource type="Script" uid="uid://c7qv440a5i61j" path="res://objects/player/car_rumble.gd" id="2_cllrk"]
 [ext_resource type="Script" uid="uid://c37uhgpqhkoph" path="res://objects/player/car_input.gd" id="2_hbsy0"]
+[ext_resource type="Script" uid="uid://bmlkh4nwnn2st" path="res://objects/player/attention_span.gd" id="4_x7n0c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hbit0"]
 size = Vector2(20, 42)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x7n0c"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gh8t"]
+bg_color = Color(1, 0.5255, 0.26999998, 1)
 
 [node name="Car" type="CharacterBody2D" unique_id=187657220]
 script = ExtResource("1_8f6sk")
@@ -36,6 +43,21 @@ offset_right = 19.0
 color = Color(0.78849995, 0.79472494, 0.83, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=497754533]
-zoom = Vector2(0.7, 0.7)
+zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 11.0
+
+[node name="AttentionSpan" type="CanvasLayer" parent="." unique_id=989233837]
+script = ExtResource("4_x7n0c")
+
+[node name="ProgressBar" type="ProgressBar" parent="AttentionSpan" unique_id=1708544111]
+custom_minimum_size = Vector2(1000, 25)
+offset_left = 460.0
+offset_top = 1020.0
+offset_right = 1460.0
+offset_bottom = 1050.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/background = SubResource("StyleBoxFlat_x7n0c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8gh8t")
+value = 90.0
