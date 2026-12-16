@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cvl6ps4827b4c" path="res://objects/player/car.gd" id="1_8f6sk"]
 [ext_resource type="Script" uid="uid://c7qv440a5i61j" path="res://objects/player/car_rumble.gd" id="2_cllrk"]
 [ext_resource type="Script" uid="uid://c37uhgpqhkoph" path="res://objects/player/car_input.gd" id="2_hbsy0"]
+[ext_resource type="Script" uid="uid://dm3kif8vtgula" path="res://objects/player/engine_sound.gd" id="4_cl8cg"]
 [ext_resource type="Script" uid="uid://bmlkh4nwnn2st" path="res://objects/player/attention_span.gd" id="4_x7n0c"]
 [ext_resource type="Texture2D" uid="uid://nx4w8h457ow3" path="res://assets/sprites/player/skull.png" id="5_8gh8t"]
 
@@ -45,6 +46,14 @@ script = ExtResource("2_hbsy0")
 
 [node name="CarRumble" type="Node" parent="." unique_id=1721018979]
 script = ExtResource("2_cllrk")
+
+[node name="EngineSound" type="AudioStreamPlayer" parent="." unique_id=964387872]
+script = ExtResource("4_cl8cg")
+cylinders = 6
+gear_speeds = Array[float]([0.4, 0.65, 0.8, 1.0])
+loudness = 0.1
+load_cutoff = 1000.0
+clatter = 0.5
 
 [node name="Collider" type="CollisionShape2D" parent="." unique_id=1755089708]
 rotation = 1.5707964
