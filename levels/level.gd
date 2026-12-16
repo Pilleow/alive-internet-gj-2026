@@ -10,11 +10,22 @@ extends Node2D
 ## kursor-celownik zamiast strzalki, dla gier z celowaniem mysza
 @export var use_crosshair: bool = false
 
+@onready var total_deliveryAreas = get_tree().get_nodes_in_group("deliveryArea").size()
+var total_delivered = 0
+
 ## wartosc w poziomie
 @export var attention_span: float = 100
 var max_attention_span := 100
 var min_attention_span := 0
 
+func _ready():
+	Events.delivery_completed.connect(increment_total_delivered)
+
+func increment_total_delivered():
+	total_delivered += 1 
+	print(total_delivered)
+	# todo koniec poziomu tutaj
+	
 func add_attention_span(v: float):
 	attention_span = min(max_attention_span, max(min_attention_span, attention_span + v))
 

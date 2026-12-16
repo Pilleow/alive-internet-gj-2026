@@ -16,3 +16,6 @@ signal level_completed
 ## strength to max przesuniecie w pikselach
 @warning_ignore("unused_signal")
 signal shake_requested(strength: float)
+
+@warning_ignore("unused_signal")
+signal delivery_completed
