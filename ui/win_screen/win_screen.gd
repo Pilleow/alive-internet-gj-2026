@@ -5,9 +5,14 @@ extends Control
 
 @onready var _play_again_button: Button = %PlayAgainButton
 @onready var _main_menu_button: Button = %MainMenuButton
+@onready var score := $Center/VBox/Final_score
 
 
 func _ready() -> void:
+	Game.ended = true
+	
+	score.text = "Score: " + str(Score.value)
+	
 	_play_again_button.pressed.connect(Game.start_game)
 	_main_menu_button.pressed.connect(Game.go_to_main_menu)
 	Audio.play_music(music)

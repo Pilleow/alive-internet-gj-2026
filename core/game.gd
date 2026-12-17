@@ -11,6 +11,7 @@ extends Node
 
 ## true gdy gramy poziom, false w menu
 var is_in_level: bool = false
+var ended := false
 
 var _is_changing: bool = false
 
