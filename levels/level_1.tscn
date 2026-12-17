@@ -5,12 +5,16 @@
 [ext_resource type="PackedScene" uid="uid://c6fvf7vox5mqm" path="res://objects/staticPrefabs/wall.tscn" id="3_bt44k"]
 [ext_resource type="PackedScene" uid="uid://dawfk48n7sng5" path="res://objects/staticPrefabs/delivery_area.tscn" id="4_kx6l7"]
 [ext_resource type="PackedScene" uid="uid://2sfwnjif0ul4" path="res://objects/policeCamera/police_camera.tscn" id="5_n46q3"]
+[ext_resource type="PackedScene" uid="uid://bb8d7vlb855ye" path="res://objects/pedestrian/pedestrian.tscn" id="6_btoec"]
+
+[sub_resource type="Curve2D" id="Curve2D_btoec"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 382, 1097, 0, 0, 0, 0, 873, 1112, 0, 0, 0, 0, 870, 1161, 0, 0, 0, 0, 470, 1161, 0, 0, 0, 0, 400, 1140, 0, 0, 0, 0, 333, 1116, 0, 0, 0, 0, 382, 1097)
+}
+point_count = 7
 
 [node name="ExampleLevel" type="Node2D" unique_id=1114048198]
 script = ExtResource("1_jirdo")
-
-[node name="Car" parent="." unique_id=187657220 instance=ExtResource("2_bt44k")]
-position = Vector2(372, 1204)
 
 [node name="Crosses" type="Node" parent="." unique_id=1797139914]
 
@@ -242,3 +246,24 @@ scale = Vector2(0.99999994, 0.99999994)
 position = Vector2(1731, -1009)
 rotation = 2.3561945
 scale = Vector2(0.99999994, 0.99999994)
+
+[node name="PedestrianPath" type="Path2D" parent="." unique_id=773438806]
+curve = SubResource("Curve2D_btoec")
+
+[node name="pedestrian" parent="PedestrianPath" unique_id=1471100139 instance=ExtResource("6_btoec")]
+position = Vector2(530.2899, 1161)
+rotation = 3.1415925
+progress = 880.0222
+
+[node name="pedestrian2" parent="PedestrianPath" unique_id=2004635094 instance=ExtResource("6_btoec")]
+position = Vector2(530.2899, 1161)
+rotation = 3.1415925
+progress = 880.0222
+
+[node name="pedestrian3" parent="PedestrianPath" unique_id=1662805608 instance=ExtResource("6_btoec")]
+position = Vector2(530.2899, 1161)
+rotation = 3.1415925
+progress = 880.0222
+
+[node name="Car" parent="." unique_id=187657220 instance=ExtResource("2_bt44k")]
+position = Vector2(372, 1204)

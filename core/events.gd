@@ -25,3 +25,9 @@ signal camera_sees_player
 
 @warning_ignore("unused_signal")
 signal delivery_completed
+
+@warning_ignore("unused_signal")
+signal car_damaged(amount: float)
+
+@warning_ignore("unused_signal")
+signal car_hp_changed(current: float, max_val: float)
