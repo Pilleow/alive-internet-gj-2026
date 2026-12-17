@@ -1,3 +1,5 @@
+#w to wyjebane nic nie robi juz 
+
 extends Node2D
 
 @onready var spike = $spike
