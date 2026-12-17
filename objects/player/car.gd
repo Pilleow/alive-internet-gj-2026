@@ -65,7 +65,7 @@ func car_collision(delta: float) -> void:
 		velocity = velocity.bounce(normal) * 0.5
 		rotation += transform.x.cross(normal) * (projection / max_speed) * 0.6
 
-		if projection > 30.0:
+		if projection > 50.0:
 			var demage := 50.0 * (projection / max_speed)
 			Events.car_damaged.emit(demage)
 
