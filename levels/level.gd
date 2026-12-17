@@ -10,9 +10,8 @@ extends Node2D
 ## kursor-celownik zamiast strzalki, dla gier z celowaniem mysza
 @export var use_crosshair: bool = false
 
-@export_group("Scoring")
-@export var max_score: int = 10000
-@export var min_score: int = 0
+@onready var min_score: int = Score.min
+@onready var max_score: int = Score.max
 
 var max_penalties := 3
 var elapsed_time:= 0.0
@@ -36,8 +35,11 @@ var min_car_hp := 0
 @export var time_to_10_percent: float = 2000.0
 
 func _ready():
+	Audio.clear_music_low_pass(1.0)
 	Events.delivery_completed.connect(increment_total_delivered)
 	Events.car_damaged.connect(substract_car_hp)
+	
+	Score.value = Score.max
 	if name == "TestLevel":
 		Score.is_test = false
 

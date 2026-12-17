@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b0i0ljvsm37ho"]
 
 [ext_resource type="Script" uid="uid://db1h7tdgfaxj" path="res://levels/level.gd" id="1_y0s4v"]
+[ext_resource type="AudioStream" uid="uid://cmg6yydh7paka" path="res://assets/music/main_theme_auchan.wav" id="2_sop0g"]
 [ext_resource type="PackedScene" uid="uid://c6fvf7vox5mqm" path="res://objects/staticPrefabs/wall.tscn" id="2_tt56a"]
 [ext_resource type="PackedScene" uid="uid://dawfk48n7sng5" path="res://objects/staticPrefabs/delivery_area.tscn" id="3_sop0g"]
 [ext_resource type="PackedScene" uid="uid://2sfwnjif0ul4" path="res://objects/policeCamera/police_camera.tscn" id="4_vac4a"]
@@ -15,6 +16,7 @@ point_count = 7
 
 [node name="TestLevel" type="Node2D" unique_id=1114048198]
 script = ExtResource("1_y0s4v")
+music = ExtResource("2_sop0g")
 
 [node name="Crosses" type="Node" parent="." unique_id=1797139914]
 

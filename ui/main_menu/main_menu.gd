@@ -20,6 +20,7 @@ func _ready() -> void:
 	_settings.closed.connect(_on_settings_closed)
 	Audio.play_music(music)
 	UiHelpers.setup_menu(self, _play_button)
+	Audio.set_music_low_pass(Audio.menu_low_pass)
 
 
 func _open_settings() -> void:

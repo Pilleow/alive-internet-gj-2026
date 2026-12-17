@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c06jdt1gt1qio" path="res://core/game.gd" id="1_game"]
 [ext_resource type="PackedScene" uid="uid://djgq2f3452f4k" path="res://ui/main_menu/main_menu.tscn" id="2_menu"]
 [ext_resource type="PackedScene" uid="uid://bixofj62ri0lp" path="res://ui/win_screen/win_screen.tscn" id="3_win"]
+[ext_resource type="PackedScene" uid="uid://bwms6lwj3lg5v" path="res://ui/input_tutorial_screen/input_tutorial_screen.tscn" id="4_gjr3k"]
 [ext_resource type="PackedScene" uid="uid://cydatjb5nlfxc" path="res://ui/pause_menu/pause_menu.tscn" id="5_pause"]
 [ext_resource type="PackedScene" uid="uid://bjmf37tqldqly" path="res://ui/lose_screen/lose_screen.tscn" id="6_lose"]
 [ext_resource type="PackedScene" uid="uid://b0i0ljvsm37ho" path="res://levels/level_test.tscn" id="7_example_level"]
@@ -13,6 +14,7 @@ process_mode = 3
 script = ExtResource("1_game")
 levels = Array[PackedScene]([ExtResource("7_example_level")])
 main_menu_scene = ExtResource("2_menu")
+input_tutorial_scene = ExtResource("4_gjr3k")
 win_scene = ExtResource("3_win")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=394898930]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://djgq2f3452f4k"]
 
 [ext_resource type="Script" uid="uid://bnbcnp5epagtf" path="res://ui/main_menu/main_menu.gd" id="1_menu"]
+[ext_resource type="AudioStream" uid="uid://cmg6yydh7paka" path="res://assets/music/main_theme_auchan.wav" id="2_i5wg5"]
 [ext_resource type="Script" uid="uid://6xg50q3x6v2i" path="res://ui/main_menu/leaderboard.gd" id="2_omy8q"]
 [ext_resource type="PackedScene" uid="uid://mom0qqf0nyia" path="res://ui/settings_menu/settings_menu.tscn" id="2_settings"]
 
@@ -17,6 +18,7 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_menu")
+music = ExtResource("2_i5wg5")
 
 [node name="Background" type="ColorRect" parent="." unique_id=929919439]
 layout_mode = 1

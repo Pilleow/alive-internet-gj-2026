@@ -11,20 +11,20 @@ var speed := 60.0
 var runover := false
 
 func _ready() -> void:
+	$AudioStreamPlayer2D.stream = Audio.get_random_stream("res://assets/sfx/dead/")
 	speed = speed + (randf()-0.5)*20
 	hair2.visible = false
 	body2.visible = false
-	blood.visible = false
 	progress_ratio = randf()
 	
 
 func _physics_process(delta: float) -> void:
 	if not car_in_front() and not runover:
 		progress += delta*speed
-	if collision():
+	if collision() and not runover:
+		$AudioStreamPlayer2D.play()
 		hair2.visible = true
 		body2.visible = true
-		blood.visible = true
 		hair1.visible = false
 		body1.visible = false
 		runover = true

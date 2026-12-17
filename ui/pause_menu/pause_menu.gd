@@ -27,6 +27,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _resume() -> void:
+	Audio.clear_music_low_pass()
 	Game.set_paused(false)
 
 

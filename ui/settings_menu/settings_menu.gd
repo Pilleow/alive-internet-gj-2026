@@ -36,6 +36,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## pokazuje panel z aktualnymi wartosciami
 func open() -> void:
+	Audio.set_music_low_pass(Audio.menu_low_pass)
 	_master_slider.set_value_no_signal(Audio.get_bus_volume(Audio.BUS_MASTER))
 	_music_slider.set_value_no_signal(Audio.get_bus_volume(Audio.BUS_MUSIC))
 	_sfx_slider.set_value_no_signal(Audio.get_bus_volume(Audio.BUS_SFX))

@@ -6,10 +6,26 @@ const BUS_MASTER := &"Master"
 const BUS_MUSIC := &"Music"
 const BUS_SFX := &"SFX"
 
+const AUDIO_EXTENSIONS := ["wav", "ogg", "mp3"]
+
 const SFX_POOL_SIZE := 12
+
 # tyle db to dla ucha cisza, nizej tween nic nie zmienia
 const SILENT_DB := -60.0
 
+# powyzej tego ucho i tak nic nie slyszy, czyli filtr "wylaczony"
+const LOW_PASS_OFF_HZ := 20500.0
+var menu_low_pass = 600.0
+var phone_low_pass = 300.0
+
+# folder -> lista sciezek, zeby nie czytac dysku przy kazdym dzwieku
+var _folder_cache: Dictionary = {}
+# folder -> ostatnio wylosowana sciezka, zeby nie bylo dwa razy tego samego
+var _last_random: Dictionary = {}
+
+var _low_pass: AudioEffectLowPassFilter
+var _low_pass_index := -1
+var _low_pass_tween: Tween
 var _sfx_players: Array[AudioStreamPlayer] = []
 var _next_sfx: int = 0
 var _music_a: AudioStreamPlayer
@@ -28,6 +44,9 @@ func _ready() -> void:
 	_music_a.finished.connect(_on_music_finished.bind(_music_a))
 	_music_b.finished.connect(_on_music_finished.bind(_music_b))
 	_current_music = _music_a
+	set_bus_volume(BUS_MUSIC, 0.2)
+	set_bus_volume(BUS_SFX, 0.5)
+	_setup_low_pass()
 
 
 ## null nic nie robi, wiec mozna wolac z pustym @export
@@ -40,6 +59,41 @@ func play_sfx(stream: AudioStream, volume_db: float = 0.0) -> void:
 	player.stream = stream
 	player.volume_db = volume_db
 	player.play()
+
+
+## losowy dzwiek z folderu, np. "res://audio/sfx/hits", null jak folder pusty
+## nie zwraca dwa razy pod rzad tego samego, chyba ze w folderze jest jeden plik
+func get_random_stream(folder: String) -> AudioStream:
+	var paths := _get_audio_paths(folder)
+	if paths.is_empty():
+		push_warning("Audio: brak dzwiekow w %s" % folder)
+		return null
+	var path: String = paths.pick_random()
+	if paths.size() > 1:
+		while path == _last_random.get(folder, ""):
+			path = paths.pick_random()
+	_last_random[folder] = path
+	return load(path) as AudioStream
+
+
+func _get_audio_paths(folder: String) -> Array[String]:
+	if _folder_cache.has(folder):
+		return _folder_cache[folder]
+	var paths: Array[String] = []
+	var dir := DirAccess.open(folder)
+	if dir == null:
+		push_error("Audio: nie ma folderu %s" % folder)
+		return paths
+	for file in dir.get_files():
+		# po eksporcie w folderze sa tylko pliki .import / .remap, oryginaly znikaja
+		file = file.trim_suffix(".remap").trim_suffix(".import")
+		if file.get_extension().to_lower() not in AUDIO_EXTENSIONS:
+			continue
+		var path := folder.path_join(file)
+		if not paths.has(path):
+			paths.append(path)
+	_folder_cache[folder] = paths
+	return paths
 
 
 ## ten sam utwor co gra teraz nie zaczyna sie od nowa, null wycisza
@@ -79,6 +133,53 @@ func set_bus_volume(bus: StringName, linear: float) -> void:
 func get_bus_volume(bus: StringName) -> float:
 	var index := AudioServer.get_bus_index(bus)
 	return AudioServer.get_bus_volume_linear(index)
+
+
+## tlumi muzyke, np. 800 w pauzie, 300 = jak zza sciany
+func set_music_low_pass(cutoff_hz: float, fade_time: float = 0.3) -> void:
+	_set_low_pass_enabled(true)
+	_tween_low_pass(cutoff_hz, fade_time)
+
+
+## wraca do czystej muzyki, po fadzie wylacza efekt zeby nie liczyl na darmo
+func clear_music_low_pass(fade_time: float = 0.3) -> void:
+	_tween_low_pass(LOW_PASS_OFF_HZ, fade_time)
+	_low_pass_tween.tween_callback(_set_low_pass_enabled.bind(false))
+
+
+# bierze filtr z busa jak ktos dodal go w edytorze, inaczej tworzy nowy
+func _setup_low_pass() -> void:
+	var bus := AudioServer.get_bus_index(BUS_MUSIC)
+	for i in AudioServer.get_bus_effect_count(bus):
+		var effect := AudioServer.get_bus_effect(bus, i)
+		if effect is AudioEffectLowPassFilter:
+			_low_pass = effect
+			_low_pass_index = i
+			break
+	if _low_pass == null:
+		_low_pass = AudioEffectLowPassFilter.new()
+		AudioServer.add_bus_effect(bus, _low_pass)
+		_low_pass_index = AudioServer.get_bus_effect_count(bus) - 1
+	_low_pass.cutoff_hz = LOW_PASS_OFF_HZ
+	_set_low_pass_enabled(false)
+
+
+func _set_low_pass_enabled(enabled: bool) -> void:
+	var bus := AudioServer.get_bus_index(BUS_MUSIC)
+	AudioServer.set_bus_effect_enabled(bus, _low_pass_index, enabled)
+
+
+# tween po logarytmie, bo liniowo w Hz caly efekt dzieje sie w ostatniej chwili
+func _tween_low_pass(target_hz: float, fade_time: float) -> void:
+	if _low_pass_tween != null:
+		_low_pass_tween.kill()
+	_low_pass_tween = create_tween()
+	_low_pass_tween.tween_method(
+		func(v: float) -> void: _low_pass.cutoff_hz = exp(v),
+		log(_low_pass.cutoff_hz),
+		log(target_hz),
+		fade_time
+	)
 
 
 func _make_player(bus: StringName) -> AudioStreamPlayer:

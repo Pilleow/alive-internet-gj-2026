@@ -1,6 +1,6 @@
 extends Node
 
-const BOARD_ID := "brd_f6decc45-55e3-4923-81e2-f1e6a1d7f09e"
+const BOARD_ID := "brd_564e5426-63c5-4457-a29c-81d230356890"
 
 const SAVE_PATH := "user://profile.cfg"
 const STORAGE_KEY := "player_username"
@@ -8,6 +8,8 @@ const STORAGE_KEY := "player_username"
 const ADJECTIVES := ["Swift", "Rusty", "Sneaky", "Turbo", "Lucky", "Grumpy", "Silent", "Crazy"]
 const NOUNS := ["Driver", "Fox", "Bandit", "Rocket", "Pigeon", "Wheel", "Ghost", "Badger"]
 
+var max = 10000
+var min = 0
 var value := 0
 var username := ""
 var is_test := false

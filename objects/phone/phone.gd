@@ -97,6 +97,7 @@ func scroll_phone() -> void:
 
 
 func show_phone() -> void:
+	Audio.set_music_low_pass(Audio.phone_low_pass)
 	phone_state = STATES.SHOWN
 	reels.show()
 	_set_paused(false)
@@ -104,6 +105,7 @@ func show_phone() -> void:
 
 
 func hide_phone() -> void:
+	Audio.clear_music_low_pass(0.7)
 	phone_state = STATES.HIDDEN
 	reels.hide()
 	_set_paused(true)

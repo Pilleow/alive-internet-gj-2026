@@ -23,6 +23,12 @@ func _ready() -> void:
 	refresh()
 
 
+func _process(delta: float):
+	var ty = get_tree().get_first_node_in_group("thats_you")
+	if ty:
+		ty.rotation_degrees = sin(Time.get_ticks_msec()/220.0)*6.0
+
+
 func refresh() -> void:
 	for child in rows.get_children():
 		child.queue_free()
@@ -68,12 +74,13 @@ func refresh() -> void:
 			str(score.player_name),
 			str(int(score.value)),
 			bg,
-			MEDAL_COLORS.get(score.rank)
+			MEDAL_COLORS.get(score.rank),
+			is_me
 		))
 
 
 func _make_row(rank_text: String, name_text: String, value_text: String,
-		bg_color: Color, rank_color = null) -> PanelContainer:
+		bg_color: Color, rank_color = null, is_me := false) -> PanelContainer:
 	var panel := PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = bg_color
@@ -97,6 +104,16 @@ func _make_row(rank_text: String, name_text: String, value_text: String,
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	row.add_child(name_label)
+
+	if is_me:
+		var you_label := Label.new()
+		you_label.add_to_group("thats_you")
+		you_label.text = "That's you!"
+		you_label.add_theme_color_override("font_color", Color("#FFD700"))
+		you_label.add_theme_font_size_override("font_size", 14)
+		you_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		you_label.resized.connect(func(): you_label.pivot_offset = you_label.size / 2)
+		row.add_child(you_label)
 
 	row.add_child(_make_label(value_text, SCORE_WIDTH, HORIZONTAL_ALIGNMENT_RIGHT))
 	return panel

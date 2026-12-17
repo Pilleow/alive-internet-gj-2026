@@ -53,10 +53,12 @@ func _input(event: InputEvent) -> void:
 			hide_tablet()
 
 func show_tablet() -> void:
+	Audio.set_music_low_pass(Audio.phone_low_pass)
 	tablet_state = STATES.SHOWN
 	transition_time = 0.0
 
 
 func hide_tablet() -> void:
+	Audio.clear_music_low_pass(0.7)
 	tablet_state = STATES.HIDDEN
 	transition_time = 0.0
