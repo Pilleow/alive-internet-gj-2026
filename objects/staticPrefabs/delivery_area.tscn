@@ -11,7 +11,7 @@ bg_color = Color(1, 1, 1, 0)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5pcp7"]
 bg_color = Color(0.29803923, 0.5686275, 0.43529412, 1)
 
-[node name="Area2D" type="Area2D" unique_id=256333372]
+[node name="Area2D" type="Area2D" unique_id=256333372 groups=["deliveryArea"]]
 script = ExtResource("1_pa1vm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1246605435]

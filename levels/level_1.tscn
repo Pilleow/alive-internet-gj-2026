@@ -21,8 +21,7 @@ music = ExtResource("2_gwceb")
 [node name="Map" parent="." unique_id=1414994076 instance=ExtResource("4_kx6l7")]
 
 [node name="Car" parent="." unique_id=187657220 instance=ExtResource("2_bt44k")]
-visible = false
-position = Vector2(408, 1682)
+position = Vector2(382, 1650)
 
 [node name="Cameras" type="Node" parent="." unique_id=155433951]
 

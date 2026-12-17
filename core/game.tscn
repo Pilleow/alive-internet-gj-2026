@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bwms6lwj3lg5v" path="res://ui/input_tutorial_screen/input_tutorial_screen.tscn" id="4_gjr3k"]
 [ext_resource type="PackedScene" uid="uid://cydatjb5nlfxc" path="res://ui/pause_menu/pause_menu.tscn" id="5_pause"]
 [ext_resource type="PackedScene" uid="uid://bjmf37tqldqly" path="res://ui/lose_screen/lose_screen.tscn" id="6_lose"]
-[ext_resource type="PackedScene" uid="uid://b0i0ljvsm37ho" path="res://levels/level_test.tscn" id="7_example_level"]
+[ext_resource type="PackedScene" uid="uid://cgp7xhuh5egib" path="res://levels/level_1.tscn" id="7_example_level"]
 [ext_resource type="PackedScene" uid="uid://dvydfsvitwkc1" path="res://ui/transition/transition.tscn" id="8_transition"]
 
 [node name="Game" type="Node" unique_id=601144277]
