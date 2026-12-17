@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cdyev0gn28yhj"]
+
+[ext_resource type="Script" uid="uid://h0wmmuwb1e8a" path="res://levels/go.gd" id="1_ua6jc"]
+
+[node name="go" type="Node2D" unique_id=968135915]
+script = ExtResource("1_ua6jc")

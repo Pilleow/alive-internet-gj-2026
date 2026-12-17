@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://rahb6ntmhhpu" path="res://assets/sprites/policeCamera/camera.png" id="9_5ijdb"]
 [ext_resource type="Script" uid="uid://h7rd422enqhg" path="res://objects/player/car_hp.gd" id="10_ldgbs"]
 [ext_resource type="Script" uid="uid://cng50tb8aax2v" path="res://objects/player/screen_blur.gd" id="13_53a3t"]
+[ext_resource type="PackedScene" uid="uid://b55rh771m722a" path="res://objects/tablet/tablet.tscn" id="15_ldgbs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hbit0"]
 size = Vector2(20, 42)
@@ -161,6 +162,7 @@ text = "3/14"
 script = ExtResource("5_lxu68")
 
 [node name="Arrow" type="Node2D" parent="." unique_id=120369858]
+z_index = 5
 script = ExtResource("6_qdeuk")
 
 [node name="Sprite2D" type="Sprite2D" parent="Arrow" unique_id=2053243886]
@@ -236,10 +238,11 @@ scale = Vector2(0.1850584, 0.1850584)
 sprite_frames = SubResource("SpriteFrames_5ijdb")
 animation = &"off"
 
-[node name="ScreenBlur" type="CanvasLayer" parent="." unique_id=913808145 node_paths=PackedStringArray("phone")]
+[node name="ScreenBlur" type="CanvasLayer" parent="." unique_id=913808145 node_paths=PackedStringArray("phone", "tablet")]
 layer = 5
 script = ExtResource("13_53a3t")
 phone = NodePath("../Phone")
+tablet = NodePath("../Tablet")
 recover_speed = 15.0
 grace_time = 4.0
 ramp_time = 4.0
@@ -248,6 +251,9 @@ max_darkness = 0.9
 darkness_ramp_time = 8.0
 zoom_in = 0.5
 zoom_speed = 0.4
+device_scale_delay = 1.0
+device_scale_time = 12.0
+device_scale_smooth = 12.0
 
 [node name="ColorRect" type="ColorRect" parent="ScreenBlur" unique_id=301896078]
 material = SubResource("ShaderMaterial_ldgbs")
@@ -257,5 +263,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Phone" parent="." unique_id=179658203 instance=ExtResource("7_1snei")]
+[node name="Phone" parent="." unique_id=179658203 node_paths=PackedStringArray("tablet") instance=ExtResource("7_1snei")]
 layer = 10
+tablet = NodePath("../Tablet")
+
+[node name="Tablet" parent="." unique_id=1108536210 node_paths=PackedStringArray("phone") instance=ExtResource("15_ldgbs")]
+layer = 10
+phone = NodePath("../Phone")

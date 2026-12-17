@@ -9,6 +9,7 @@ enum STATES {
 const REEL_HEIGHT := 686.55
 const REELS_DIR := "res://assets/reels/"
 
+@export var tablet: Tablet
 @export var phone_state := STATES.HIDDEN
 @export var scroll_speed := 0.5
 @export var attention_increase := 8.0
@@ -75,7 +76,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_phone"):
+	if event.is_action_pressed("toggle_phone") and tablet.tablet_state == Tablet.STATES.HIDDEN:
 		if phone_state == STATES.HIDDEN:
 			show_phone()
 		else:
