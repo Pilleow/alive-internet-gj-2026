@@ -9,6 +9,8 @@ func add(v: float):
 
 func substract(v: float):
 	value = min(max_attention_span, max(min_attention_span, value - v))
+	if value <= min_attention_span:
+		Events.level_failed.emit()
 
 func set_to(v: float):
 	value = min(max_attention_span, max(min_attention_span, v))

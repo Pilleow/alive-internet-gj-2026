@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="godot2DgameTemplate"
+config/name="Auchon Delivery Driver"
 run/main_scene="uid://b0i0ljvsm37ho"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
