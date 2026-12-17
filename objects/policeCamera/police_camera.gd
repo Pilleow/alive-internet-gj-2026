@@ -18,6 +18,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		sees_player = true
 		await get_tree().create_timer(0.1).timeout
 		Events.camera_sees_player.emit()
+		
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):

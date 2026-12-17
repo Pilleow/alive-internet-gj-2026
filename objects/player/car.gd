@@ -13,7 +13,7 @@ const STOP_SPEED := 10.0
 @export var reverse_power := 300.0
 @export var brake_power := 500.0
 @export var handbrake_power := 250.0
-@export var rolling_resistance := 80.0
+@export var rolling_resistance := 50.0
 
 @export_group("Steering")
 @export var wheel_base := 52.0
@@ -60,10 +60,15 @@ func car_collision(delta: float) -> void:
 
 	var normal := collision.get_normal()
 	var projection := -velocity.dot(normal)
-
+	
 	if projection > 0.0:
 		velocity = velocity.bounce(normal) * 0.5
 		rotation += transform.x.cross(normal) * (projection / max_speed) * 0.6
+
+		if projection > 30.0:
+			var demage := 50.0 * (projection / max_speed)
+			Events.car_damaged.emit(demage)
+
 
 
 func get_forward_speed() -> float:

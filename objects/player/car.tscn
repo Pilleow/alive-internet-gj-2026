@@ -6,21 +6,19 @@
 [ext_resource type="Script" uid="uid://dm3kif8vtgula" path="res://objects/player/engine_sound.gd" id="4_cl8cg"]
 [ext_resource type="Script" uid="uid://bmlkh4nwnn2st" path="res://objects/player/attention_span.gd" id="4_x7n0c"]
 [ext_resource type="Texture2D" uid="uid://nx4w8h457ow3" path="res://assets/sprites/player/skull.png" id="5_8gh8t"]
-[ext_resource type="Script" path="res://objects/player/boxes_left.gd" id="5_lxu68"]
+[ext_resource type="Script" uid="uid://dh3c6e8rcay05" path="res://objects/player/boxes_left.gd" id="5_lxu68"]
 [ext_resource type="Texture2D" uid="uid://byuec7tcg7w5e" path="res://assets/ui/arrow.png" id="6_6oktv"]
 [ext_resource type="Script" uid="uid://de4slocpy71j3" path="res://objects/player/arrow.gd" id="6_qdeuk"]
 [ext_resource type="PackedScene" uid="uid://u8gmnrvebkap" path="res://objects/phone/phone.tscn" id="7_1snei"]
 [ext_resource type="Script" uid="uid://bp2qs1ku2blab" path="res://objects/player/police_penalty.gd" id="8_c2d64"]
 [ext_resource type="Texture2D" uid="uid://bnd8cj41vaqxi" path="res://assets/sprites/policeCamera/camera_none.png" id="8_qlmiy"]
 [ext_resource type="Texture2D" uid="uid://rahb6ntmhhpu" path="res://assets/sprites/policeCamera/camera.png" id="9_5ijdb"]
+[ext_resource type="Script" uid="uid://h7rd422enqhg" path="res://objects/player/car_hp.gd" id="10_ldgbs"]
 [ext_resource type="Script" uid="uid://cng50tb8aax2v" path="res://objects/player/screen_blur.gd" id="13_53a3t"]
 [ext_resource type="PackedScene" uid="uid://b55rh771m722a" path="res://objects/tablet/tablet.tscn" id="15_ldgbs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hbit0"]
 size = Vector2(20, 42)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x7n0c"]
-bg_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gh8t"]
 bg_color = Color(1, 0.5255, 0.26999998, 1)
@@ -46,6 +44,9 @@ animations = [{
 "name": &"default",
 "speed": 1.5
 }]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_53a3t"]
+bg_color = Color(0.3899022, 0.6940213, 0, 1)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5ijdb"]
 animations = [{
@@ -168,7 +169,6 @@ offset_right = 1460.0
 offset_bottom = 1050.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 18
-theme_override_styles/background = SubResource("StyleBoxFlat_x7n0c")
 theme_override_styles/fill = SubResource("StyleBoxFlat_8gh8t")
 value = 90.0
 
@@ -192,6 +192,18 @@ scale = Vector2(1.0420907, 0.68359053)
 sprite_frames = SubResource("SpriteFrames_qlmiy")
 autoplay = "default"
 frame_progress = 0.24412481
+
+[node name="Car_HP" type="CanvasLayer" parent="." unique_id=771370269]
+script = ExtResource("10_ldgbs")
+
+[node name="ProgressBar" type="ProgressBar" parent="Car_HP" unique_id=1446043687]
+offset_left = 569.0
+offset_top = 970.0
+offset_right = 1369.0
+offset_bottom = 996.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/fill = SubResource("StyleBoxFlat_53a3t")
+value = 67.0
 
 [node name="PolicePenalty" type="CanvasLayer" parent="." unique_id=1265460212]
 script = ExtResource("8_c2d64")
