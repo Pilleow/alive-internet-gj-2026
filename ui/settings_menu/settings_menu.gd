@@ -12,7 +12,6 @@ signal closed
 @onready var _fullscreen_check: CheckButton = %FullscreenCheck
 @onready var _vibration_check: CheckButton = %VibrationCheck
 @onready var _back_button: Button = %BackButton
-@onready var _un_box: LineEdit = %UsernameBox
 
 
 func _ready() -> void:
@@ -21,7 +20,6 @@ func _ready() -> void:
 	_sfx_slider.value_changed.connect(_on_volume_changed.bind(Audio.BUS_SFX))
 	_fullscreen_check.toggled.connect(_on_fullscreen_toggled)
 	_vibration_check.toggled.connect(_on_vibration_toggled)
-	_un_box.text_changed.connect(_on_un_changed)
 	_back_button.pressed.connect(close)
 	# gra osadzona w zakladce Game edytora nie umie w fullscreen
 	if Engine.is_embedded_in_editor():
@@ -43,7 +41,6 @@ func open() -> void:
 	_sfx_slider.set_value_no_signal(Audio.get_bus_volume(Audio.BUS_SFX))
 	_fullscreen_check.set_pressed_no_signal(_is_fullscreen())
 	_vibration_check.set_pressed_no_signal(InputHints.vibration_enabled)
-	_un_box.text = Score.username
 	show()
 	_master_slider.grab_focus()
 
