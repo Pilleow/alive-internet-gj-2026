@@ -21,6 +21,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hbit0"]
 size = Vector2(20, 42)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_unaht"]
+bg_color = Color(0.16, 0.11111999, 0.08479999, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gh8t"]
 bg_color = Color(1, 0.5255, 0.26999998, 1)
 
@@ -46,8 +49,11 @@ animations = [{
 "speed": 1.5
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ynkls"]
+bg_color = Color(0.17, 0.0646, 0.0646, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_53a3t"]
-bg_color = Color(0.3899022, 0.6940213, 0, 1)
+bg_color = Color(1, 0, 0, 1)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5ijdb"]
 animations = [{
@@ -140,6 +146,7 @@ position_smoothing_enabled = true
 position_smoothing_speed = 11.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1870244829]
+layer = 8
 
 [node name="Score" type="Label" parent="CanvasLayer" unique_id=1800894664]
 offset_left = 42.0
@@ -152,6 +159,7 @@ text = "Score: 2137"
 script = ExtResource("5_rgtcc")
 
 [node name="BoxesDelivered" type="CanvasLayer" parent="." unique_id=90853244]
+layer = 8
 
 [node name="Score" type="Label" parent="BoxesDelivered" unique_id=58903960]
 offset_left = 42.0
@@ -160,7 +168,16 @@ offset_right = 194.0
 offset_bottom = 177.0
 theme_override_font_sizes/font_size = 72
 text = "3/14"
+horizontal_alignment = 2
 script = ExtResource("5_lxu68")
+
+[node name="Score2" type="Label" parent="BoxesDelivered" unique_id=1761887697]
+offset_left = 198.0
+offset_top = 96.0
+offset_right = 350.0
+offset_bottom = 195.0
+theme_override_font_sizes/font_size = 20
+text = "DELIVERED"
 
 [node name="Arrow" type="Node2D" parent="." unique_id=120369858]
 z_index = 5
@@ -172,6 +189,7 @@ scale = Vector2(0.006841587, 0.006841587)
 texture = ExtResource("6_6oktv")
 
 [node name="AttentionSpan" type="CanvasLayer" parent="." unique_id=989233837]
+layer = 8
 script = ExtResource("4_x7n0c")
 
 [node name="ProgressBar" type="ProgressBar" parent="AttentionSpan" unique_id=1708544111]
@@ -182,8 +200,10 @@ offset_right = 1460.0
 offset_bottom = 1050.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 18
+theme_override_styles/background = SubResource("StyleBoxFlat_unaht")
 theme_override_styles/fill = SubResource("StyleBoxFlat_8gh8t")
 value = 90.0
+show_percentage = false
 
 [node name="skullBehind2" type="ColorRect" parent="AttentionSpan" unique_id=1021333584]
 offset_left = 466.0
@@ -206,19 +226,46 @@ sprite_frames = SubResource("SpriteFrames_qlmiy")
 autoplay = "default"
 frame_progress = 0.24412481
 
+[node name="Label" type="Label" parent="AttentionSpan" unique_id=926296098]
+offset_left = 523.0
+offset_top = 1020.0
+offset_right = 646.0
+offset_bottom = 1054.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "ATTENTION SPAN"
+
 [node name="Car_HP" type="CanvasLayer" parent="." unique_id=771370269]
+layer = 8
 script = ExtResource("10_ldgbs")
 
 [node name="ProgressBar" type="ProgressBar" parent="Car_HP" unique_id=1446043687]
 offset_left = 569.0
-offset_top = 970.0
+offset_top = 963.0
 offset_right = 1369.0
-offset_bottom = 996.0
+offset_bottom = 993.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/background = SubResource("StyleBoxFlat_ynkls")
 theme_override_styles/fill = SubResource("StyleBoxFlat_53a3t")
 value = 67.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="Car_HP" unique_id=275349219]
+offset_left = 573.0
+offset_top = 963.0
+offset_right = 696.0
+offset_bottom = 997.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "CAR HEALTH"
 
 [node name="PolicePenalty" type="CanvasLayer" parent="." unique_id=1265460212]
+layer = 8
 script = ExtResource("8_c2d64")
 
 [node name="Star1" type="AnimatedSprite2D" parent="PolicePenalty" unique_id=681460423]
@@ -238,6 +285,14 @@ position = Vector2(1842.375, 72)
 scale = Vector2(0.1850584, 0.1850584)
 sprite_frames = SubResource("SpriteFrames_5ijdb")
 animation = &"off"
+
+[node name="Score2" type="Label" parent="PolicePenalty" unique_id=1724994553]
+offset_left = 1820.0
+offset_top = 118.0
+offset_right = 1972.0
+offset_bottom = 217.0
+theme_override_font_sizes/font_size = 20
+text = "POLICE"
 
 [node name="ScreenBlur" type="CanvasLayer" parent="." unique_id=913808145 node_paths=PackedStringArray("phone", "tablet")]
 layer = 5

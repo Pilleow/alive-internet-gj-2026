@@ -9,6 +9,7 @@ extends Node
 @export var win_scene: PackedScene
 ## ile sekund po przegranej zanim wyskoczy ekran przegranej
 @export var lose_screen_delay: float = 0.8
+@onready var shader = $Shader/ColorRect
 
 ## true gdy gramy poziom, false w menu
 var is_in_level: bool = false
