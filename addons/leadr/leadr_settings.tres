@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LeadrSettings" format=3 uid="uid://cbxs3waqo5tpq"]
+
+[ext_resource type="Script" uid="uid://cc3ouk17h5fau" path="res://addons/leadr/core/leadr_settings.gd" id="1_eykgq"]
+
+[resource]
+script = ExtResource("1_eykgq")
+game_id = "gam_73eef0ad-85ea-4c11-ac45-e5464bb8a0db"
+debug_logging = true
+metadata/_custom_type_script = "uid://cc3ouk17h5fau"

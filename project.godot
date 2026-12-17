@@ -25,6 +25,7 @@ Game="*res://core/game.tscn"
 Debug="*res://core/debug.tscn"
 Util="*uid://d2kuuf53ptuae"
 AttentionSpan="*uid://b77cb5xc77uft"
+Leadr="*uid://baoovgitc2weh"
 
 [debug]
 
@@ -34,11 +35,15 @@ gdscript/warnings/untyped_declaration=1
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=1
+window/size/mode=2
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="viewport"
 window/size/mode.web=0
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/leadr/plugin.cfg")
 
 [global_group]
 
