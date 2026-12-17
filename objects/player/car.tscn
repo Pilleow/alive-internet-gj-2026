@@ -266,8 +266,18 @@ grow_vertical = 2
 
 [node name="Phone" parent="." unique_id=179658203 node_paths=PackedStringArray("tablet") instance=ExtResource("7_1snei")]
 layer = 10
+visible = false
 tablet = NodePath("../Tablet")
 
 [node name="Tablet" parent="." unique_id=1108536210 node_paths=PackedStringArray("phone") instance=ExtResource("15_ldgbs")]
 layer = 10
+visible = false
 phone = NodePath("../Phone")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=376448149]
+z_index = -4096
+offset_left = -1775.0
+offset_top = -1124.0
+offset_right = 1815.0
+offset_bottom = 1164.0
+color = Color(0.054129787, 0.054730445, 0.058122665, 1)

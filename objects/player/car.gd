@@ -40,6 +40,7 @@ var is_drifting := false
 
 
 func _ready() -> void:
+	show()
 	motion_mode = MOTION_MODE_FLOATING
 
 

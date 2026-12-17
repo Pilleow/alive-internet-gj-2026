@@ -41,7 +41,7 @@ func _ready():
 	
 	Score.value = Score.max
 	if name == "TestLevel":
-		Score.is_test = false
+		Score.is_test = true
 
 func increment_total_delivered():
 	total_delivered += 1 

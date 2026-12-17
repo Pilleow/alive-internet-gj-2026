@@ -25,7 +25,7 @@ Game="*res://core/game.tscn"
 Debug="*res://core/debug.tscn"
 Util="*res://core/util.gd"
 AttentionSpan="*res://core/attention_span.gd"
-Score="*res://core/score.gd"
+Score="*uid://busi6njcqbi6o"
 Leadr="*uid://baoovgitc2weh"
 
 [debug]
