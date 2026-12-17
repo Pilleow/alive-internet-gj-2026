@@ -10,7 +10,6 @@ layout_mode = 2
 
 [node name="Title" type="Label" parent="VBox" unique_id=213857333]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
 text = "Settings"
 horizontal_alignment = 1
 
@@ -69,6 +68,25 @@ unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "Vibration"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBox" unique_id=847180800]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="UsernameBox" type="LineEdit" parent="VBox/VBoxContainer" unique_id=458530748]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Username"
+max_length = 31
+
+[node name="Label" type="Label" parent="VBox/VBoxContainer" unique_id=463164347]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9118, 0.9118, 0.94, 0.5372549)
+theme_override_constants/outline_size = 0
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 11
+text = "Username must have at least 6 characters"
+horizontal_alignment = 1
 
 [node name="BackButton" type="Button" parent="VBox" unique_id=297705498]
 unique_name_in_owner = true

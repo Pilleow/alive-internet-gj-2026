@@ -14,6 +14,7 @@ scale = Vector2(0.8, 0.8)
 
 [node name="Frame" type="Sprite2D" parent="Hand" unique_id=442532839]
 position = Vector2(1292.5, 1998.75)
+rotation = -0.34906584
 scale = Vector2(0.29382208, 0.29382205)
 texture = ExtResource("2_motx6")
 offset = Vector2(-13505.818, -6813.963)

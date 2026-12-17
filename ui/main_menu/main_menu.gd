@@ -4,6 +4,7 @@ extends Control
 @export var music: AudioStream
 
 @onready var _menu: Control = %Menu
+@onready var _leaderboard: Control = %Leaderboard
 @onready var _play_button: Button = %PlayButton
 @onready var _settings_button: Button = %SettingsButton
 @onready var _quit_button: Button = %QuitButton
@@ -23,9 +24,11 @@ func _ready() -> void:
 
 func _open_settings() -> void:
 	_menu.hide()
+	_leaderboard.hide()
 	_settings.open()
 
 
 func _on_settings_closed() -> void:
 	_menu.show()
+	_leaderboard.show()
 	_settings_button.grab_focus()

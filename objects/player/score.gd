@@ -15,4 +15,4 @@ func update_score():
 	call_deferred("update_score_deff")
 
 func update_score_deff():
-	text = str(int(level.final_score))
+	text = "Score: " + str(int(level.final_score))
