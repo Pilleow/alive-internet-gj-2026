@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Auchon Delivery Driver"
-run/main_scene="uid://d16nnggjtwsmx"
+run/main_scene="uid://cgp7xhuh5egib"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -195,6 +195,7 @@ toggle_tablet={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 

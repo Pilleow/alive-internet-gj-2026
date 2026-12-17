@@ -35,13 +35,17 @@ var min_car_hp := 0
 @export var time_to_10_percent: float = 2000.0
 
 func _ready():
+	#Game.shader.material.set_shader_parameter("pixelate", true)
 	Audio.clear_music_low_pass(1.0)
 	Events.delivery_completed.connect(increment_total_delivered)
 	Events.car_damaged.connect(substract_car_hp)
-	
 	Score.value = Score.max
 	if name == "TestLevel":
 		Score.is_test = true
+
+func _exit_tree() -> void:
+	#Game.shader.material.set_shader_parameter("pixelate", false)
+	pass
 
 func increment_total_delivered():
 	total_delivered += 1 
