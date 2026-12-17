@@ -9,6 +9,15 @@
 [ext_resource type="PackedScene" uid="uid://bjmf37tqldqly" path="res://ui/lose_screen/lose_screen.tscn" id="6_lose"]
 [ext_resource type="PackedScene" uid="uid://dvydfsvitwkc1" path="res://ui/transition/transition.tscn" id="8_transition"]
 
+[sub_resource type="GDScript" id="GDScript_fgh25"]
+script/source = "extends CanvasLayer
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	show()
+"
+
 [sub_resource type="Shader" id="Shader_gjr3k"]
 code = "shader_type canvas_item;
 
@@ -29,6 +38,9 @@ code = "shader_type canvas_item;
 	#define SRC_PIXEL SCREEN_PIXEL_SIZE
 #endif
 
+// ---------------------------------------------------------------------
+//  PODSTAWA (włączona)
+// ---------------------------------------------------------------------
 group_uniforms Krzywizna;
 /** Siła wybrzuszenia ekranu (0 = płaski) */
 uniform float curvature : hint_range(0.0, 0.5, 0.005) = 0.06;
@@ -51,15 +63,56 @@ uniform float vignette_radius : hint_range(0.0, 1.5, 0.01) = 0.6;
 uniform float vignette_softness : hint_range(0.01, 1.5, 0.01) = 0.8;
 uniform vec4 vignette_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 
-group_uniforms Pikseloza;
-/** Włącza pikselozę */
-uniform bool pixelate = false;
-/** Rozmiar „dużego piksela” w pikselach ekranu (2–3 = lekko, 6+ = mocno) */
-uniform float pixel_size : hint_range(1.0, 16.0, 1.0) = 2.0;
-
 group_uniforms Dithering;
 /** Siła szumu rozbijającego banding (w krokach 1/255). 0 = wyłączony */
 uniform float dither_strength : hint_range(0.0, 4.0, 0.1) = 1.0;
+
+// ---------------------------------------------------------------------
+//  DODATKI (domyślnie wyłączone)
+// ---------------------------------------------------------------------
+group_uniforms Poswiata;
+uniform bool glow_enabled = false;
+uniform float glow_strength : hint_range(0.0, 2.0, 0.01) = 0.4;
+/** Od jakiej jasności coś zaczyna świecić */
+uniform float glow_threshold : hint_range(0.0, 1.0, 0.01) = 0.6;
+/** Zasięg w pikselach gry */
+uniform float glow_radius : hint_range(1.0, 24.0, 0.5) = 6.0;
+
+group_uniforms Kolor;
+uniform bool color_enabled = false;
+/** Odcień bieli – lekko kremowy = cieplej */
+uniform vec4 white_tint : source_color = vec4(1.0, 0.97, 0.9, 1.0);
+/** Kolor najgłębszej czerni – nie całkiem czarna */
+uniform vec4 black_level : source_color = vec4(0.02, 0.02, 0.045, 1.0);
+/** < 1 rozjaśnia półcienie */
+uniform float gamma : hint_range(0.5, 1.5, 0.01) = 0.92;
+uniform float saturation : hint_range(0.0, 2.0, 0.01) = 1.05;
+
+group_uniforms Ziarno;
+uniform bool grain_enabled = false;
+uniform float grain_strength : hint_range(0.0, 0.2, 0.005) = 0.035;
+/** Ile razy na sekundę zmienia się wzór */
+uniform float grain_fps : hint_range(1.0, 60.0, 1.0) = 24.0;
+
+group_uniforms NTSC;
+uniform bool ntsc_enabled = false;
+/** Jak daleko kolor „wylewa się” w prawo (piksele gry) */
+uniform float ntsc_bleed : hint_range(0.0, 12.0, 0.1) = 3.0;
+uniform float ntsc_strength : hint_range(0.0, 1.0, 0.01) = 1.0;
+group_uniforms;
+
+// ---------------------------------------------------------------------
+//  STAŁE I FUNKCJE POMOCNICZE
+// ---------------------------------------------------------------------
+const vec3 LUMA = vec3(0.299, 0.587, 0.114);
+const mat3 RGB2YIQ = mat3(
+	vec3(0.299, 0.596, 0.211),
+	vec3(0.587, -0.274, -0.523),
+	vec3(0.114, -0.322, 0.312));
+const mat3 YIQ2RGB = mat3(
+	vec3(1.0, 1.0, 1.0),
+	vec3(0.956, -0.272, -1.106),
+	vec3(0.621, -0.647, 1.703));
 
 vec2 barrel(vec2 uv, float aspect) {
 	// Liczymy w przestrzeni z korekcją proporcji, żeby krzywizna była okrągła
@@ -80,51 +133,95 @@ float ign(vec2 p) {
 	return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715))));
 }
 
+float hash12(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
+}
+
+// ---------------------------------------------------------------------
+//  EFEKT
+// ---------------------------------------------------------------------
 void fragment() {
 	vec2 px = SRC_PIXEL;
 	float aspect = px.y / px.x; // szerokość / wysokość
+
+	// --- Krzywizna ---
 	vec2 uv = barrel(SRC_UV, aspect);
 
-	// --- Pikseloza (siatka wygina się razem z krzywizną ekranu) ---
-	vec2 sample_uv = uv;
-	if (pixelate) {
-		vec2 res = 1.0 / px;
-		vec2 cell = floor(uv * res / pixel_size) * pixel_size;
-		// Próbkujemy dokładnie środek teksela – bez rozmycia od filtrowania
-		sample_uv = (cell + 0.5) / res;
-	}
-
-	// --- Aberracja chromatyczna (rośnie w stronę krawędzi) ---
-	vec2 ac = sample_uv - 0.5;
+	// --- Aberracja chromatyczna ---
+	vec2 ac = uv - 0.5;
 	float dist = length(ac) * 1.41421; // ~0 w środku, ~1 w rogach
 	float amount = aberration_strength * pow(dist, aberration_falloff);
+	vec2 offset = (ac / max(length(ac), 1e-5)) * amount;
 
 	vec3 col;
 	// W środku przesunięcie jest mniejsze niż piksel – wystarczy jeden odczyt zamiast trzech
 	if (amount < px.x * 0.5) {
-		col = texture(SRC_TEX, sample_uv).rgb;
+		col = texture(SRC_TEX, uv).rgb;
 	} else {
-		vec2 offset = (ac / max(length(ac), 1e-5)) * amount;
-		col.r = texture(SRC_TEX, sample_uv + offset).r;
-		col.g = texture(SRC_TEX, sample_uv).g;
-		col.b = texture(SRC_TEX, sample_uv - offset).b;
+		col.r = texture(SRC_TEX, uv + offset).r;
+		col.g = texture(SRC_TEX, uv).g;
+		col.b = texture(SRC_TEX, uv - offset).b;
 	}
 
-	// --- Winieta (gładka, podąża za krzywizną) ---
-	vec2 from_center = uv - 0.5;
-	float vd = length(from_center * 2.0); // 1.0 = środek krawędzi, ~1.41 = róg
+	// --- NTSC: kolor rozlewa się w poziomie, jasność zostaje ostra ---
+	if (ntsc_enabled) {
+		vec3 yiq = RGB2YIQ * col;
+		vec2 iq = yiq.yz;
+		float wsum = 1.0;
+		for (int i = 1; i <= 4; i++) {
+			float fi = float(i);
+			float w = 1.0 - fi / 5.0;
+			vec3 sc = texture(SRC_TEX, uv - vec2(fi * ntsc_bleed * 0.25 * px.x, 0.0)).rgb;
+			iq += (RGB2YIQ * sc).yz * w;
+			wsum += w;
+		}
+		vec3 bled = YIQ2RGB * vec3(yiq.x, iq / wsum);
+		col = mix(col, bled, ntsc_strength);
+	}
+
+	// --- Poświata ---
+	if (glow_enabled) {
+		vec3 acc = vec3(0.0);
+		float rot = ign(FRAGCOORD.xy) * 6.28318;
+		for (int i = 0; i < 16; i++) {
+			float fi = float(i);
+			float ang = fi * 2.39996 + rot;
+			float rad = sqrt((fi + 0.5) / 16.0) * glow_radius;
+			vec3 sc = texture(SRC_TEX, uv + vec2(cos(ang), sin(ang)) * rad * px).rgb;
+			acc += sc * smoothstep(glow_threshold, glow_threshold + 0.25, dot(sc, LUMA));
+		}
+		col += acc / 16.0 * glow_strength;
+	}
+
+	// --- Kolor: gama, nasycenie, ciepła biel, uniesiona czerń ---
+	if (color_enabled) {
+		col = pow(max(col, vec3(0.0)), vec3(gamma));
+		col = mix(vec3(dot(col, LUMA)), col, saturation);
+		col *= white_tint.rgb;
+		col = black_level.rgb + col * (1.0 - black_level.rgb);
+	}
+
+	// --- Winieta (podąża za krzywizną) ---
+	float vd = length((uv - 0.5) * 2.0); // 1.0 = środek krawędzi, ~1.41 = róg
 	float vig = smoothstep(vignette_radius, vignette_radius + vignette_softness, vd);
 	col = mix(col, vignette_color.rgb, vig * vignette_strength);
 
-	// --- Dithering (rozbija schodki na gradiencie winiety) ---
-	float n = ign(FRAGCOORD.xy) + ign(FRAGCOORD.xy + vec2(17.0, 31.0)) - 1.0;
-	col += n * dither_strength / 255.0;
+	// --- Ziarno ---
+	if (grain_enabled) {
+		float g = hash12(FRAGCOORD.xy + floor(TIME * grain_fps) * vec2(37.0, 17.0)) - 0.5;
+		col += g * grain_strength;
+	}
+
+	// --- Dithering (rozbija schodki na gradientach) ---
+	float dn = ign(FRAGCOORD.xy) + ign(FRAGCOORD.xy + vec2(17.0, 31.0)) - 1.0;
+	col += dn * dither_strength / 255.0;
 	col = max(col, vec3(0.0));
 
 	// --- Maska zakrzywionej ramki (czarne obrzeże poza obrazem) ---
 	float s = max(edge_softness, 1e-4);
-	vec2 inside = smoothstep(vec2(0.0), vec2(s), uv)
-	            * smoothstep(vec2(0.0), vec2(s), 1.0 - uv);
+	vec2 inside = smoothstep(vec2(0.0), vec2(s), uv) * smoothstep(vec2(0.0), vec2(s), 1.0 - uv);
 	col *= inside.x * inside.y;
 
 	COLOR = vec4(col, 1.0);
@@ -132,8 +229,8 @@ void fragment() {
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4cdhi"]
 shader = SubResource("Shader_gjr3k")
-shader_parameter/curvature = 0.06
-shader_parameter/fill_screen = false
+shader_parameter/curvature = 0.13499999698248
+shader_parameter/fill_screen = true
 shader_parameter/edge_softness = 0.003
 shader_parameter/aberration_strength = 0.005
 shader_parameter/aberration_falloff = 2.5
@@ -141,9 +238,22 @@ shader_parameter/vignette_strength = 0.35
 shader_parameter/vignette_radius = 0.6
 shader_parameter/vignette_softness = 0.8
 shader_parameter/vignette_color = Color(0, 0, 0, 1)
-shader_parameter/pixelate = true
-shader_parameter/pixel_size = 4.0
 shader_parameter/dither_strength = 1.0
+shader_parameter/glow_enabled = true
+shader_parameter/glow_strength = 0.1999999955296
+shader_parameter/glow_threshold = 0.2999999932944
+shader_parameter/glow_radius = 3.0
+shader_parameter/color_enabled = false
+shader_parameter/white_tint = Color(1, 0.97, 0.9, 1)
+shader_parameter/black_level = Color(0.02, 0.02, 0.045, 1)
+shader_parameter/gamma = 0.92
+shader_parameter/saturation = 1.05
+shader_parameter/grain_enabled = true
+shader_parameter/grain_strength = 0.0499999988824
+shader_parameter/grain_fps = 24.0
+shader_parameter/ntsc_enabled = true
+shader_parameter/ntsc_bleed = 7.10000010579852
+shader_parameter/ntsc_strength = 0.999999977648
 
 [node name="Game" type="Node" unique_id=601144277]
 process_mode = 3
@@ -155,6 +265,8 @@ win_scene = ExtResource("3_win")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=394898930]
 layer = 10
+visible = false
+script = SubResource("GDScript_fgh25")
 
 [node name="HudSlot" type="Control" parent="UI" unique_id=401358774]
 layout_mode = 3

@@ -71,7 +71,6 @@ func car_collision(delta: float) -> void:
 			Events.car_damaged.emit(demage)
 
 
-
 func get_forward_speed() -> float:
 	return velocity.dot(transform.x)
 

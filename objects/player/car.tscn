@@ -141,14 +141,13 @@ offset_right = 19.0
 color = Color(0.78849995, 0.79472494, 0.83, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=497754533]
-zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 11.0
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1870244829]
+[node name="Score" type="CanvasLayer" parent="." unique_id=1870244829]
 layer = 8
 
-[node name="Score" type="Label" parent="CanvasLayer" unique_id=1800894664]
+[node name="Score" type="Label" parent="Score" unique_id=1800894664]
 offset_left = 42.0
 offset_top = 25.0
 offset_right = 389.0
