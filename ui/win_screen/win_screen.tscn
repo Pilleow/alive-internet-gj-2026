@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d2r2rkfnwljr" path="res://ui/win_screen/win_screen.gd" id="1_win"]
 [ext_resource type="Script" uid="uid://c62pnpsn8ndcu" path="res://ui/win_screen/spinner.gd" id="2_dcw1d"]
+[ext_resource type="AudioStream" uid="uid://cmg6yydh7paka" path="res://assets/music/main_theme_auchan.wav" id="2_oklgd"]
 
 [node name="WinScreen" type="Control" unique_id=966321852]
 layout_mode = 3
@@ -11,6 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_win")
+music = ExtResource("2_oklgd")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1092970140]
 layout_mode = 1

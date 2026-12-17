@@ -14,10 +14,11 @@ extends Control
 func _ready() -> void:
 	Game.ended = true
 	_saving_overlay.hide()
-
+	Audio.play_sfx(load("res://assets/sfx/win/3b.wav"), -15)
 	_play_again_button.pressed.connect(Game.start_game)
 	_main_menu_button.pressed.connect(Game.go_to_main_menu)
-	Audio.play_music(music)
+	Audio.play_music(music, 0)
+	Audio.set_music_low_pass(Audio.menu_low_pass, 0)
 	UiHelpers.setup_menu(self, _play_again_button)
 
 	score.text = "Score: " + str(Score.value)
