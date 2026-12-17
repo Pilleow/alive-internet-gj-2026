@@ -59,19 +59,22 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
-text = "Play"
+theme_override_font_sizes/font_size = 32
+text = "Clock in"
 
 [node name="SettingsButton" type="Button" parent="Center/HBoxContainer/Menu" unique_id=1434532120]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
+theme_override_font_sizes/font_size = 16
 text = "Settings"
 
 [node name="QuitButton" type="Button" parent="Center/HBoxContainer/Menu" unique_id=1976189686]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
-text = "Quit"
+theme_override_font_sizes/font_size = 16
+text = "Leave"
 
 [node name="Leaderboard" type="PanelContainer" parent="Center/HBoxContainer" unique_id=878383144]
 unique_name_in_owner = true
@@ -100,12 +103,16 @@ layout_mode = 2
 [node name="Status" type="Label" parent="Center/HBoxContainer/Leaderboard/MarginContainer/VBoxContainer" unique_id=2001227846]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 16
 text = "Loading..."
 
 [node name="RefreshButton" type="Button" parent="Center/HBoxContainer/Leaderboard/MarginContainer/VBoxContainer" unique_id=1932216648]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Refresh!"
+theme_override_font_sizes/font_size = 16
+text = "Refresh"
+flat = true
+alignment = 0
 
 [node name="SettingsMenu" parent="Center" unique_id=1493758125 instance=ExtResource("2_settings")]
 unique_name_in_owner = true

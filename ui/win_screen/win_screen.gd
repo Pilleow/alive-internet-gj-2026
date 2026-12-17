@@ -8,12 +8,14 @@ extends Control
 @onready var _saving_overlay: Control = %SavingOverlay
 @onready var _saving_label: Label = %SavingLabel
 @onready var _spinner: Control = %Spinner
+@onready var _high_score: CanvasItem = %HighScore
 @onready var score := $Center/VBox/Final_score
 
 
 func _ready() -> void:
 	Game.ended = true
 	_saving_overlay.hide()
+	_high_score.hide()
 	Audio.play_sfx(load("res://assets/sfx/win/3b.wav"), -15)
 	_play_again_button.pressed.connect(Game.start_game)
 	_main_menu_button.pressed.connect(Game.go_to_main_menu)
@@ -22,6 +24,11 @@ func _ready() -> void:
 	UiHelpers.setup_menu(self, _play_again_button)
 
 	score.text = "Score: " + str(Score.value)
+
+	# nowy rekord – nadpisujemy best score i pokazujemy napis (gra testowa sie nie liczy)
+	if not Score.is_test and Score.value > Score.best_score:
+		Score.best_score = Score.value
+		_high_score.show()
 
 	if Score.is_test:
 		score.text += " (not submitted: test)"

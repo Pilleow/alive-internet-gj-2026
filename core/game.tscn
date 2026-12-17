@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bbolge8ktxnug"]
 
 [ext_resource type="Script" uid="uid://c06jdt1gt1qio" path="res://core/game.gd" id="1_game"]
-[ext_resource type="PackedScene" uid="uid://cgp7xhuh5egib" path="res://levels/level_1.tscn" id="2_gjr3k"]
 [ext_resource type="PackedScene" uid="uid://djgq2f3452f4k" path="res://ui/main_menu/main_menu.tscn" id="2_menu"]
 [ext_resource type="PackedScene" uid="uid://bixofj62ri0lp" path="res://ui/win_screen/win_screen.tscn" id="3_win"]
 [ext_resource type="PackedScene" uid="uid://bwms6lwj3lg5v" path="res://ui/input_tutorial_screen/input_tutorial_screen.tscn" id="4_gjr3k"]
@@ -230,7 +229,7 @@ void fragment() {
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4cdhi"]
 shader = SubResource("Shader_gjr3k")
-shader_parameter/curvature = 0.13499999698248
+shader_parameter/curvature = 0.0
 shader_parameter/fill_screen = true
 shader_parameter/edge_softness = 0.003
 shader_parameter/aberration_strength = 0.005
@@ -259,7 +258,7 @@ shader_parameter/ntsc_strength = 0.999999977648
 [node name="Game" type="Node" unique_id=601144277]
 process_mode = 3
 script = ExtResource("1_game")
-levels = Array[PackedScene]([ExtResource("2_gjr3k")])
+levels = Array[PackedScene]([ExtResource("7_example_level")])
 main_menu_scene = ExtResource("2_menu")
 input_tutorial_scene = ExtResource("4_gjr3k")
 win_scene = ExtResource("3_win")

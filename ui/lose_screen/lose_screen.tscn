@@ -38,17 +38,19 @@ layout_mode = 2
 [node name="Title" type="Label" parent="Center/Menu/VBox" unique_id=632769331]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "Game Over"
+text = "Stop scrolling and go back to work"
 horizontal_alignment = 1
 
 [node name="RetryButton" type="Button" parent="Center/Menu/VBox" unique_id=1175625056]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
-text = "Retry"
+theme_override_font_sizes/font_size = 32
+text = "Okay (new run)"
 
 [node name="MainMenuButton" type="Button" parent="Center/Menu/VBox" unique_id=1732278830]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
-text = "Main Menu"
+theme_override_font_sizes/font_size = 16
+text = "Surrender"

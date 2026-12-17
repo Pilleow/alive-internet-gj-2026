@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Auchon Delivery Driver"
-run/main_scene="uid://cgp7xhuh5egib"
+run/main_scene="uid://d16nnggjtwsmx"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 

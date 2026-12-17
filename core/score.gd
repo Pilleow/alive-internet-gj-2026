@@ -1,9 +1,10 @@
 extends Node
 
-const BOARD_ID := "brd_564e5426-63c5-4457-a29c-81d230356890"
+const BOARD_ID := "brd_87154239-61e9-4dee-8750-472e64ba4a8b"
 
 const SAVE_PATH := "user://profile.cfg"
 const STORAGE_KEY := "player_username"
+const BEST_SCORE_STORAGE_KEY := "player_best_score"
 
 const ADJECTIVES := ["Swift", "Rusty", "Sneaky", "Turbo", "Lucky", "Grumpy", "Silent", "Crazy"]
 const NOUNS := ["Driver", "Fox", "Bandit", "Rocket", "Pigeon", "Wheel", "Ghost", "Badger"]
@@ -14,12 +15,27 @@ var value := 0
 var username := ""
 var is_test := false
 
+# true po wczytaniu zapisanych danych – wczesniej setter niczego nie zapisuje
+var _loaded := false
+
+## Najlepszy wynik gracza – przypisanie automatycznie zapisuje go w pamieci stalej
+var best_score := 0:
+	set(new_value):
+		best_score = new_value
+		if _loaded:
+			_save_string(BEST_SCORE_STORAGE_KEY, "best_score", str(new_value))
+
 
 func _ready() -> void:
-	username = _load_username()
+	username = _load_string(STORAGE_KEY, "username")
 	if username.is_empty():
 		username = _generate_username()
-		_save_username(username)
+		_save_string(STORAGE_KEY, "username", username)
+
+	var stored_best := _load_string(BEST_SCORE_STORAGE_KEY, "best_score")
+	best_score = stored_best.to_int() if stored_best.is_valid_int() else 0
+
+	_loaded = true
 
 
 func _generate_username() -> String:
@@ -32,27 +48,29 @@ func _generate_username() -> String:
 	]
 
 
-func _load_username() -> String:
+## Odczyt: na webie z localStorage (storage_key), na desktopie z pliku cfg (sekcja "player", cfg_key)
+func _load_string(storage_key: String, cfg_key: String) -> String:
 	if OS.has_feature("web"):
 		var stored = JavaScriptBridge.eval(
-			"(function(){ try { return localStorage.getItem('%s'); } catch(e) { return null; } })()" % STORAGE_KEY,
+			"(function(){ try { return localStorage.getItem('%s'); } catch(e) { return null; } })()" % storage_key,
 			true)
 		return stored if stored is String else ""
 
 	var cfg := ConfigFile.new()
 	if cfg.load(SAVE_PATH) == OK:
-		return cfg.get_value("player", "username", "")
+		return str(cfg.get_value("player", cfg_key, ""))
 	return ""
 
 
-func _save_username(name: String) -> void:
+## Zapis: na webie do localStorage (storage_key), na desktopie do pliku cfg (sekcja "player", cfg_key)
+func _save_string(storage_key: String, cfg_key: String, text: String) -> void:
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval(
-			"(function(){ try { localStorage.setItem('%s', %s); } catch(e) {} })()" % [STORAGE_KEY, JSON.stringify(name)],
+			"(function(){ try { localStorage.setItem('%s', %s); } catch(e) {} })()" % [storage_key, JSON.stringify(text)],
 			true)
 		return
 
 	var cfg := ConfigFile.new()
 	cfg.load(SAVE_PATH)  # keep other saved values if the file already exists
-	cfg.set_value("player", "username", name)
+	cfg.set_value("player", cfg_key, text)
 	cfg.save(SAVE_PATH)

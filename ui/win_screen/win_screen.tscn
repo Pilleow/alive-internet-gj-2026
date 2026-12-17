@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d2r2rkfnwljr" path="res://ui/win_screen/win_screen.gd" id="1_win"]
 [ext_resource type="Script" uid="uid://c62pnpsn8ndcu" path="res://ui/win_screen/spinner.gd" id="2_dcw1d"]
 [ext_resource type="AudioStream" uid="uid://cmg6yydh7paka" path="res://assets/music/main_theme_auchan.wav" id="2_oklgd"]
+[ext_resource type="Texture2D" uid="uid://d1s8xwig2v0dd" path="res://assets/sprites/ui/laurel.png" id="4_tcstv"]
 
 [node name="WinScreen" type="Control" unique_id=966321852]
 layout_mode = 3
@@ -23,27 +24,56 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0784314, 0.0823529, 0.129412, 1)
 
+[node name="HighScore" type="Node2D" parent="." unique_id=136287228]
+unique_name_in_owner = true
+position = Vector2(0, 83)
+
+[node name="Label" type="Label" parent="HighScore" unique_id=686379450]
+offset_left = 914.0
+offset_top = 550.0
+offset_right = 1009.0
+offset_bottom = 584.0
+theme_override_colors/font_color = Color(1, 0.78431374, 0.011764706, 1)
+text = "New PR!"
+
+[node name="Sprite2D" type="Sprite2D" parent="HighScore" unique_id=1460609505]
+position = Vector2(731, 505.12)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("4_tcstv")
+
+[node name="Sprite2D2" type="Sprite2D" parent="HighScore" unique_id=1209383142]
+position = Vector2(1186, 505.12)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("4_tcstv")
+flip_h = true
+
+[node name="Title" type="Label" parent="." unique_id=404858224]
+layout_mode = 0
+offset_left = 639.0
+offset_top = 358.0
+offset_right = 1293.0
+offset_bottom = 495.0
+theme_override_font_sizes/font_size = 48
+text = "Attention has been spanned"
+horizontal_alignment = 1
+
 [node name="Center" type="CenterContainer" parent="." unique_id=129043327]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 140.0
+offset_bottom = 140.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBox" type="VBoxContainer" parent="Center" unique_id=1848309436]
 layout_mode = 2
-theme_override_constants/separation = 66
-
-[node name="Title" type="Label" parent="Center/VBox" unique_id=404858224]
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "You Won!"
-horizontal_alignment = 1
+theme_override_constants/separation = 145
 
 [node name="Final_score" type="Label" parent="Center/VBox" unique_id=902059533]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0, 1)
+theme_override_colors/font_color = Color(1, 0.7833333, 0, 1)
 theme_override_font_sizes/font_size = 64
 text = "Score: 2137"
 horizontal_alignment = 1
@@ -58,15 +88,15 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Play Again"
+theme_override_font_sizes/font_size = 32
+text = "One more"
 
 [node name="MainMenuButton" type="Button" parent="Center/VBox/ButtonsStack/Buttons" unique_id=1620266225]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Main Menu"
+theme_override_font_sizes/font_size = 16
+text = "I'm out"
 
 [node name="SavingOverlay" type="PanelContainer" parent="Center/VBox/ButtonsStack" unique_id=155314437]
 unique_name_in_owner = true
