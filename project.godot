@@ -23,9 +23,9 @@ InputHints="*res://core/input_hints.tscn"
 Audio="*res://core/audio.gd"
 Game="*res://core/game.tscn"
 Debug="*res://core/debug.tscn"
-Util="*uid://d2kuuf53ptuae"
-AttentionSpan="*uid://b77cb5xc77uft"
-Score="*uid://busi6njcqbi6o"
+Util="*res://core/util.gd"
+AttentionSpan="*res://core/attention_span.gd"
+Score="*res://core/score.gd"
 Leadr="*uid://baoovgitc2weh"
 
 [debug]
