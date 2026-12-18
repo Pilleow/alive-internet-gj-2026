@@ -100,7 +100,7 @@ stream = ExtResource("2_ft3cx")
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=354118379]
 modulate = Color(1, 1, 1, 0.19607843)
 color = Color(0.99215686, 0.007843138, 0, 1)
-polygon = PackedVector2Array(140, 140, 40, 40, 40, -40, 140, -140, 240, -80, 260, 0, 240, 80)
+polygon = PackedVector2Array(140, 140, 40, 40, 40.000015, 6.8132324, 40, -40, 140, -140, 240, -80, 260, 0, 240, 80)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

@@ -54,6 +54,8 @@ policeCamera=""
 deliveryArea=""
 deliveryAreasGroup=""
 deliveryAreaCandidate=""
+cameraCandidate=""
+camerasGroup=""
 
 [gui]
 

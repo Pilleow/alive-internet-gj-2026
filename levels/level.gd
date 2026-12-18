@@ -35,16 +35,19 @@ var min_car_hp := 0
 @export var time_to_10_percent: float = 500.0
 
 func _ready():
-	Game.shader.material.set_shader_parameter("curvature", 0.135)
+	Game.shader.set_fisheye(true)
 	Audio.clear_music_low_pass(1.0)
 	Events.delivery_completed.connect(increment_total_delivered)
 	Events.car_damaged.connect(substract_car_hp)
+	MapGenerator.generate()
+	Events.map_updated.emit()
+	total_deliveryAreas = get_tree().get_nodes_in_group("deliveryArea").size()
 	Score.value = Score.max
 	if name == "TestLevel":
 		Score.is_test = true
 
 func _exit_tree() -> void:
-	Game.shader.material.set_shader_parameter("curvature", 0)
+	Game.shader.set_fisheye(false)
 	pass
 
 func increment_total_delivered():
@@ -58,12 +61,12 @@ func calculate_score() -> int:
 	if not level_finished:
 		var player := get_tree().get_first_node_in_group("player")
 		var penalty_factor := 1.0
-		if player:
-			var police_penalty := player.find_child("PolicePenalty", true, false)
-			if police_penalty and max_penalties > 0:
-				var penalty = police_penalty.penalties
-				if penalty:
-					penalty_factor = clampf(1.0 - float(penalty) / float(max_penalties) / 3.0, 0.0, 1.0)
+		#if player:
+			#var police_penalty := player.find_child("PolicePenalty", true, false)
+			#if police_penalty and max_penalties > 0:
+				#var penalty = police_penalty.penalties
+				#if penalty:
+					#penalty_factor = clampf(1.0 - float(penalty) / float(max_penalties) / 3.0, 0.0, 1.0)
 
 		var span := maxf(time_to_10_percent, 0.001)
 		var factor := exp(-(log(10.0) / span) * maxf(elapsed_time, 0.0))

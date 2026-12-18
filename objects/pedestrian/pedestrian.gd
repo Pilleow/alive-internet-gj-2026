@@ -6,7 +6,6 @@ extends PathFollow2D
 @onready var body2: ColorRect = $Body2
 @onready var hair1: ColorRect = $Hair
 @onready var hair2: ColorRect = $Hair2
-@onready var blood: ColorRect = $Blood
 var speed := 60.0
 var runover := false
 

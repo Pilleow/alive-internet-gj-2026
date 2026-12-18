@@ -15,7 +15,8 @@ offset_right = 200.0
 offset_bottom = 200.0
 color = Color(0.3094, 0.31807002, 0.34, 1)
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=665110550]
+[node name="Building" type="ColorRect" parent="." unique_id=665110550]
+z_index = 2
 offset_left = -150.0
 offset_top = -150.0
 offset_right = 150.0
@@ -24,15 +25,32 @@ color = Color(0.448, 0.47973335, 0.56, 1)
 
 [node name="daL" type="Marker2D" parent="." unique_id=2074169822 groups=["deliveryAreaCandidate"]]
 position = Vector2(-195, 0)
+rotation = -1.5707964
 
 [node name="daR" type="Marker2D" parent="." unique_id=1409205741 groups=["deliveryAreaCandidate"]]
 position = Vector2(195, 0)
-rotation = -3.1415927
+rotation = -4.712389
 
 [node name="daB" type="Marker2D" parent="." unique_id=409439724 groups=["deliveryAreaCandidate"]]
 position = Vector2(0, 195)
-rotation = -1.5707964
+rotation = -3.1415927
 
 [node name="daT" type="Marker2D" parent="." unique_id=884032499 groups=["deliveryAreaCandidate"]]
 position = Vector2(0, -195)
-rotation = -4.712389
+rotation = -6.2831855
+
+[node name="ca1" type="Marker2D" parent="." unique_id=1394853191 groups=["cameraCandidate"]]
+position = Vector2(150, -150)
+rotation = -7.0685835
+
+[node name="ca2" type="Marker2D" parent="." unique_id=561707250 groups=["cameraCandidate"]]
+position = Vector2(150, 150)
+rotation = -5.4977875
+
+[node name="ca3" type="Marker2D" parent="." unique_id=1153766813 groups=["cameraCandidate"]]
+position = Vector2(-150, 150)
+rotation = -3.926991
+
+[node name="ca4" type="Marker2D" parent="." unique_id=319170236 groups=["cameraCandidate"]]
+position = Vector2(-150, -150)
+rotation = -2.3561945

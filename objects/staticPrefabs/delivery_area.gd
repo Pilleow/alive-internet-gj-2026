@@ -3,6 +3,7 @@ extends Area2D
 @onready var timer: Timer = $Timer
 @onready var progressbar: ProgressBar = $ProgressBar
 var car: Node2D = null
+var active := false
 
 
 func _ready() -> void:
@@ -11,6 +12,12 @@ func _ready() -> void:
 	progressbar.max_value = timer.wait_time
 	progressbar.value = 0.0
 	progressbar.visible = false
+	if active:
+		show()
+		$CollisionShape2D.disabled = false
+	else:
+		hide()
+		$CollisionShape2D.disabled = true
 
 
 func _physics_process(_delta: float) -> void:

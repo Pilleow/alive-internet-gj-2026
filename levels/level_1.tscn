@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://ivw0vyf0t4d8" path="res://objects/player/car.tscn" id="2_bt44k"]
 [ext_resource type="AudioStream" uid="uid://cmg6yydh7paka" path="res://assets/music/main_theme_auchan.wav" id="2_gwceb"]
 [ext_resource type="PackedScene" uid="uid://dav8b0v1ckyy0" path="res://objects/map/map.tscn" id="4_kx6l7"]
-[ext_resource type="PackedScene" uid="uid://2sfwnjif0ul4" path="res://objects/policeCamera/police_camera.tscn" id="5_n46q3"]
 [ext_resource type="Script" uid="uid://b5hin1mtfba1v" path="res://objects/pedestrian/pedestrian_path.gd" id="7_l53as"]
 
 [sub_resource type="Curve2D" id="Curve2D_gwceb"]
@@ -19,39 +18,7 @@ music = ExtResource("2_gwceb")
 
 [node name="Map" parent="." unique_id=1414994076 instance=ExtResource("4_kx6l7")]
 
-[node name="Cameras" type="Node" parent="." unique_id=155433951]
-
-[node name="PoliceCamera" parent="Cameras" unique_id=1206527984 instance=ExtResource("5_n46q3")]
-position = Vector2(553.00006, 315.00006)
-rotation = 0.7853982
-
-[node name="PoliceCamera2" parent="Cameras" unique_id=1291873791 instance=ExtResource("5_n46q3")]
-position = Vector2(1126.0001, 940.00006)
-rotation = 0.7853982
-
-[node name="PoliceCamera3" parent="Cameras" unique_id=118228145 instance=ExtResource("5_n46q3")]
-position = Vector2(1751, 367.00012)
-rotation = 0.7853982
-
-[node name="PoliceCamera4" parent="Cameras" unique_id=571586025 instance=ExtResource("5_n46q3")]
-position = Vector2(-415, 876.00006)
-rotation = 1.1578888
-
-[node name="PoliceCamera5" parent="Cameras" unique_id=1319122005 instance=ExtResource("5_n46q3")]
-position = Vector2(-1141, -165)
-rotation = 0.19778964
-
-[node name="PoliceCamera6" parent="Cameras" unique_id=1770361751 instance=ExtResource("5_n46q3")]
-position = Vector2(-250.00006, -700)
-rotation = 4.2095923
-
-[node name="PoliceCamera7" parent="Cameras" unique_id=886355816 instance=ExtResource("5_n46q3")]
-position = Vector2(1037.9999, -526)
-rotation = 5.267756
-
-[node name="PoliceCamera8" parent="Cameras" unique_id=955512615 instance=ExtResource("5_n46q3")]
-position = Vector2(-1410.0001, 805)
-rotation = 4.1973352
+[node name="Cameras" type="Node" parent="." unique_id=155433951 groups=["camerasGroup"]]
 
 [node name="Delivery" type="Node" parent="." unique_id=1850494681 groups=["deliveryAreasGroup"]]
 
