@@ -1,215 +1,410 @@
 [gd_scene format=3 uid="uid://dav8b0v1ckyy0"]
 
+[ext_resource type="PackedScene" uid="uid://c36jycyta5fdq" path="res://objects/houses/house_suburb.tscn" id="1_7dcko"]
+[ext_resource type="PackedScene" uid="uid://dp6h554vng01o" path="res://objects/houses/house_center.tscn" id="2_1nwa6"]
 [ext_resource type="PackedScene" uid="uid://c6fvf7vox5mqm" path="res://objects/staticPrefabs/wall.tscn" id="2_7dcko"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1nwa6"]
+size = Vector2(1000, 1000)
 
 [node name="Map" type="Node" unique_id=1414994076]
 
-[node name="suburbs" type="Node2D" parent="." unique_id=179846438]
-position = Vector2(-1531, 708.00006)
-rotation = -0.24137612
+[node name="ColorRect" type="ColorRect" parent="." unique_id=969602509]
+offset_left = -3824.0
+offset_top = -2766.0
+offset_right = 3505.0
+offset_bottom = 3669.0
+color = Color(0, 0, 0, 1)
 
-[node name="Wall" parent="suburbs" unique_id=1568387038 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.63600004, 0.22000003, 1)
-position = Vector2(-416.00006, -308)
-scale = Vector2(5, 3)
+[node name="Green" type="Node2D" parent="." unique_id=1015281455]
 
-[node name="Wall2" parent="suburbs" unique_id=2025164911 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.63600004, 0.22000003, 1)
-position = Vector2(333.99994, -308)
-scale = Vector2(5, 3)
+[node name="ColorRect2" type="ColorRect" parent="Green" unique_id=1878176051]
+offset_left = -604.0
+offset_top = 1075.0
+offset_right = 95.0
+offset_bottom = 1127.0
+color = Color(0.41579995, 0.77, 0.4453166, 1)
 
-[node name="Wall3" parent="suburbs" unique_id=1752356260 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.63600004, 0.22000003, 1)
-position = Vector2(1083.9999, -308)
-scale = Vector2(5, 3)
+[node name="ColorRect11" type="ColorRect" parent="Green" unique_id=1748774454]
+offset_left = 294.0
+offset_top = 1075.0
+offset_right = 2194.0
+offset_bottom = 1127.4634
+color = Color(0.41579995, 0.77, 0.4453166, 1)
 
-[node name="Wall5" parent="suburbs" unique_id=556383156 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.63600004, 0.22000003, 1)
-position = Vector2(-416.00006, -908)
-scale = Vector2(5, 3)
+[node name="ColorRect3" type="ColorRect" parent="Green" unique_id=111175076]
+offset_left = -604.0
+offset_top = 1205.0
+offset_right = 95.0
+offset_bottom = 2404.0
+color = Color(0.41579995, 0.77, 0.4453166, 1)
 
-[node name="Wall6" parent="suburbs" unique_id=437736881 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.63600004, 0.22000003, 1)
-position = Vector2(333.99994, -908)
-scale = Vector2(5, 3)
+[node name="ColorRect10" type="ColorRect" parent="Green" unique_id=881783520]
+offset_left = 2332.0
+offset_top = 1075.0
+offset_right = 2445.0
+offset_bottom = 2190.0
+color = Color(0.41579995, 0.77, 0.4453166, 1)
 
-[node name="Wall7" parent="suburbs" unique_id=45645924 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.44, 0.44, 1)
-position = Vector2(1083.9999, -908)
-scale = Vector2(5, 3)
+[node name="ColorRect4" type="ColorRect" parent="Green" unique_id=2134627528]
+offset_left = 8.0
+offset_top = -198.0
+offset_right = 388.0
+offset_bottom = 992.0
+color = Color(0.41579995, 0.77, 0.4453166, 1)
 
-[node name="Wall4" parent="suburbs" unique_id=863849023 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.63600004, 0.22000003, 1)
-position = Vector2(-707.5788, 876.43335)
-scale = Vector2(5, 3)
+[node name="ColorRect5" type="ColorRect" parent="Green" unique_id=642694174]
+offset_left = -604.0
+offset_top = 417.0
+offset_right = 388.0
+offset_bottom = 992.0
+color = Color(0.41579995, 0.77, 0.4453166, 1)
 
-[node name="Wall9" parent="suburbs" unique_id=1296415174 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.63600004, 0.22000003, 1)
-position = Vector2(42.421204, 876.43335)
-scale = Vector2(5, 3)
+[node name="ColorRect7" type="ColorRect" parent="Green" unique_id=1545054026]
+offset_left = 622.0
+offset_top = -1482.0
+offset_right = 2437.0
+offset_bottom = -392.0
+color = Color(0.41579995, 0.77, 0.4453166, 1)
 
-[node name="Wall13" parent="suburbs" unique_id=80445975 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.63600004, 0.22000003, 1)
-position = Vector2(792.42114, 876.43335)
-scale = Vector2(5, 3)
+[node name="ColorRect6" type="ColorRect" parent="Green" unique_id=1785765082]
+offset_left = -879.98016
+offset_top = -242.16284
+offset_right = -11.821716
+offset_bottom = 207.34732
+rotation = -0.7940869
+pivot_offset = Vector2(924.4979, 1.0043335)
+color = Color(0.41579995, 0.77, 0.4453166, 1)
 
-[node name="Wall14" parent="suburbs" unique_id=1028306650 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.63600004, 0.22000003, 1)
-position = Vector2(-707.5788, 276.43335)
-scale = Vector2(5, 3)
+[node name="ColorRect8" type="ColorRect" parent="Green" unique_id=448396206]
+offset_left = -2368.7068
+offset_top = -171.24672
+offset_right = -1551.1401
+offset_bottom = 561.3772
+rotation = -0.77076906
+pivot_offset = Vector2(924.4979, 1.0043335)
+color = Color(0.41579995, 0.77, 0.4453166, 1)
 
-[node name="Wall15" parent="suburbs" unique_id=1355510123 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.63600004, 0.22000003, 1)
-position = Vector2(42.421204, 276.43335)
-scale = Vector2(5, 3)
+[node name="ColorRect9" type="ColorRect" parent="Green" unique_id=1612491249]
+offset_left = -2246.0
+offset_top = 346.0
+offset_right = -794.43335
+offset_bottom = 1078.6239
+pivot_offset = Vector2(924.4979, 1.0043335)
+color = Color(0, 0, 0, 1)
 
-[node name="Wall16" parent="suburbs" unique_id=510416212 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.63600004, 0.22000003, 1)
-position = Vector2(792.42114, 276.43335)
-scale = Vector2(5, 3)
+[node name="River5" parent="Green" unique_id=1568387038 instance=ExtResource("2_7dcko")]
+modulate = Color(0.44, 0.72, 1, 1)
+position = Vector2(-2991.0005, 97)
+rotation = 2.3561945
 
-[node name="Wall8" parent="suburbs" unique_id=323643431 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.44, 0.44, 1)
-position = Vector2(1833.9999, -908)
-scale = Vector2(5, 3)
+[node name="CollisionShape2D" parent="Green/River5" index="0" unique_id=725217130]
+shape = SubResource("RectangleShape2D_1nwa6")
 
-[node name="Wall10" parent="suburbs" unique_id=839880943 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.44, 0.44, 1)
-position = Vector2(333.99994, -1508)
-scale = Vector2(5, 3)
+[node name="ColorRect" parent="Green/River5" index="1" unique_id=1056683415]
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
 
-[node name="Wall11" parent="suburbs" unique_id=1498214583 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.44, 0.44, 1)
-position = Vector2(1083.9999, -1508)
-scale = Vector2(5, 3)
+[node name="River13" parent="Green" unique_id=1285637933 instance=ExtResource("2_7dcko")]
+modulate = Color(0.44, 0.72, 1, 1)
+position = Vector2(-3166.0002, -841)
+rotation = 2.3561945
 
-[node name="Wall12" parent="suburbs" unique_id=827181699 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.44, 0.44, 1)
-position = Vector2(1833.9999, -1508)
-scale = Vector2(5, 3)
+[node name="CollisionShape2D" parent="Green/River13" index="0" unique_id=725217130]
+shape = SubResource("RectangleShape2D_1nwa6")
 
-[node name="Wall17" parent="suburbs" unique_id=1389373449 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.44, 0.44, 1)
-position = Vector2(2536.6602, -735.0221)
-scale = Vector2(5, 3)
+[node name="ColorRect" parent="Green/River13" index="1" unique_id=1056683415]
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
 
-[node name="Wall18" parent="suburbs" unique_id=671654973 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.44, 0.44, 1)
-position = Vector2(2536.6602, -1335.0221)
-scale = Vector2(5, 3)
+[node name="River6" parent="Green" unique_id=1231749234 instance=ExtResource("2_7dcko")]
+modulate = Color(0.44, 0.72, 1, 1)
+position = Vector2(-1400, -1975)
+rotation = 2.3561945
 
-[node name="Wall19" parent="suburbs" unique_id=1981116042 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.44, 0.44, 1)
-position = Vector2(3268.8015, -554.7866)
-scale = Vector2(5, 3)
+[node name="CollisionShape2D" parent="Green/River6" index="0" unique_id=725217130]
+shape = SubResource("RectangleShape2D_1nwa6")
 
-[node name="Wall20" parent="suburbs" unique_id=280766164 instance=ExtResource("2_7dcko")]
-modulate = Color(1, 0.44, 0.44, 1)
-position = Vector2(3268.8015, -1154.7866)
-scale = Vector2(5, 3)
+[node name="ColorRect" parent="Green/River6" index="1" unique_id=1056683415]
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
+
+[node name="River7" parent="Green" unique_id=1217238371 instance=ExtResource("2_7dcko")]
+modulate = Color(0.44, 0.72, 1, 1)
+position = Vector2(-2973, -1797.0001)
+rotation = 2.3561945
+
+[node name="CollisionShape2D" parent="Green/River7" index="0" unique_id=725217130]
+shape = SubResource("RectangleShape2D_1nwa6")
+
+[node name="ColorRect" parent="Green/River7" index="1" unique_id=1056683415]
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
+
+[node name="River8" parent="Green" unique_id=197292663 instance=ExtResource("2_7dcko")]
+modulate = Color(0.44, 0.72, 1, 1)
+position = Vector2(-565, -2041.9999)
+rotation = 2.3561945
+
+[node name="CollisionShape2D" parent="Green/River8" index="0" unique_id=725217130]
+shape = SubResource("RectangleShape2D_1nwa6")
+
+[node name="ColorRect" parent="Green/River8" index="1" unique_id=1056683415]
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
+
+[node name="River9" parent="Green" unique_id=494811808 instance=ExtResource("2_7dcko")]
+modulate = Color(0.44, 0.72, 1, 1)
+position = Vector2(231.99994, -2113)
+rotation = 2.3561945
+
+[node name="CollisionShape2D" parent="Green/River9" index="0" unique_id=725217130]
+shape = SubResource("RectangleShape2D_1nwa6")
+
+[node name="ColorRect" parent="Green/River9" index="1" unique_id=1056683415]
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
+
+[node name="River10" parent="Green" unique_id=210967518 instance=ExtResource("2_7dcko")]
+modulate = Color(0.44, 0.72, 1, 1)
+position = Vector2(-3056, 2812)
+rotation = 2.3561945
+
+[node name="CollisionShape2D" parent="Green/River10" index="0" unique_id=725217130]
+shape = SubResource("RectangleShape2D_1nwa6")
+
+[node name="ColorRect" parent="Green/River10" index="1" unique_id=1056683415]
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
+
+[node name="River11" parent="Green" unique_id=1788588836 instance=ExtResource("2_7dcko")]
+modulate = Color(0.44, 0.72, 1, 1)
+position = Vector2(2821, -2106)
+rotation = 2.3561945
+
+[node name="CollisionShape2D" parent="Green/River11" index="0" unique_id=725217130]
+shape = SubResource("RectangleShape2D_1nwa6")
+
+[node name="ColorRect" parent="Green/River11" index="1" unique_id=1056683415]
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
+
+[node name="River12" parent="Green" unique_id=1097753507 instance=ExtResource("2_7dcko")]
+modulate = Color(0.44, 0.72, 1, 1)
+position = Vector2(2794, 2820.0002)
+rotation = 2.3561945
+
+[node name="CollisionShape2D" parent="Green/River12" index="0" unique_id=725217130]
+shape = SubResource("RectangleShape2D_1nwa6")
+
+[node name="ColorRect" parent="Green/River12" index="1" unique_id=1056683415]
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
+
+[node name="suburbs1" type="Node2D" parent="." unique_id=179846438]
+position = Vector2(-1820, 997)
+
+[node name="HouseSuburb" parent="suburbs1" unique_id=345168399 instance=ExtResource("1_7dcko")]
+position = Vector2(-450, -308)
+
+[node name="HouseSuburb2" parent="suburbs1" unique_id=1600195013 instance=ExtResource("1_7dcko")]
+position = Vector2(200, -308)
+
+[node name="HouseSuburb3" parent="suburbs1" unique_id=266508512 instance=ExtResource("1_7dcko")]
+position = Vector2(-450, 200)
+
+[node name="HouseSuburb4" parent="suburbs1" unique_id=869185276 instance=ExtResource("1_7dcko")]
+position = Vector2(200, 200)
+
+[node name="HouseSuburb5" parent="suburbs1" unique_id=1252361440 instance=ExtResource("1_7dcko")]
+position = Vector2(850, -308)
+
+[node name="HouseSuburb6" parent="suburbs1" unique_id=1798598024 instance=ExtResource("1_7dcko")]
+position = Vector2(850, 200)
+
+[node name="HouseSuburb7" parent="suburbs1" unique_id=2122108144 instance=ExtResource("1_7dcko")]
+position = Vector2(-450, 699.99994)
+
+[node name="HouseSuburb8" parent="suburbs1" unique_id=1429028075 instance=ExtResource("1_7dcko")]
+position = Vector2(200, 699.99994)
+
+[node name="HouseSuburb9" parent="suburbs1" unique_id=437438665 instance=ExtResource("1_7dcko")]
+position = Vector2(-450, 1208)
+
+[node name="HouseSuburb10" parent="suburbs1" unique_id=514137747 instance=ExtResource("1_7dcko")]
+position = Vector2(200, 1208)
+
+[node name="HouseSuburb11" parent="suburbs1" unique_id=1469891361 instance=ExtResource("1_7dcko")]
+position = Vector2(850, 699.99994)
+
+[node name="HouseSuburb12" parent="suburbs1" unique_id=744034986 instance=ExtResource("1_7dcko")]
+position = Vector2(850, 1208)
+
+[node name="suburbs2" type="Node2D" parent="." unique_id=735818324]
+position = Vector2(-825, -301)
+rotation = 2.3561945
+
+[node name="HouseSuburb" parent="suburbs2" unique_id=1933373283 instance=ExtResource("1_7dcko")]
+position = Vector2(-450, -308)
+
+[node name="HouseSuburb2" parent="suburbs2" unique_id=399863171 instance=ExtResource("1_7dcko")]
+position = Vector2(200, -308)
+
+[node name="HouseSuburb3" parent="suburbs2" unique_id=363722395 instance=ExtResource("1_7dcko")]
+position = Vector2(-450, 200)
+
+[node name="HouseSuburb4" parent="suburbs2" unique_id=1700831130 instance=ExtResource("1_7dcko")]
+position = Vector2(200, 200)
+
+[node name="HouseSuburb5" parent="suburbs2" unique_id=1980073017 instance=ExtResource("1_7dcko")]
+position = Vector2(350.72485, 1723.9264)
+
+[node name="HouseSuburb6" parent="suburbs2" unique_id=1604867672 instance=ExtResource("1_7dcko")]
+position = Vector2(-1095.3085, -301.9346)
+
+[node name="HouseSuburb7" parent="suburbs2" unique_id=1735004281 instance=ExtResource("1_7dcko")]
+position = Vector2(-450, 699.99994)
+
+[node name="HouseSuburb8" parent="suburbs2" unique_id=1323328815 instance=ExtResource("1_7dcko")]
+position = Vector2(200, 699.99994)
+
+[node name="HouseSuburb9" parent="suburbs2" unique_id=1285981095 instance=ExtResource("1_7dcko")]
+position = Vector2(-1100.2582, 205.06093)
+
+[node name="HouseSuburb10" parent="suburbs2" unique_id=486640622 instance=ExtResource("1_7dcko")]
+position = Vector2(200, 1208)
+
+[node name="HouseSuburb11" parent="suburbs2" unique_id=779994687 instance=ExtResource("1_7dcko")]
+position = Vector2(850, 699.99994)
+
+[node name="HouseSuburb12" parent="suburbs2" unique_id=122129918 instance=ExtResource("1_7dcko")]
+position = Vector2(850, 1208)
 
 [node name="center" type="Node2D" parent="." unique_id=526716503]
-position = Vector2(36, 23.999998)
-rotation = 0.04415569
+position = Vector2(245, 202)
 
-[node name="Wall" parent="center" unique_id=1226902169 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(328, 66)
-scale = Vector2(4, 4)
+[node name="HouseCenter" parent="center" unique_id=1367420478 instance=ExtResource("2_1nwa6")]
+position = Vector2(249, 2000)
 
-[node name="Wall2" parent="center" unique_id=123288573 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(928, 66)
-scale = Vector2(4, 4)
+[node name="HouseCenter2" parent="center" unique_id=1919927778 instance=ExtResource("2_1nwa6")]
+position = Vector2(749, 2000)
 
-[node name="Wall3" parent="center" unique_id=663182024 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(1528, 66)
-scale = Vector2(4, 4)
+[node name="HouseCenter3" parent="center" unique_id=1459378520 instance=ExtResource("2_1nwa6")]
+position = Vector2(1249, 2000)
 
-[node name="Wall4" parent="center" unique_id=1122146038 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(2128, 66)
-scale = Vector2(4, 4)
+[node name="HouseCenter4" parent="center" unique_id=1564129717 instance=ExtResource("2_1nwa6")]
+position = Vector2(1749, 2000)
 
-[node name="Wall5" parent="center" unique_id=2135930930 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(328, 666)
-scale = Vector2(4, 4)
+[node name="HouseCenter5" parent="center" unique_id=2099637925 instance=ExtResource("2_1nwa6")]
+position = Vector2(249, 1600)
 
-[node name="Wall6" parent="center" unique_id=403890678 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(928, 666)
-scale = Vector2(4, 4)
+[node name="HouseCenter6" parent="center" unique_id=2117695526 instance=ExtResource("2_1nwa6")]
+position = Vector2(749, 1600)
 
-[node name="Wall7" parent="center" unique_id=40842248 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(1528, 666)
-scale = Vector2(4, 4)
+[node name="HouseCenter7" parent="center" unique_id=402150996 instance=ExtResource("2_1nwa6")]
+position = Vector2(1249, 1600)
 
-[node name="Wall8" parent="center" unique_id=1603318909 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(2128, 666)
-scale = Vector2(4, 4)
+[node name="HouseCenter8" parent="center" unique_id=1631569349 instance=ExtResource("2_1nwa6")]
+position = Vector2(1749, 1600)
 
-[node name="Wall9" parent="center" unique_id=780197351 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(328, 1266)
-scale = Vector2(4, 4)
+[node name="HouseCenter9" parent="center" unique_id=1262671362 instance=ExtResource("2_1nwa6")]
+position = Vector2(249, 1200)
 
-[node name="Wall10" parent="center" unique_id=544884544 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(928, 1266)
-scale = Vector2(4, 4)
+[node name="HouseCenter10" parent="center" unique_id=1269352509 instance=ExtResource("2_1nwa6")]
+position = Vector2(749, 1200)
 
-[node name="Wall11" parent="center" unique_id=639440601 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(1528, 1266)
-scale = Vector2(4, 4)
+[node name="HouseCenter11" parent="center" unique_id=1355785903 instance=ExtResource("2_1nwa6")]
+position = Vector2(1249, 1200)
 
-[node name="Wall12" parent="center" unique_id=278911406 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(2128, 1266)
-scale = Vector2(4, 4)
+[node name="HouseCenter12" parent="center" unique_id=1837428067 instance=ExtResource("2_1nwa6")]
+position = Vector2(1749, 1200)
 
-[node name="Wall13" parent="center" unique_id=508017081 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(328, 1866)
-scale = Vector2(4, 4)
+[node name="HouseCenter13" parent="center" unique_id=786012682 instance=ExtResource("2_1nwa6")]
+position = Vector2(500, 600)
 
-[node name="Wall14" parent="center" unique_id=170174910 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(928, 1866)
-scale = Vector2(4, 4)
+[node name="HouseCenter14" parent="center" unique_id=902509965 instance=ExtResource("2_1nwa6")]
+position = Vector2(1000, 600)
 
-[node name="Wall15" parent="center" unique_id=172826253 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(1528, 1866)
-scale = Vector2(4, 4)
+[node name="HouseCenter15" parent="center" unique_id=230513396 instance=ExtResource("2_1nwa6")]
+position = Vector2(1500, 600)
 
-[node name="Wall16" parent="center" unique_id=1135470294 instance=ExtResource("2_7dcko")]
-modulate = Color(0.5848, 0.6086, 0.68, 1)
-position = Vector2(2128, 1866)
-scale = Vector2(4, 4)
+[node name="HouseCenter16" parent="center" unique_id=1974999415 instance=ExtResource("2_1nwa6")]
+position = Vector2(2000, 600)
 
-[node name="River" parent="." unique_id=1911116371 instance=ExtResource("2_7dcko")]
-modulate = Color(0.44, 0.72, 1, 1)
-position = Vector2(-148, 3219)
-scale = Vector2(200.79, 12.8)
+[node name="HouseCenter17" parent="center" unique_id=46179355 instance=ExtResource("2_1nwa6")]
+position = Vector2(500, 200)
 
-[node name="River2" parent="." unique_id=1537720234 instance=ExtResource("2_7dcko")]
-modulate = Color(0.44, 0.72, 1, 1)
-position = Vector2(-138.00002, -2328)
-scale = Vector2(200.79, 12.8)
+[node name="HouseCenter18" parent="center" unique_id=1259831801 instance=ExtResource("2_1nwa6")]
+position = Vector2(1000, 200)
 
-[node name="River3" parent="." unique_id=634937676 instance=ExtResource("2_7dcko")]
-modulate = Color(0.44, 0.72, 1, 1)
-position = Vector2(3306.9998, -207.00024)
-rotation = 1.5707964
-scale = Vector2(200.79, 12.8)
+[node name="HouseCenter19" parent="center" unique_id=754194022 instance=ExtResource("2_1nwa6")]
+position = Vector2(1500, 200)
 
-[node name="River4" parent="." unique_id=973603937 instance=ExtResource("2_7dcko")]
-modulate = Color(0.44, 0.72, 1, 1)
+[node name="HouseCenter20" parent="center" unique_id=438406014 instance=ExtResource("2_1nwa6")]
+position = Vector2(2000, 200)
+
+[node name="HouseCenter21" parent="center" unique_id=334846719 instance=ExtResource("2_1nwa6")]
+position = Vector2(500, -200)
+
+[node name="HouseCenter22" parent="center" unique_id=1331782015 instance=ExtResource("2_1nwa6")]
+position = Vector2(1000, -200)
+
+[node name="HouseCenter23" parent="center" unique_id=2119403826 instance=ExtResource("2_1nwa6")]
+position = Vector2(1500, -200)
+
+[node name="HouseCenter24" parent="center" unique_id=2018126929 instance=ExtResource("2_1nwa6")]
+position = Vector2(2000, -200)
+
+[node name="rivers" type="Node2D" parent="." unique_id=8286805]
 position = Vector2(-3372.9993, -63.000015)
 rotation = 1.5707964
 scale = Vector2(200.79, 12.8)
+
+[node name="River" parent="rivers" unique_id=1911116371 instance=ExtResource("2_7dcko")]
+modulate = Color(0.44, 0.72, 1, 1)
+position = Vector2(16.345436, -251.95305)
+rotation = -1.5707964
+scale = Vector2(15.686717, 0.063748196)
+
+[node name="River2" parent="rivers" unique_id=1537720234 instance=ExtResource("2_7dcko")]
+modulate = Color(0.44, 0.72, 1, 1)
+position = Vector2(-11.280443, -252.73428)
+rotation = -1.5707964
+scale = Vector2(15.686717, 0.063748196)
+
+[node name="River3" parent="rivers" unique_id=634937676 instance=ExtResource("2_7dcko")]
+modulate = Color(0.44, 0.72, 1, 1)
+position = Vector2(-0.71716976, -521.8749)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="River4" parent="rivers" unique_id=973603937 instance=ExtResource("2_7dcko")]
+modulate = Color(0.44, 0.72, 1, 1)
+scale = Vector2(0.99999994, 0.99999994)
+
+[editable path="Green/River5"]
+[editable path="Green/River13"]
+[editable path="Green/River6"]
+[editable path="Green/River7"]
+[editable path="Green/River8"]
+[editable path="Green/River9"]
+[editable path="Green/River10"]
+[editable path="Green/River11"]
+[editable path="Green/River12"]
