@@ -22,8 +22,9 @@ const SHIRT_COLORS: Array[String] = [
 @onready var blood: ColorRect = $Blood
 var speed := 60.0
 var runover := false
-var base_speed = 60
-var a = 60
+var base_speed := 60
+var a := 60
+var direction := 0
 
 func _ready() -> void:
 	$AudioStreamPlayer2D.stream = Audio.get_random_stream("res://assets/sfx/dead/")
@@ -31,6 +32,9 @@ func _ready() -> void:
 	hair2.visible = false
 	body2.visible = false
 	progress_ratio = randf()
+	
+	direction = -1 if randf() < 0.5 else 1
+	scale.x *= direction
 	
 	var shirt_color := Color(SHIRT_COLORS.pick_random())
 	body1.color = shirt_color
@@ -41,7 +45,7 @@ func _physics_process(delta: float) -> void:
 	if runover:
 		return
 		
-	progress += delta*speed
+	progress += delta * speed * direction
 	if immediateStop():
 		speed = 0
 	else:
@@ -68,7 +72,6 @@ func immediateStop() -> bool:
 		if body.is_in_group("player"):
 			return true
 	return false
-
 
 func car_in_front() -> bool:
 	for body in stopArea.get_overlapping_bodies():

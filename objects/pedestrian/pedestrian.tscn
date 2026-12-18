@@ -15,6 +15,13 @@ size = Vector2(14, 28)
 progress = 630.3594
 script = ExtResource("1_jsmhj")
 
+[node name="Shadow" type="ColorRect" parent="." unique_id=54066035]
+offset_left = -4.0
+offset_top = -11.0
+offset_right = 6.0
+offset_bottom = 11.0
+color = Color(0, 0, 0, 0.2)
+
 [node name="Body" type="ColorRect" parent="." unique_id=752802376]
 offset_left = -1.9999988
 offset_top = -8.0
