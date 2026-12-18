@@ -1,5 +1,17 @@
 extends PathFollow2D
 
+const SHIRT_COLORS: Array[String] = [
+	"#F2EFE9", # złamana biel / krem
+	"#E5D4B3", # jasny beż / piaskowy
+	"#E3C25A", # jasna musztarda
+	"#9EC278", # jasna oliwka / pistacja
+	"#6DB89C", # jasna mięta / szałwia
+	"#6CA6DF", # sprany jasny błękit
+	"#9F8AD9", # przygaszona lawenda
+	"#DB7B97", # sprany róż
+	"#E07865", # jasny koralowy
+]
+
 @onready var stopArea: Area2D = $StopArea2D
 @onready var collisionArea: Area2D = $RunOverArea2D
 @onready var body1: ColorRect = $Body
@@ -9,18 +21,34 @@ extends PathFollow2D
 @onready var blood: ColorRect = $Blood
 var speed := 60.0
 var runover := false
+var base_speed = 60
+var a = 60
 
 func _ready() -> void:
 	$AudioStreamPlayer2D.stream = Audio.get_random_stream("res://assets/sfx/dead/")
-	speed = speed + (randf()-0.5)*20
+	base_speed = speed + (randf()-0.5)*30
 	hair2.visible = false
 	body2.visible = false
 	progress_ratio = randf()
 	
+	var shirt_color := Color(SHIRT_COLORS.pick_random())
+	body1.color = shirt_color
+	body2.color = shirt_color
+	
 
 func _physics_process(delta: float) -> void:
-	if not car_in_front() and not runover:
-		progress += delta*speed
+	if runover:
+		return
+		
+	progress += delta*speed
+	if car_in_front() and speed > 0:
+		speed -= a*delta
+		if speed<0:
+			speed = 0
+	if not car_in_front() and speed < base_speed:
+		speed += a*delta
+		if speed > base_speed:
+			speed = base_speed
 	if collision() and not runover:
 		Events.car_damaged.emit(randi_range(5,10))
 		$AudioStreamPlayer2D.play()
