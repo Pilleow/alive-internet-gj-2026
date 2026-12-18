@@ -51,6 +51,11 @@ theme_override_font_sizes/font_size = 48
 text = "Auchon Delivery Driver"
 horizontal_alignment = 1
 
+[node name="Title2" type="Label" parent="Center/HBoxContainer/Menu" unique_id=330406345]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Next map in: Loading..."
+
 [node name="Spacer" type="Control" parent="Center/HBoxContainer/Menu" unique_id=89172709]
 custom_minimum_size = Vector2(0, 16)
 layout_mode = 2

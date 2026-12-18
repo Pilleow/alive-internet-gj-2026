@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c36jycyta5fdq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrsem"]
+size = Vector2(500, 300)
+
+[node name="HouseSuburb" type="StaticBody2D" unique_id=345168399]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=311692567]
+shape = SubResource("RectangleShape2D_rrsem")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=665110550]
+offset_left = -250.0
+offset_top = -150.0
+offset_right = 250.0
+offset_bottom = 150.0
+color = Color(0.81, 0.26729998, 0.26729998, 1)
+
+[node name="daL" type="Marker2D" parent="." unique_id=2074169822 groups=["deliveryAreaCandidate"]]
+position = Vector2(-295, 0)
+
+[node name="daR" type="Marker2D" parent="." unique_id=1409205741 groups=["deliveryAreaCandidate"]]
+position = Vector2(295, 0)
+rotation = -3.1415927
+
+[node name="daB" type="Marker2D" parent="." unique_id=409439724 groups=["deliveryAreaCandidate"]]
+position = Vector2(0, 195)
+rotation = -1.5707964
+
+[node name="daT" type="Marker2D" parent="." unique_id=884032499 groups=["deliveryAreaCandidate"]]
+position = Vector2(0, -195)
+rotation = -4.712389
