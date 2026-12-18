@@ -27,6 +27,7 @@ Util="*res://core/util.gd"
 AttentionSpan="*res://core/attention_span.gd"
 Score="*uid://busi6njcqbi6o"
 Leadr="*uid://baoovgitc2weh"
+MapGenerator="*uid://dsklo3ewv7t5q"
 
 [debug]
 
@@ -51,6 +52,10 @@ enabled=PackedStringArray("res://addons/leadr/plugin.cfg")
 player="korzen postaci gracza (modul action2d), szuka go kamera"
 policeCamera=""
 deliveryArea=""
+deliveryAreasGroup=""
+deliveryAreaCandidate=""
+cameraCandidate=""
+camerasGroup=""
 
 [gui]
 

@@ -19,9 +19,7 @@ func _ready() -> void:
 "
 
 [sub_resource type="Shader" id="Shader_gjr3k"]
-code = "shader_type canvas_item;
-
-// =====================================================================
+code = "shader_type canvas_item;// =====================================================================
 //  0 = shader na ColorRect nad grą (czyta ekran przez hint_screen_texture)
 //  1 = shader na SubViewportContainer (czyta obraz z SubViewport – szybciej)
 // =====================================================================
@@ -255,6 +253,26 @@ shader_parameter/ntsc_enabled = true
 shader_parameter/ntsc_bleed = 7.10000010579852
 shader_parameter/ntsc_strength = 0.999999977648
 
+[sub_resource type="GDScript" id="GDScript_gjr3k"]
+script/source = "extends ColorRect
+
+var fisheye := true
+var last_fisheye_state := false
+
+
+func toggle_fisheye(b: bool):
+	fisheye = b
+
+func set_fisheye(b = null):
+	if b == null:
+		b = last_fisheye_state
+	last_fisheye_state = b
+	if b and fisheye:
+		material.set_shader_parameter(\"curvature\", 0.135)
+	else:
+		material.set_shader_parameter(\"curvature\", 0)
+"
+
 [node name="Game" type="Node" unique_id=601144277]
 process_mode = 3
 script = ExtResource("1_game")
@@ -296,3 +314,4 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = SubResource("GDScript_gjr3k")

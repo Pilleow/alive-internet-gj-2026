@@ -33,4 +33,7 @@ signal car_damaged(amount: float)
 signal car_hp_changed(current: float, max_val: float)
 
 @warning_ignore("unused_signal")
-signal score_updated()
+signal score_updated
+
+@warning_ignore("unused_signal")
+signal map_updated

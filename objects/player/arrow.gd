@@ -5,6 +5,7 @@ var nearest_area = null
 func _ready() -> void:
 	calc_nearest_area()
 	Events.delivery_completed.connect(calc_nearest_area)
+	Events.map_updated.connect(calc_nearest_area)
 
 
 func _process(delta: float) -> void:

@@ -9,6 +9,7 @@ extends Control
 @onready var _settings_button: Button = %SettingsButton
 @onready var _quit_button: Button = %QuitButton
 @onready var _settings: SettingsMenu = %SettingsMenu
+@onready var _timer: Label = $Center/HBoxContainer/Menu/Timer
 
 
 func _ready() -> void:
@@ -21,6 +22,11 @@ func _ready() -> void:
 	Audio.play_music(music)
 	UiHelpers.setup_menu(self, _play_button)
 	Audio.set_music_low_pass(Audio.menu_low_pass)
+	update_next_map_timer()
+
+func update_next_map_timer():
+	_timer.text = "Next map in: " + MapGenerator.get_time_left_text()
+	get_tree().create_timer(1).timeout.connect(update_next_map_timer)
 
 
 func _open_settings() -> void:
