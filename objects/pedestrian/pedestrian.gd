@@ -14,6 +14,7 @@ const SHIRT_COLORS: Array[String] = [
 
 @onready var stopArea: Area2D = $StopArea2D
 @onready var collisionArea: Area2D = $RunOverArea2D
+@onready var immediateStopArea: Area2D = $ImmediateStopArea2D
 @onready var body1: ColorRect = $Body
 @onready var body2: ColorRect = $Body2
 @onready var hair1: ColorRect = $Hair
@@ -41,14 +42,17 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	progress += delta*speed
-	if car_in_front() and speed > 0:
-		speed -= a*delta
-		if speed<0:
-			speed = 0
-	if not car_in_front() and speed < base_speed:
-		speed += a*delta
-		if speed > base_speed:
-			speed = base_speed
+	if immediateStop():
+		speed = 0
+	else:
+		if car_in_front() and speed > 0:
+			speed -= a*delta
+			if speed<0:
+				speed = 0
+		if not car_in_front() and speed < base_speed:
+			speed += a*delta
+			if speed > base_speed:
+				speed = base_speed
 	if collision() and not runover:
 		Events.car_damaged.emit(randi_range(5,10))
 		$AudioStreamPlayer2D.play()
@@ -58,6 +62,13 @@ func _physics_process(delta: float) -> void:
 		body1.visible = false
 		runover = true
 		
+
+func immediateStop() -> bool:
+	for body in immediateStopArea.get_overlapping_bodies():
+		if body.is_in_group("player"):
+			return true
+	return false
+
 
 func car_in_front() -> bool:
 	for body in stopArea.get_overlapping_bodies():
