@@ -6,11 +6,21 @@
 size = Vector2(8, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jsmhj"]
-size = Vector2(39, 30)
+size = Vector2(62, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nmq6t"]
+size = Vector2(14, 28)
 
 [node name="Pedestrian" type="PathFollow2D" unique_id=2004635094]
 progress = 630.3594
 script = ExtResource("1_jsmhj")
+
+[node name="Shadow" type="ColorRect" parent="." unique_id=54066035]
+offset_left = -4.0
+offset_top = -11.0
+offset_right = 6.0
+offset_bottom = 11.0
+color = Color(0, 0, 0, 0.2)
 
 [node name="Body" type="ColorRect" parent="." unique_id=752802376]
 offset_left = -1.9999988
@@ -54,7 +64,13 @@ shape = SubResource("RectangleShape2D_6hybc")
 [node name="StopArea2D" type="Area2D" parent="." unique_id=180520829]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StopArea2D" unique_id=814058198]
-position = Vector2(24.5, 0)
+position = Vector2(36, 0)
 shape = SubResource("RectangleShape2D_jsmhj")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2058922111]
+
+[node name="ImmediateStopArea2D" type="Area2D" parent="." unique_id=1681428762]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ImmediateStopArea2D" unique_id=753980314]
+position = Vector2(12, 0)
+shape = SubResource("RectangleShape2D_nmq6t")
