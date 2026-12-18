@@ -99,7 +99,7 @@ theme_override_constants/separation = 2
 [node name="Title" type="Label" parent="Center/HBoxContainer/Leaderboard/MarginContainer/VBoxContainer" unique_id=1842114618]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Global Leaderboard"
+text = "Global Leaderboard (All Time)"
 
 [node name="Rows" type="VBoxContainer" parent="Center/HBoxContainer/Leaderboard/MarginContainer/VBoxContainer" unique_id=2722003]
 unique_name_in_owner = true

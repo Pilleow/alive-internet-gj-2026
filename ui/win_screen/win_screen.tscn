@@ -4,6 +4,10 @@
 [ext_resource type="Script" uid="uid://c62pnpsn8ndcu" path="res://ui/win_screen/spinner.gd" id="2_dcw1d"]
 [ext_resource type="AudioStream" uid="uid://cmg6yydh7paka" path="res://assets/music/main_theme_auchan.wav" id="2_oklgd"]
 [ext_resource type="Texture2D" uid="uid://d1s8xwig2v0dd" path="res://assets/sprites/ui/laurel.png" id="4_tcstv"]
+[ext_resource type="Script" uid="uid://6xg50q3x6v2i" path="res://ui/main_menu/leaderboard.gd" id="5_vy4dh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j4s6r"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="WinScreen" type="Control" unique_id=966321852]
 layout_mode = 3
@@ -26,7 +30,7 @@ color = Color(0.0784314, 0.0823529, 0.129412, 1)
 
 [node name="HighScore" type="Node2D" parent="." unique_id=136287228]
 unique_name_in_owner = true
-position = Vector2(0, 83)
+position = Vector2(-344, 44)
 
 [node name="Label" type="Label" parent="HighScore" unique_id=686379450]
 offset_left = 914.0
@@ -49,10 +53,10 @@ flip_h = true
 
 [node name="Title" type="Label" parent="." unique_id=404858224]
 layout_mode = 0
-offset_left = 639.0
-offset_top = 358.0
-offset_right = 1293.0
-offset_bottom = 495.0
+offset_left = 295.0
+offset_top = 319.0
+offset_right = 949.0
+offset_bottom = 456.0
 theme_override_font_sizes/font_size = 48
 text = "Attention has been spanned"
 horizontal_alignment = 1
@@ -62,8 +66,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 140.0
-offset_bottom = 140.0
+offset_left = -344.0
+offset_top = 101.0
+offset_right = -344.0
+offset_bottom = 101.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -121,3 +127,45 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Uploading score..."
+
+[node name="Leaderboard" type="PanelContainer" parent="." unique_id=1051626527]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 0
+offset_left = 1090.0
+offset_top = 345.0
+offset_right = 1690.0
+offset_bottom = 450.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_j4s6r")
+script = ExtResource("5_vy4dh")
+
+[node name="MarginContainer" type="MarginContainer" parent="Leaderboard" unique_id=970866955]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Leaderboard/MarginContainer" unique_id=2064814085]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Leaderboard/MarginContainer/VBoxContainer" unique_id=945874615]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Global Leaderboard (All Time)"
+
+[node name="Rows" type="VBoxContainer" parent="Leaderboard/MarginContainer/VBoxContainer" unique_id=567553608]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Status" type="Label" parent="Leaderboard/MarginContainer/VBoxContainer" unique_id=1692498822]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Loading..."
+
+[node name="RefreshButton" type="Button" parent="Leaderboard/MarginContainer/VBoxContainer" unique_id=287241962]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Refresh"
+flat = true
+alignment = 0
