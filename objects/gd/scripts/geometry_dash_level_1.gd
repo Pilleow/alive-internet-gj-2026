@@ -28,6 +28,8 @@ func _ready() -> void:
 
 
 func _start_run() -> void:
+	%ParallaxBack.autoscroll.x = -160
+	%ParallaxFront.autoscroll.x = -800
 	position.x = map_startpoint
 	plr.position.x = plr_start_x
 	plr.velocity.x = map_speed
@@ -43,12 +45,15 @@ func _physics_process(delta: float) -> void:
 
 	if plr.dead:
 		music.stop()
+		%ParallaxBack.autoscroll.x = 0
+		%ParallaxFront.autoscroll.x = 0
 		plr.velocity.x = 0.0
 		if timer.is_stopped():
 			timer_lvl.stop()
 			timer.start()
 		return
-
+		
+	AttentionSpan.add(10 * delta)
 	position.x -= map_speed * delta
 
 

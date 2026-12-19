@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b8p3sil3c0ane"]
 
 [ext_resource type="Script" uid="uid://dmrdic63g487y" path="res://objects/gd/scripts/character_body_2d.gd" id="1_4y78g"]
-[ext_resource type="Texture2D" uid="uid://k4u1xsx1uit0" path="res://icon.svg" id="2_u6dfw"]
 [ext_resource type="AudioStream" uid="uid://b0ssu7xuquwm2" path="res://assets/sfx/hit/crashBig.wav" id="3_hj1bc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17cce"]
@@ -21,11 +20,8 @@ point_count = 2
 script = ExtResource("1_4y78g")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=844244378]
+position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_17cce")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1563599317]
-scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("2_u6dfw")
 
 [node name="FloorPart" type="CPUParticles2D" parent="." unique_id=1181400215]
 position = Vector2(-45, 46)
@@ -65,3 +61,103 @@ hue_variation_curve = SubResource("Curve_hj1bc")
 
 [node name="Dead" type="AudioStreamPlayer2D" parent="." unique_id=924044072]
 stream = ExtResource("3_hj1bc")
+
+[node name="Body" type="Node2D" parent="." unique_id=315478801]
+
+[node name="ColorRect" type="ColorRect" parent="Body" unique_id=263146228]
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+color = Color(0.44313726, 0.69803923, 0.99215686, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Body" unique_id=1067400278]
+offset_left = 10.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+color = Color(0.1131, 0.87, 0.2266349, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Body" unique_id=1534328748]
+offset_left = -10.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = -18.0
+color = Color(0.1131, 0.87, 0.2266349, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Body" unique_id=1416050457]
+offset_left = -10.0
+offset_top = -50.0
+offset_right = -6.0
+offset_bottom = -18.0
+color = Color(0.055200003, 0.46, 0.11591993, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="Body" unique_id=502434514]
+offset_left = -10.0
+offset_top = -22.0
+offset_right = 14.0
+offset_bottom = -18.0
+color = Color(0.055200003, 0.46, 0.11591993, 1)
+
+[node name="ColorRect13" type="ColorRect" parent="Body" unique_id=1147818063]
+offset_left = -12.0
+offset_top = -18.0
+offset_right = 10.0
+offset_bottom = -14.0
+color = Color(0.18431373, 0.2901961, 0.4117647, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Body" unique_id=1034986363]
+offset_left = -10.0
+offset_top = 18.0
+offset_right = 50.0
+offset_bottom = 50.0
+color = Color(0.1131, 0.87, 0.2266349, 1)
+
+[node name="ColorRect7" type="ColorRect" parent="Body" unique_id=356960119]
+offset_left = 10.0
+offset_top = -18.0
+offset_right = 14.0
+offset_bottom = 18.0
+color = Color(0.055200003, 0.46, 0.11591993, 1)
+
+[node name="ColorRect8" type="ColorRect" parent="Body" unique_id=1880978439]
+offset_left = -10.0
+offset_top = 18.0
+offset_right = 14.0
+offset_bottom = 22.0
+color = Color(0.055200003, 0.46, 0.11591993, 1)
+
+[node name="ColorRect14" type="ColorRect" parent="Body" unique_id=571584336]
+offset_left = -14.0
+offset_top = 14.0
+offset_right = 10.0
+offset_bottom = 18.0
+color = Color(0.18431373, 0.2901961, 0.4117647, 1)
+
+[node name="ColorRect9" type="ColorRect" parent="Body" unique_id=986510092]
+offset_left = -10.0
+offset_top = 18.0
+offset_right = -6.0
+offset_bottom = 50.0
+color = Color(0.055200003, 0.46, 0.11591993, 1)
+
+[node name="ColorRect10" type="ColorRect" parent="Body" unique_id=1872614094]
+offset_left = -14.0
+offset_top = -50.0
+offset_right = -10.0
+offset_bottom = -14.0
+color = Color(0.1845, 0.28973335, 0.41, 1)
+
+[node name="ColorRect11" type="ColorRect" parent="Body" unique_id=1952354006]
+offset_left = 6.0
+offset_top = -16.0
+offset_right = 10.0
+offset_bottom = 16.0
+color = Color(0.1845, 0.28973335, 0.41, 1)
+
+[node name="ColorRect12" type="ColorRect" parent="Body" unique_id=1927564307]
+offset_left = -14.0
+offset_top = 16.0
+offset_right = -10.0
+offset_bottom = 50.0
+color = Color(0.1845, 0.28973335, 0.41, 1)

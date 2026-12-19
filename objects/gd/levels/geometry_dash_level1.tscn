@@ -6,39 +6,424 @@
 [ext_resource type="PackedScene" uid="uid://dviues6u54jmy" path="res://objects/gd/obj/platform.tscn" id="4_7tqpe"]
 [ext_resource type="AudioStream" uid="uid://cmv3hlw35xvn1" path="res://assets/music/gd/geometry_dash_level_shorter.wav" id="5_l5lbj"]
 
+[sub_resource type="GDScript" id="GDScript_l5lbj"]
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	var cld = get_children()
+	for cr in cld:
+		var cr2 = cr.duplicate()
+		cr2.size += Vector2(2, 2)
+		cr2.color = \"#1b0ab0\"
+		add_child(cr2)
+		move_child(cr2, 0)
+"
+
+[sub_resource type="Shader" id="Shader_l5lbj"]
+code = "shader_type canvas_item;
+
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear;
+uniform float blur_radius : hint_range(0.0, 8.0) = 2.0;
+
+void fragment() {
+	vec2 px = SCREEN_PIXEL_SIZE * blur_radius;
+	vec4 sum = vec4(0.0);
+	float total = 0.0;
+	for (int x = -2; x <= 2; x++) {
+		for (int y = -2; y <= 2; y++) {
+			float w = exp(-float(x * x + y * y) / 4.0);
+			sum += texture(screen_tex, SCREEN_UV + vec2(float(x), float(y)) * px) * w;
+			total += w;
+		}
+	}
+	COLOR = sum / total;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iv4u4"]
+shader = SubResource("Shader_l5lbj")
+shader_parameter/blur_radius = 2.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ovyc"]
 size = Vector2(999999, 400)
+
+[sub_resource type="GDScript" id="GDScript_iv4u4"]
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	var cld = get_children()
+	for cr in cld:
+		var cr2 = cr.duplicate()
+		cr2.size += Vector2(2, 2)
+		cr2.color = \"#0c0263\"
+		add_child(cr2)
+		move_child(cr2, 0)
+"
+
+[sub_resource type="Shader" id="Shader_iv4u4"]
+code = "shader_type canvas_item;
+
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear;
+
+// --- winieta ---
+// #1b0ab0
+uniform vec4 vignette_color : source_color = vec4(0.106, 0.039, 0.690, 1.0);
+uniform float strength : hint_range(0.0, 1.0) = 0.8;
+uniform float radius : hint_range(0.0, 0.7) = 0.3;
+uniform float softness : hint_range(0.01, 1.0) = 0.45;
+
+// --- bloom ---
+// od jakiej jasności coś zaczyna świecić
+uniform float bloom_threshold : hint_range(0.0, 0.95) = 0.7;
+// siła poświaty
+uniform float bloom_intensity : hint_range(0.0, 3.0) = 1.2;
+// zasięg poświaty
+uniform float bloom_radius : hint_range(0.5, 8.0) = 3.0;
+
+float luma(vec3 c) {
+	return dot(c, vec3(0.299, 0.587, 0.114));
+}
+
+vec3 bright(vec2 uv) {
+	vec3 c = texture(screen_tex, uv).rgb;
+	return c * smoothstep(bloom_threshold, 1.0, luma(c));
+}
+
+void fragment() {
+	vec3 scene = texture(screen_tex, SCREEN_UV).rgb;
+
+	// rozmyte jasne miejsca = poświata
+	vec2 px = SCREEN_PIXEL_SIZE * bloom_radius;
+	vec3 glow = vec3(0.0);
+	float total = 0.0;
+	for (int x = -3; x <= 3; x++) {
+		for (int y = -3; y <= 3; y++) {
+			float w = exp(-float(x * x + y * y) / 8.0);
+			glow += bright(SCREEN_UV + vec2(float(x), float(y)) * px) * w;
+			total += w;
+		}
+	}
+	glow /= total;
+
+	vec3 col = scene + glow * bloom_intensity;
+
+	// winieta na końcu, żeby przyciemniała też poświatę przy brzegach
+	float v = smoothstep(radius, radius + softness, length(UV - 0.5)) * strength;
+	col = mix(col, vignette_color.rgb, v);
+
+	COLOR = vec4(col, 1.0);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_274vf"]
+shader = SubResource("Shader_iv4u4")
+shader_parameter/vignette_color = Color(0.10003998, 0.06560001, 0.41, 1)
+shader_parameter/strength = 1.0
+shader_parameter/radius = 0.1810000085975
+shader_parameter/softness = 0.67900003155398
+shader_parameter/bloom_threshold = 0.658000031255
+shader_parameter/bloom_intensity = 3.0
+shader_parameter/bloom_radius = 3.042000120745
 
 [node name="Node2D" type="Node2D" unique_id=105774755]
 position = Vector2(-2, 4)
 script = ExtResource("1_4g8lg")
 map_speed = 800.0
 
+[node name="Background" type="CanvasLayer" parent="." unique_id=1008572710]
+layer = -1
+
+[node name="ColorRect2" type="ColorRect" parent="Background" unique_id=1185327632]
+offset_left = -71.0
+offset_top = -31.0
+offset_right = 999928.0
+offset_bottom = 869.0
+color = Color(0.30588236, 0.16470589, 0.9882353, 1)
+
+[node name="ParallaxBack" type="Parallax2D" parent="Background" unique_id=1711012467]
+unique_name_in_owner = true
+repeat_size = Vector2(3400, 0)
+autoscroll = Vector2(-160, 0)
+
+[node name="Decor" type="Node2D" parent="Background/ParallaxBack" unique_id=211188381]
+position = Vector2(-2, 4)
+script = SubResource("GDScript_l5lbj")
+
+[node name="ColorRect" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=57157612]
+offset_left = 56.0
+offset_top = 65.0
+offset_right = 431.0
+offset_bottom = 440.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect16" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1629540326]
+offset_left = 1056.0
+offset_top = 265.0
+offset_right = 1631.0
+offset_bottom = 840.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect13" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1346809170]
+offset_left = 856.0
+offset_top = -135.0
+offset_right = 1231.0
+offset_bottom = 240.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect10" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1660538260]
+offset_left = -144.0
+offset_top = -335.0
+offset_right = 231.0
+offset_bottom = 40.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1650393831]
+offset_left = 456.0
+offset_top = 65.0
+offset_right = 631.0
+offset_bottom = 240.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect15" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1379501105]
+offset_left = 856.0
+offset_top = 465.0
+offset_right = 1031.0
+offset_bottom = 640.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect17" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1653087371]
+offset_left = 656.0
+offset_top = 665.0
+offset_right = 1031.0
+offset_bottom = 1040.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect12" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=770699365]
+offset_left = 656.0
+offset_top = 65.0
+offset_right = 831.0
+offset_bottom = 240.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect14" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=465527087]
+offset_left = 856.0
+offset_top = 265.0
+offset_right = 1031.0
+offset_bottom = 440.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect21" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=2123609956]
+offset_left = 1256.0
+offset_top = 65.0
+offset_right = 1431.0
+offset_bottom = 240.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect22" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1561776686]
+offset_left = 1256.0
+offset_top = -135.0
+offset_right = 1431.0
+offset_bottom = 40.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1091539729]
+offset_left = 256.0
+offset_top = 465.0
+offset_right = 431.0
+offset_bottom = 640.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect7" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1925364929]
+offset_left = -144.0
+offset_top = 65.0
+offset_right = 31.0
+offset_bottom = 240.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect8" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1808485465]
+offset_left = -144.0
+offset_top = 265.0
+offset_right = 31.0
+offset_bottom = 440.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect32" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=429800523]
+offset_left = -144.0
+offset_top = 65.0
+offset_right = 31.0
+offset_bottom = 240.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect33" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1600668149]
+offset_left = -144.0
+offset_top = 265.0
+offset_right = 31.0
+offset_bottom = 440.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=716203962]
+offset_left = 256.0
+offset_top = 665.0
+offset_right = 631.0
+offset_bottom = 1040.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=400703882]
+offset_left = -344.0
+offset_top = 465.0
+offset_right = 231.0
+offset_bottom = 1040.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect9" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=182401795]
+offset_left = -744.0
+offset_top = -135.0
+offset_right = -169.0
+offset_bottom = 440.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect11" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=345020813]
+offset_left = 256.0
+offset_top = -535.0
+offset_right = 831.0
+offset_bottom = 40.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect31" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=192168839]
+offset_left = 2056.0
+offset_top = -335.0
+offset_right = 2631.0
+offset_bottom = 240.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=238115320]
+offset_left = 456.0
+offset_top = 265.0
+offset_right = 831.0
+offset_bottom = 640.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect34" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1332813984]
+offset_left = -744.0
+offset_top = 465.0
+offset_right = -569.0
+offset_bottom = 640.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect35" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=189539797]
+offset_left = -544.0
+offset_top = 465.0
+offset_right = -369.0
+offset_bottom = 640.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect36" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1526341674]
+offset_left = -744.0
+offset_top = 665.0
+offset_right = -369.0
+offset_bottom = 1040.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect23" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=266462547]
+offset_left = 1856.0
+offset_top = 265.0
+offset_right = 2231.0
+offset_bottom = 640.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect24" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=247873694]
+offset_left = 2256.0
+offset_top = 265.0
+offset_right = 2431.0
+offset_bottom = 440.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect25" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=897230019]
+offset_left = 2456.0
+offset_top = 265.0
+offset_right = 2631.0
+offset_bottom = 440.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect26" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=837260370]
+offset_left = 2056.0
+offset_top = 665.0
+offset_right = 2231.0
+offset_bottom = 840.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect27" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=155001498]
+offset_left = 1656.0
+offset_top = 265.0
+offset_right = 1831.0
+offset_bottom = 440.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect28" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1377812739]
+offset_left = 1656.0
+offset_top = 465.0
+offset_right = 1831.0
+offset_bottom = 640.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect29" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=396975624]
+offset_left = 1656.0
+offset_top = 665.0
+offset_right = 2031.0
+offset_bottom = 1040.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect30" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=194520624]
+offset_left = 2256.0
+offset_top = 465.0
+offset_right = 2631.0
+offset_bottom = 840.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect18" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=1157111656]
+offset_left = 1856.0
+offset_top = 65.0
+offset_right = 2031.0
+offset_bottom = 240.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect19" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=124717279]
+offset_left = 1856.0
+offset_top = -135.0
+offset_right = 2031.0
+offset_bottom = 40.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect20" type="ColorRect" parent="Background/ParallaxBack/Decor" unique_id=307562391]
+offset_left = 1456.0
+offset_top = -135.0
+offset_right = 1831.0
+offset_bottom = 240.0
+color = Color(0.22824988, 0.10789999, 0.83, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=301242971]
+material = SubResource("ShaderMaterial_iv4u4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="Base" type="StaticBody2D" parent="." unique_id=186778259]
 position = Vector2(218, 685)
 
-[node name="ColorRect2" type="ColorRect" parent="Base" unique_id=1185327632]
-offset_left = -287.0
-offset_top = -720.0
-offset_right = 999712.0
-offset_bottom = 180.0
-color = Color(0.28, 0.39366665, 0.5, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base" unique_id=1193165298]
+position = Vector2(499715, 280)
+shape = SubResource("RectangleShape2D_3ovyc")
 
 [node name="ColorRect" type="ColorRect" parent="Base" unique_id=1888285216]
 offset_left = -288.0
 offset_top = 80.0
 offset_right = 999711.0
 offset_bottom = 480.0
-color = Color(0.0744, 0.16272, 0.24, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Base" unique_id=1193165298]
-position = Vector2(499715, 280)
-shape = SubResource("RectangleShape2D_3ovyc")
-
-[node name="PlayerGds" parent="." unique_id=844097421 instance=ExtResource("3_l5lbj")]
-position = Vector2(700, 718)
-jump_air_time = 0.45
-max_fall_speed = 3000.0
+color = Color(0.10625995, 0.0414, 0.69, 1)
 
 [node name="Timer" type="Timer" parent="." unique_id=16545655]
 one_shot = true
@@ -108,6 +493,245 @@ position = Vector2(5031, 765)
 stream = ExtResource("5_l5lbj")
 volume_db = 5.0
 autoplay = true
+
+[node name="PlayerGds" parent="." unique_id=844097421 instance=ExtResource("3_l5lbj")]
+position = Vector2(700, 718)
+jump_air_time = 0.45
+max_fall_speed = 3000.0
+
+[node name="Vignette" type="CanvasLayer" parent="." unique_id=1390799291]
+
+[node name="ParallaxFront" type="Parallax2D" parent="Vignette" unique_id=1798235705]
+unique_name_in_owner = true
+scroll_offset = Vector2(0, 1122)
+repeat_size = Vector2(3400, 0)
+autoscroll = Vector2(-800, 0)
+
+[node name="Decor" type="Node2D" parent="Vignette/ParallaxFront" unique_id=1310433769]
+position = Vector2(-2, 4)
+script = SubResource("GDScript_iv4u4")
+
+[node name="ColorRect" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=2132685876]
+offset_left = 56.0
+offset_top = 265.0
+offset_right = 431.0
+offset_bottom = 640.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect16" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=409694305]
+offset_left = 1056.0
+offset_top = 65.0
+offset_right = 1631.0
+offset_bottom = 640.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect13" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=389429922]
+offset_left = 856.0
+offset_top = -335.0
+offset_right = 1231.0
+offset_bottom = 40.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect10" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1124457827]
+offset_left = -144.0
+offset_top = -335.0
+offset_right = 231.0
+offset_bottom = 40.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1979366737]
+offset_left = 456.0
+offset_top = 265.0
+offset_right = 631.0
+offset_bottom = 440.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect15" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=2091036289]
+offset_left = 856.0
+offset_top = 265.0
+offset_right = 1031.0
+offset_bottom = 440.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect12" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1060840444]
+offset_left = 656.0
+offset_top = 265.0
+offset_right = 831.0
+offset_bottom = 440.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect14" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=241065998]
+offset_left = 856.0
+offset_top = 65.0
+offset_right = 1031.0
+offset_bottom = 240.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect21" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=182269594]
+offset_left = 1256.0
+offset_top = -135.0
+offset_right = 1431.0
+offset_bottom = 40.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect22" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=420680113]
+offset_left = 1256.0
+offset_top = -335.0
+offset_right = 1431.0
+offset_bottom = -160.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=64126956]
+offset_left = -744.0
+offset_top = -335.0
+offset_right = -569.0
+offset_bottom = -160.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect7" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1471434644]
+offset_left = -144.0
+offset_top = 65.0
+offset_right = 31.0
+offset_bottom = 240.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect8" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1931251593]
+offset_left = -144.0
+offset_top = 265.0
+offset_right = 31.0
+offset_bottom = 440.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect32" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=497514590]
+offset_left = -144.0
+offset_top = 65.0
+offset_right = 31.0
+offset_bottom = 240.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect33" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1234224277]
+offset_left = -544.0
+offset_top = -335.0
+offset_right = -369.0
+offset_bottom = -160.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect9" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1483900467]
+offset_left = -744.0
+offset_top = -135.0
+offset_right = -169.0
+offset_bottom = 440.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect11" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=102821871]
+offset_left = 256.0
+offset_top = -335.0
+offset_right = 831.0
+offset_bottom = 240.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect31" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1695272172]
+offset_left = 2056.0
+offset_top = -335.0
+offset_right = 2631.0
+offset_bottom = 240.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect34" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1784155956]
+offset_left = 56.0
+offset_top = 65.0
+offset_right = 231.0
+offset_bottom = 240.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect35" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1878069589]
+offset_left = -344.0
+offset_top = -335.0
+offset_right = -169.0
+offset_bottom = -160.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect23" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1182762154]
+offset_left = 1856.0
+offset_top = 265.0
+offset_right = 2231.0
+offset_bottom = 640.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect24" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=54272951]
+offset_left = 2256.0
+offset_top = 265.0
+offset_right = 2431.0
+offset_bottom = 440.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect25" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1844257249]
+offset_left = 2456.0
+offset_top = 265.0
+offset_right = 2631.0
+offset_bottom = 440.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect26" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1631295225]
+offset_left = 1856.0
+offset_top = 65.0
+offset_right = 2031.0
+offset_bottom = 240.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect27" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1608682880]
+offset_left = 1656.0
+offset_top = 65.0
+offset_right = 1831.0
+offset_bottom = 240.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect28" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=819683907]
+offset_left = 1656.0
+offset_top = 265.0
+offset_right = 1831.0
+offset_bottom = 440.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect30" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1909210832]
+offset_left = 2256.0
+offset_top = 465.0
+offset_right = 2631.0
+offset_bottom = 840.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect18" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=739728000]
+offset_left = 1856.0
+offset_top = -135.0
+offset_right = 2031.0
+offset_bottom = 40.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect19" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=1352192146]
+offset_left = 1856.0
+offset_top = -335.0
+offset_right = 2031.0
+offset_bottom = -160.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect20" type="ColorRect" parent="Vignette/ParallaxFront/Decor" unique_id=227333604]
+offset_left = 1456.0
+offset_top = -335.0
+offset_right = 1831.0
+offset_bottom = 40.0
+color = Color(0.06607995, 0.011199989, 0.56, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Vignette" unique_id=1645078366]
+material = SubResource("ShaderMaterial_274vf")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 4.0
+offset_right = -2.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="level_length" to="." method="_on_level_length_timeout"]
