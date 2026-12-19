@@ -61,8 +61,6 @@ func play_sfx(stream: AudioStream, volume_db: float = 0.0) -> void:
 	player.play()
 
 
-## losowy dzwiek z folderu, np. "res://audio/sfx/hits", null jak folder pusty
-## nie zwraca dwa razy pod rzad tego samego, chyba ze w folderze jest jeden plik
 func get_random_stream(folder: String) -> AudioStream:
 	var paths := _get_audio_paths(folder)
 	if paths.is_empty():
@@ -74,6 +72,10 @@ func get_random_stream(folder: String) -> AudioStream:
 			path = paths.pick_random()
 	_last_random[folder] = path
 	return load(path) as AudioStream
+
+
+func play_random_sfx(folder: String, volume_db: float = 0.0) -> void:
+	play_sfx(get_random_stream(folder), volume_db)
 
 
 func _get_audio_paths(folder: String) -> Array[String]:

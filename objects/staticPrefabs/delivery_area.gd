@@ -3,7 +3,7 @@ extends Area2D
 @onready var timer: Timer = $Timer
 @onready var progressbar: ProgressBar = $ProgressBar
 var car: Node2D = null
-var active := false
+@export var active := false
 
 
 func _ready() -> void:
@@ -15,13 +15,13 @@ func _ready() -> void:
 	if active:
 		show()
 		$CollisionShape2D.disabled = false
+		$AudioStreamPlayer2D.stream = Audio.get_random_stream("res://assets/sfx/deliveries/thankYou/")
 	else:
-		hide()
-		$CollisionShape2D.disabled = true
+		queue_free()
 
 
 func _physics_process(_delta: float) -> void:
-	if car == null:
+	if car == null or not active:
 		return
 	
 	if car.velocity.length() < 50:
@@ -34,7 +34,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
+	if body.is_in_group("player") and active:
 		car = body
 		progressbar.value = 0.0
 		progressbar.visible = true
@@ -42,7 +42,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _on_body_exited(body: Node2D) -> void:
-	if body == car:
+	if body == car and active:
 		car = null
 		timer.stop()
 		progressbar.value = 0.0
@@ -50,6 +50,8 @@ func _on_body_exited(body: Node2D) -> void:
 
 
 func _on_timer_timeout() -> void:
-	queue_free()
+	active = false
+	hide()
+	$AudioStreamPlayer2D.play()
 	remove_from_group("deliveryArea")
 	Events.delivery_completed.emit()

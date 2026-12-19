@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://be73e7k23fq5m"
+path="res://.godot/imported/ty 08-2.wav-a8bf3f7d2e2e82505c6622a2dad4adda.sample"
+
+[deps]
+
+source_file="res://assets/sfx/deliveries/thankYou/ty 08-2.wav"
+dest_files=["res://.godot/imported/ty 08-2.wav-a8bf3f7d2e2e82505c6622a2dad4adda.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

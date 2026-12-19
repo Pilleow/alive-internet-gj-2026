@@ -18,6 +18,7 @@ script = ExtResource("1_pa1vm")
 shape = SubResource("RectangleShape2D_5pcp7")
 
 [node name="Timer" type="Timer" parent="." unique_id=188971977]
+one_shot = true
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=213838791]
 offset_left = -74.0
@@ -35,6 +36,11 @@ offset_bottom = -53.0
 theme_override_styles/background = SubResource("StyleBoxFlat_pa1vm")
 theme_override_styles/fill = SubResource("StyleBoxFlat_5pcp7")
 show_percentage = false
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=593588080]
+position = Vector2(0, 45)
+volume_db = 4.0
+attenuation = 6.498015
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
