@@ -11,6 +11,9 @@ size = Vector2(62, 40)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nmq6t"]
 size = Vector2(14, 28)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bib32"]
+size = Vector2(34, 52)
+
 [node name="Pedestrian" type="PathFollow2D" unique_id=2004635094]
 progress = 630.3594
 script = ExtResource("1_jsmhj")
@@ -75,3 +78,8 @@ volume_db = -5.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ImmediateStopArea2D" unique_id=753980314]
 position = Vector2(12, 0)
 shape = SubResource("RectangleShape2D_nmq6t")
+
+[node name="NearMissArea2D" type="Area2D" parent="." unique_id=524336337]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NearMissArea2D" unique_id=1803715142]
+shape = SubResource("RectangleShape2D_bib32")
