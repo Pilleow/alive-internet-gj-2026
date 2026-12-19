@@ -30,7 +30,7 @@ var min_attention_span := 0
 var max_car_hp := 100
 var min_car_hp := 0
 
-
+var bonus_score: int = 0
 
 @export var time_to_10_percent: float = 375.0
 
@@ -50,6 +50,8 @@ func _exit_tree() -> void:
 	Game.shader.set_fisheye(false)
 	pass
 
+
+
 func increment_total_delivered():
 	total_delivered += 1 
 	if total_delivered >= total_deliveryAreas:
@@ -66,14 +68,19 @@ func calculate_score() -> int:
 				#var penalty = police_penalty.penalties
 				#if penalty:
 					#penalty_factor = clampf(1.0 - float(penalty) / float(max_penalties) / 3.0, 0.0, 1.0)
-
+					
 		var span := maxf(time_to_10_percent, 0.001)
 		var factor := exp(-(log(10.0) / span) * maxf(elapsed_time, 0.0))
 		var raw_score := min_score + (max_score - min_score) * factor
-		final_score = clampi(roundi(raw_score * penalty_factor), min_score, max_score)
+		final_score = clampi(roundi(raw_score * penalty_factor), min_score, max_score) + add_bonus_score()
 		Events.score_updated.emit()
 	Score.value = final_score
 	return final_score
+
+func add_bonus_score(points: int = 0) -> int:
+	if not level_finished:
+		bonus_score += points
+	return bonus_score
 
 func add_attention_span(v: float):
 	attention_span = min(max_attention_span, max(min_attention_span, attention_span + v))
@@ -96,6 +103,7 @@ func substract_car_hp(v: float) -> void:
 # wylaczylby wtedy pauze i HUD; _notification godot wola w kazdej klasie
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_READY:
+		add_to_group("level")
 		set_process(true)
 		Game.start_level(self)
 	elif what == NOTIFICATION_PROCESS and not level_finished:
