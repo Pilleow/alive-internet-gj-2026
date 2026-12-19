@@ -2,9 +2,20 @@
 
 [ext_resource type="Script" uid="uid://dmrdic63g487y" path="res://objects/gd/scripts/character_body_2d.gd" id="1_4y78g"]
 [ext_resource type="Texture2D" uid="uid://k4u1xsx1uit0" path="res://icon.svg" id="2_u6dfw"]
+[ext_resource type="AudioStream" uid="uid://b0ssu7xuquwm2" path="res://assets/sfx/hit/crashBig.wav" id="3_hj1bc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17cce"]
 size = Vector2(100, 99)
+
+[sub_resource type="Curve" id="Curve_u6dfw"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_hj1bc"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="PlayerGds" type="CharacterBody2D" unique_id=844097421]
 script = ExtResource("1_4y78g")
@@ -19,11 +30,38 @@ texture = ExtResource("2_u6dfw")
 [node name="FloorPart" type="CPUParticles2D" parent="." unique_id=1181400215]
 position = Vector2(-45, 46)
 amount = 12
-direction = Vector2(-1, -0.4)
-spread = 21.83
+direction = Vector2(-1, -0.2)
+spread = 12.03
 gravity = Vector2(0, 300)
-initial_velocity_min = 350.0
-initial_velocity_max = 450.0
+initial_velocity_min = 731.18
+initial_velocity_max = 731.18
 scale_amount_min = 5.0
 scale_amount_max = 10.0
 color = Color(0.39999998, 0.73999995, 1, 1)
+hue_variation_min = -0.01
+hue_variation_max = 0.01
+hue_variation_curve = SubResource("Curve_u6dfw")
+
+[node name="DeadPart" type="CPUParticles2D" parent="." unique_id=1332419271]
+z_index = 3
+emitting = false
+amount = 24
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(50, 50)
+direction = Vector2(0, -1)
+spread = 31.63
+gravity = Vector2(0, 4000)
+initial_velocity_min = 415.84
+initial_velocity_max = 1000.0
+scale_amount_min = 10.0
+scale_amount_max = 25.0
+color = Color(0.39999998, 0.73999995, 1, 1)
+hue_variation_min = -0.01
+hue_variation_max = 0.01
+hue_variation_curve = SubResource("Curve_hj1bc")
+
+[node name="Dead" type="AudioStreamPlayer2D" parent="." unique_id=924044072]
+stream = ExtResource("3_hj1bc")

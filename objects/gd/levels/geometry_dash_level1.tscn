@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bwqm1gkgov8s" path="res://objects/gd/obj/spike_gd.tscn" id="2_7tqpe"]
 [ext_resource type="PackedScene" uid="uid://b8p3sil3c0ane" path="res://objects/gd/obj/Player_gd.tscn" id="3_l5lbj"]
 [ext_resource type="PackedScene" uid="uid://dviues6u54jmy" path="res://objects/gd/obj/platform.tscn" id="4_7tqpe"]
+[ext_resource type="AudioStream" uid="uid://cmv3hlw35xvn1" path="res://assets/music/gd/geometry_dash_level_shorter.wav" id="5_l5lbj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ovyc"]
 size = Vector2(999999, 400)
@@ -15,6 +16,13 @@ map_speed = 800.0
 
 [node name="Base" type="StaticBody2D" parent="." unique_id=186778259]
 position = Vector2(218, 685)
+
+[node name="ColorRect2" type="ColorRect" parent="Base" unique_id=1185327632]
+offset_left = -287.0
+offset_top = -720.0
+offset_right = 999712.0
+offset_bottom = 180.0
+color = Color(0.28, 0.39366665, 0.5, 1)
 
 [node name="ColorRect" type="ColorRect" parent="Base" unique_id=1888285216]
 offset_left = -288.0
@@ -44,31 +52,31 @@ wait_time = 15.0
 position = Vector2(1631, 665)
 
 [node name="platform2" parent="Platforms" unique_id=900871635 instance=ExtResource("4_7tqpe")]
-position = Vector2(3331, 765)
+position = Vector2(3531, 765)
 
 [node name="platform3" parent="Platforms" unique_id=685012552 instance=ExtResource("4_7tqpe")]
-position = Vector2(3431, 765)
+position = Vector2(3631, 765)
 
 [node name="platform4" parent="Platforms" unique_id=587580576 instance=ExtResource("4_7tqpe")]
-position = Vector2(3831, 665)
+position = Vector2(4031, 665)
 
 [node name="platform5" parent="Platforms" unique_id=770956702 instance=ExtResource("4_7tqpe")]
-position = Vector2(3931, 665)
+position = Vector2(4131, 665)
 
 [node name="platform6" parent="Platforms" unique_id=49673127 instance=ExtResource("4_7tqpe")]
-position = Vector2(4331, 565)
+position = Vector2(4531, 565)
 
 [node name="platform7" parent="Platforms" unique_id=440282618 instance=ExtResource("4_7tqpe")]
-position = Vector2(4431, 565)
+position = Vector2(4631, 565)
 
 [node name="platform8" parent="Platforms" unique_id=1775396029 instance=ExtResource("4_7tqpe")]
-position = Vector2(4831, 465)
+position = Vector2(5031, 465)
 
 [node name="platform9" parent="Platforms" unique_id=1950376051 instance=ExtResource("4_7tqpe")]
-position = Vector2(4931, 465)
+position = Vector2(5131, 465)
 
 [node name="platform10" parent="Platforms" unique_id=608994330 instance=ExtResource("4_7tqpe")]
-position = Vector2(4931, 465)
+position = Vector2(5131, 465)
 
 [node name="Spikes" type="Node2D" parent="." unique_id=1687870130]
 
@@ -79,22 +87,27 @@ position = Vector2(2031, 765)
 position = Vector2(1631, 565)
 
 [node name="spike2" parent="Spikes" unique_id=1002171933 instance=ExtResource("2_7tqpe")]
-position = Vector2(2729, 769)
+position = Vector2(2731, 765)
 
 [node name="spike3" parent="Spikes" unique_id=133939392 instance=ExtResource("2_7tqpe")]
-position = Vector2(2829, 769)
+position = Vector2(2831, 765)
 
 [node name="spike4" parent="Spikes" unique_id=1239320712 instance=ExtResource("2_7tqpe")]
-position = Vector2(5031, 765)
+position = Vector2(5231, 765)
 
 [node name="spike5" parent="Spikes" unique_id=429409975 instance=ExtResource("2_7tqpe")]
-position = Vector2(4731, 765)
-
-[node name="spike6" parent="Spikes" unique_id=341688776 instance=ExtResource("2_7tqpe")]
 position = Vector2(4931, 765)
 
+[node name="spike6" parent="Spikes" unique_id=341688776 instance=ExtResource("2_7tqpe")]
+position = Vector2(5131, 765)
+
 [node name="spike7" parent="Spikes" unique_id=794988601 instance=ExtResource("2_7tqpe")]
-position = Vector2(4831, 765)
+position = Vector2(5031, 765)
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1264180699]
+stream = ExtResource("5_l5lbj")
+volume_db = 5.0
+autoplay = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="level_length" to="." method="_on_level_length_timeout"]

@@ -57,6 +57,9 @@ func _physics_process(delta: float) -> void:
 func _player_death() -> void:
 	if dead:
 		return
+	$Dead.play()
+	$DeadPart.emitting = true
+	$FloorPart.emitting = false
 	dead = true
 	velocity = Vector2.ZERO
 	sprite.visible = false

@@ -12,6 +12,7 @@ signal level_completed
 @onready var plr = $PlayerGds
 @onready var timer: Timer = $Timer
 @onready var timer_lvl: Timer = $level_length
+@onready var music: AudioStreamPlayer = $Music
 
 var plr_start_x := 0.0
 var level_end := false
@@ -32,6 +33,7 @@ func _start_run() -> void:
 	plr.velocity.x = map_speed
 	plr.dead = false              # setter w graczu przywraca y, obrót i sprite
 	level_end = false
+	music.play()
 	timer_lvl.start()
 
 
@@ -40,6 +42,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if plr.dead:
+		music.stop()
 		plr.velocity.x = 0.0
 		if timer.is_stopped():
 			timer_lvl.stop()
