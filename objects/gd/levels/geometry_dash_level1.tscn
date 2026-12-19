@@ -1,0 +1,227 @@
+[gd_scene format=3 uid="uid://vy23j6t5kb7h"]
+
+[ext_resource type="Script" uid="uid://chgcrde2p4pkh" path="res://objects/gd/scripts/geometry_dash_level_1.gd" id="1_4g8lg"]
+[ext_resource type="PackedScene" uid="uid://bwqm1gkgov8s" path="res://objects/gd/obj/spike_gd.tscn" id="2_7tqpe"]
+[ext_resource type="PackedScene" uid="uid://b8p3sil3c0ane" path="res://objects/gd/obj/Player_gd.tscn" id="3_l5lbj"]
+[ext_resource type="PackedScene" uid="uid://dviues6u54jmy" path="res://objects/gd/obj/platform.tscn" id="4_7tqpe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ovyc"]
+size = Vector2(3545, 26)
+
+[node name="Node2D" type="Node2D" unique_id=105774755]
+script = ExtResource("1_4g8lg")
+map_startpoint = 0
+
+[node name="spike" parent="." unique_id=653250612 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(720, 351)
+
+[node name="spike2" parent="." unique_id=1603496318 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(1432, 344)
+
+[node name="spike9" parent="." unique_id=1061244107 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(1712, 344)
+
+[node name="spike10" parent="." unique_id=751208187 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(1736, 344)
+
+[node name="spike11" parent="." unique_id=1928161160 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(1760, 344)
+
+[node name="spike12" parent="." unique_id=1858238983 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(1784, 344)
+
+[node name="spike13" parent="." unique_id=1396397253 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(1808, 344)
+
+[node name="spike14" parent="." unique_id=412492712 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(1880, 264)
+rotation = -3.1415927
+
+[node name="spike15" parent="." unique_id=2073510758 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(2032, 224)
+rotation = -3.1415927
+
+[node name="spike4" parent="." unique_id=1872857422 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(1064, 343)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=186778259]
+position = Vector2(280, 272)
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=1888285216]
+offset_left = -288.0
+offset_top = 80.0
+offset_right = 3256.0
+offset_bottom = 120.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1193165298]
+position = Vector2(1491.5, 93)
+shape = SubResource("RectangleShape2D_3ovyc")
+
+[node name="spike5" parent="." unique_id=1553887916 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(2568, 344)
+
+[node name="spike20" parent="." unique_id=472408508 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(3224, 344)
+
+[node name="spike6" parent="." unique_id=1226535277 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(2544, 344)
+
+[node name="spike16" parent="." unique_id=1399591302 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(2816, 344)
+
+[node name="spike17" parent="." unique_id=85856105 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(2792, 344)
+
+[node name="spike18" parent="." unique_id=1095431301 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(2808, 74)
+rotation = 3.1415927
+
+[node name="spike21" parent="." unique_id=1048196264 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(3224, 136)
+rotation = 3.1415927
+
+[node name="spike23" parent="." unique_id=922067750 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(3968.0002, 328)
+rotation = 6.021386
+
+[node name="spike24" parent="." unique_id=1566299093 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(4256, 280)
+rotation = 6.2831855
+
+[node name="spike25" parent="." unique_id=1163195327 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(4640, 344)
+rotation = 6.2831855
+
+[node name="spike26" parent="." unique_id=534540041 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(4944, 344)
+rotation = 6.2831855
+
+[node name="spike27" parent="." unique_id=1281367387 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(4960, 344)
+rotation = 6.2831855
+
+[node name="spike28" parent="." unique_id=856323166 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(4976, 344)
+rotation = 6.2831855
+
+[node name="spike29" parent="." unique_id=1700319179 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(5448, 336)
+rotation = 4.712389
+
+[node name="spike30" parent="." unique_id=899350645 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(5448, 312)
+rotation = 4.712389
+
+[node name="spike31" parent="." unique_id=368982943 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(5448, 288)
+rotation = 4.712389
+
+[node name="spike32" parent="." unique_id=1481573488 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(5448, 264)
+rotation = 4.712389
+
+[node name="spike33" parent="." unique_id=2070105303 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(5448, 240)
+rotation = 4.712389
+
+[node name="spike34" parent="." unique_id=1539394266 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(5448, 216)
+rotation = 4.712389
+
+[node name="spike35" parent="." unique_id=1283541167 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(5448, 192)
+rotation = 4.712389
+
+[node name="spike36" parent="." unique_id=1222006453 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(5448, 176)
+rotation = 4.712389
+
+[node name="spike37" parent="." unique_id=1261046742 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(5448, 152)
+rotation = 4.712389
+
+[node name="spike38" parent="." unique_id=1977851367 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(5448, 152)
+rotation = 4.712389
+
+[node name="spike19" parent="." unique_id=1723608260 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(2784, 74)
+rotation = 3.1415927
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1427389490]
+position = Vector2(3808, 272)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D2" unique_id=736671768]
+offset_left = -288.0
+offset_top = 80.0
+offset_right = 3256.0
+offset_bottom = 120.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1931722874]
+position = Vector2(1491.5, 93)
+shape = SubResource("RectangleShape2D_3ovyc")
+
+[node name="platform" parent="." unique_id=750160506 instance=ExtResource("4_7tqpe")]
+position = Vector2(1904, 248)
+
+[node name="spike22" parent="." unique_id=145813651 groups=["spikes"] instance=ExtResource("2_7tqpe")]
+position = Vector2(3640, 344)
+rotation = -6.2831855
+
+[node name="platform6" parent="." unique_id=1200161981 instance=ExtResource("4_7tqpe")]
+position = Vector2(3680, 344)
+
+[node name="platform7" parent="." unique_id=2133532983 instance=ExtResource("4_7tqpe")]
+position = Vector2(3736, 344)
+
+[node name="platform8" parent="." unique_id=297603096 instance=ExtResource("4_7tqpe")]
+position = Vector2(3792, 344)
+
+[node name="platform9" parent="." unique_id=1749333393 instance=ExtResource("4_7tqpe")]
+position = Vector2(3848, 344)
+
+[node name="platform10" parent="." unique_id=1836849623 instance=ExtResource("4_7tqpe")]
+position = Vector2(3904, 344)
+
+[node name="platform11" parent="." unique_id=326818665 instance=ExtResource("4_7tqpe")]
+position = Vector2(4016, 296)
+
+[node name="platform12" parent="." unique_id=126493190 instance=ExtResource("4_7tqpe")]
+position = Vector2(4072, 296)
+
+[node name="platform13" parent="." unique_id=77310280 instance=ExtResource("4_7tqpe")]
+position = Vector2(4128, 296)
+
+[node name="platform14" parent="." unique_id=1203886120 instance=ExtResource("4_7tqpe")]
+position = Vector2(4184, 296)
+
+[node name="platform15" parent="." unique_id=1560175738 instance=ExtResource("4_7tqpe")]
+position = Vector2(4240, 296)
+
+[node name="platform4" parent="." unique_id=1044621652 instance=ExtResource("4_7tqpe")]
+position = Vector2(1768, 296)
+
+[node name="platform2" parent="." unique_id=1168684008 instance=ExtResource("4_7tqpe")]
+position = Vector2(2048, 208)
+
+[node name="platform3" parent="." unique_id=1598793066 groups=["spikes"] instance=ExtResource("4_7tqpe")]
+position = Vector2(2176, 168)
+
+[node name="platform5" parent="." unique_id=170713125 groups=["spikes"] instance=ExtResource("4_7tqpe")]
+position = Vector2(2797, 56)
+
+[node name="PlayerGds" parent="." unique_id=844097421 instance=ExtResource("3_l5lbj")]
+position = Vector2(280, 272)
+
+[node name="Timer" type="Timer" parent="." unique_id=16545655]
+one_shot = true
+
+[node name="level_length" type="Timer" parent="." unique_id=665996155]
+wait_time = 15.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="level_length" to="." method="_on_level_length_timeout"]
