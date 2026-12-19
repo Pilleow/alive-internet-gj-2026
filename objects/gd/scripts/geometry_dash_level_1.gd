@@ -63,6 +63,7 @@ func _on_timer_timeout() -> void:
 
 
 func _on_level_length_timeout() -> void:
+	return
 	level_end = true
 	plr.velocity.x = 0.0
 	level_completed.emit()

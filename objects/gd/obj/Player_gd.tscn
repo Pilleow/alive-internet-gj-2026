@@ -39,7 +39,7 @@ hue_variation_max = 0.01
 hue_variation_curve = SubResource("Curve_u6dfw")
 
 [node name="DeadPart" type="CPUParticles2D" parent="." unique_id=1332419271]
-z_index = 3
+z_index = 49
 emitting = false
 amount = 24
 lifetime = 2.0
