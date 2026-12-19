@@ -14,4 +14,5 @@ func _ready() -> void:
 
 func _on_visibility_changed() -> void:
 	if visible:
+		Audio.set_music_low_pass(Audio.menu_low_pass)
 		_retry_button.grab_focus()

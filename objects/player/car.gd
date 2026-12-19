@@ -7,13 +7,13 @@ signal drift_ended
 const STOP_SPEED := 10.0
 
 @export_group("Engine")
-@export var max_speed := 800.0
-@export var max_reverse_speed := 250.0
-@export var engine_power := 700.0
-@export var reverse_power := 400.0
-@export var brake_power := 1200.0
+@export var max_speed := 700.0
+@export var max_reverse_speed := 200.0
+@export var engine_power := 400.0
+@export var reverse_power := 300.0
+@export var brake_power := 500.0
 @export var handbrake_power := 250.0
-@export var rolling_resistance := 80.0
+@export var rolling_resistance := 50.0
 
 @export_group("Steering")
 @export var wheel_base := 52.0
@@ -40,6 +40,7 @@ var is_drifting := false
 
 
 func _ready() -> void:
+	show()
 	motion_mode = MOTION_MODE_FLOATING
 
 
@@ -50,7 +51,24 @@ func _physics_process(delta: float) -> void:
 	_apply_turning(delta)
 	_update_drift_state()
 	_apply_grip(delta)
-	move_and_slide()
+	car_collision(delta)
+
+
+func car_collision(delta: float) -> void:
+	var collision := move_and_collide(velocity * delta)
+	if not collision:
+		return
+
+	var normal := collision.get_normal()
+	var projection := -velocity.dot(normal)
+	
+	if projection > 0.0:
+		velocity = velocity.bounce(normal) * 0.5
+		rotation += transform.x.cross(normal) * (projection / max_speed) * 0.6
+
+		if projection > 50.0:
+			var demage := 50.0 * (projection / max_speed)
+			Events.car_damaged.emit(demage)
 
 
 func get_forward_speed() -> float:

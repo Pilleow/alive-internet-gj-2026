@@ -5,12 +5,16 @@ extends Node
 ## poziomy po kolei, po ostatnim jest win_scene
 @export var levels: Array[PackedScene] = []
 @export var main_menu_scene: PackedScene
+@export var input_tutorial_scene: PackedScene
 @export var win_scene: PackedScene
 ## ile sekund po przegranej zanim wyskoczy ekran przegranej
 @export var lose_screen_delay: float = 0.8
+@onready var shader = $Shader/ColorRect
 
 ## true gdy gramy poziom, false w menu
 var is_in_level: bool = false
+var ended := false
+var first_play := true
 
 var _is_changing: bool = false
 
@@ -34,11 +38,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## nowa gra od pierwszego poziomu z listy
 func start_game() -> void:
-	if levels.is_empty():
-		push_error("Game.levels jest puste, dodaj poziomy w core/game.tscn")
-		return
 	RunState.reset()
-	change_scene(levels[0])
+	if first_play:
+		first_play = false
+		change_scene(input_tutorial_scene)
+	else:
+		if levels.is_empty():
+			push_error("Game.levels jest puste, dodaj poziomy w core/game.tscn")
+			return
+		change_scene(levels[0])
 
 
 func go_to_main_menu() -> void:
@@ -134,8 +142,6 @@ func _current_level_wants_crosshair() -> bool:
 
 
 func _on_level_failed() -> void:
-	await get_tree().create_timer(lose_screen_delay).timeout
-	# w miedzyczasie mogl byc restart z F2 albo wyjscie do menu
 	if not is_in_level or _is_changing:
 		return
 	get_tree().paused = true

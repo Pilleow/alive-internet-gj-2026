@@ -10,7 +10,7 @@ signal closed
 @onready var _music_slider: HSlider = %MusicSlider
 @onready var _sfx_slider: HSlider = %SfxSlider
 @onready var _fullscreen_check: CheckButton = %FullscreenCheck
-@onready var _vibration_check: CheckButton = %VibrationCheck
+@onready var _fisheye_check: CheckButton = %FisheyeCheck
 @onready var _back_button: Button = %BackButton
 
 
@@ -19,7 +19,7 @@ func _ready() -> void:
 	_music_slider.value_changed.connect(_on_volume_changed.bind(Audio.BUS_MUSIC))
 	_sfx_slider.value_changed.connect(_on_volume_changed.bind(Audio.BUS_SFX))
 	_fullscreen_check.toggled.connect(_on_fullscreen_toggled)
-	_vibration_check.toggled.connect(_on_vibration_toggled)
+	_fisheye_check.toggled.connect(_on_fisheye_toggled)
 	_back_button.pressed.connect(close)
 	# gra osadzona w zakladce Game edytora nie umie w fullscreen
 	if Engine.is_embedded_in_editor():
@@ -36,11 +36,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## pokazuje panel z aktualnymi wartosciami
 func open() -> void:
+	Audio.set_music_low_pass(Audio.menu_low_pass)
 	_master_slider.set_value_no_signal(Audio.get_bus_volume(Audio.BUS_MASTER))
 	_music_slider.set_value_no_signal(Audio.get_bus_volume(Audio.BUS_MUSIC))
 	_sfx_slider.set_value_no_signal(Audio.get_bus_volume(Audio.BUS_SFX))
 	_fullscreen_check.set_pressed_no_signal(_is_fullscreen())
-	_vibration_check.set_pressed_no_signal(InputHints.vibration_enabled)
+	_fisheye_check.set_pressed_no_signal(Game.shader.fisheye)
 	show()
 	_master_slider.grab_focus()
 
@@ -52,6 +53,12 @@ func close() -> void:
 
 func _is_fullscreen() -> bool:
 	return DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+
+
+func _on_un_changed(new_un: String):
+	if new_un.length() > 5:
+		Score._save_username(new_un)
+		Score.username = new_un
 
 
 func _on_volume_changed(value: float, bus: StringName) -> void:
@@ -66,6 +73,6 @@ func _on_fullscreen_toggled(enabled: bool) -> void:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
 
-func _on_vibration_toggled(enabled: bool) -> void:
-	InputHints.vibration_enabled = enabled
-	InputHints.vibrate(0.5, 0.2)
+func _on_fisheye_toggled(enabled: bool) -> void:
+	Game.shader.toggle_fisheye(enabled)
+	Game.shader.set_fisheye()
