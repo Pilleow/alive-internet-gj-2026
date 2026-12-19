@@ -12,8 +12,9 @@ const REELS_DIR := "res://assets/reels/"
 @export var tablet: Tablet
 @export var phone_state := STATES.HIDDEN
 @export var scroll_speed := 0.5
-@export var attention_increase := 4.0
+@export var attention_increase := 3.0
 
+@onready var hudHint := $HudHint
 @onready var hand := $Hand
 @onready var frame := $Hand/Frame
 @onready var reels := $Hand/Frame/screenMask/reels
@@ -42,6 +43,8 @@ func _ready() -> void:
 	_set_paused(phone_state == STATES.HIDDEN)
 	Events.camera_sees_player.connect(check_penalty)
 	Events.attention_span_depleted.connect(_on_attention_span_depleted)
+	Events.level_completed.connect(hide)
+	Events.level_failed.connect(hide)
 
 func _on_attention_span_depleted():
 	hide_phone()
@@ -101,7 +104,7 @@ func scroll_phone() -> void:
 
 
 func show_phone() -> void:
-	$HudHint.hide()
+	hudHint.hide()
 	Audio.set_music_low_pass(Audio.phone_low_pass)
 	Events.phone_show.emit()
 	phone_state = STATES.SHOWN
@@ -111,7 +114,7 @@ func show_phone() -> void:
 
 
 func hide_phone() -> void:
-	$HudHint.show()
+	hudHint.show()
 	Audio.clear_music_low_pass(0.7)
 	Events.phone_hide.emit()
 	phone_state = STATES.HIDDEN

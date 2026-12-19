@@ -17,7 +17,7 @@
 size = Vector2(300, 300)
 
 [sub_resource type="GDScript" id="GDScript_gayod"]
-script/source = "extends Sprite2D
+script/source = "extends Node2D
 
 @export var single_weight := 1.0   # waga każdego pojedynczego wariantu
 @export var none_weight := 0.5     # waga opcji \"brak wariantu\"

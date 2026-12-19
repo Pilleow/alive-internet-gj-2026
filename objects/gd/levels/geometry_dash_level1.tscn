@@ -433,7 +433,6 @@ wait_time = 15.0
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1264180699]
 stream = ExtResource("5_l5lbj")
-volume_db = 5.0
 autoplay = true
 
 [node name="PlayerGds" parent="." unique_id=844097421 instance=ExtResource("3_l5lbj")]
