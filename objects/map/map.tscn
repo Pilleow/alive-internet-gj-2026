@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bhj4arddp0aah" path="res://assets/sprites/map/intersection303.png" id="6_m02oy"]
 [ext_resource type="Texture2D" uid="uid://du0vx3xe0a5n4" path="res://assets/sprites/map/roadSuburbs.png" id="7_5qk0x"]
 [ext_resource type="PackedScene" uid="uid://d2hfhmujkc2y1" path="res://objects/staticPrefabs/tree.tscn" id="8_iln03"]
+[ext_resource type="Texture2D" uid="uid://bv6aquao2gac7" path="res://assets/sprites/map/auchon.png" id="9_n6dyj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1nwa6"]
 size = Vector2(1000, 1000)
@@ -2002,68 +2003,13 @@ position = Vector2(-2160, 1037)
 [node name="Tree54" parent="trees" unique_id=299053646 instance=ExtResource("8_iln03")]
 position = Vector2(-2351, 1037)
 
-[node name="Auchon" type="ColorRect" parent="." unique_id=763056260]
-offset_left = -484.0
-offset_top = 475.0
-offset_right = 56.0
-offset_bottom = 905.0
-color = Color(0.77, 0.21559997, 0.21559997, 1)
-
-[node name="Label" type="Label" parent="Auchon" unique_id=1884709277]
-layout_mode = 0
-offset_left = 729.0
-offset_top = -51.0
-offset_right = 1347.0
-offset_bottom = 18.0
-scale = Vector2(-1, 1)
-theme_override_font_sizes/font_size = 50
-text = "AUCHON Der Supermarkt"
-
-[node name="Auchon2" type="ColorRect" parent="Auchon" unique_id=933593376]
-layout_mode = 0
-offset_left = 66.0
-offset_right = 742.0
-offset_bottom = 326.0
-color = Color(0.76862746, 0.21568628, 0.21568628, 1)
-
-[node name="Auchon3" type="ColorRect" parent="Auchon" unique_id=2020100093]
-layout_mode = 0
-offset_left = 19.0
-offset_top = 31.0
-offset_right = 725.0
-offset_bottom = 314.0
-color = Color(0.74, 0.47989, 0.4662, 1)
-
-[node name="Auchon5" type="ColorRect" parent="Auchon" unique_id=2025266537]
-layout_mode = 0
-offset_left = 19.0
-offset_top = 15.0
-offset_right = 725.0
-offset_bottom = 31.0
-color = Color(0.34901962, 0.10980392, 0.09803922, 1)
-
-[node name="Auchon6" type="ColorRect" parent="Auchon" unique_id=1867143145]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 15.0
-offset_right = 25.0
-offset_bottom = 407.0
-color = Color(0.34901962, 0.10980392, 0.09803922, 1)
-
-[node name="Auchon4" type="ColorRect" parent="Auchon" unique_id=1106680437]
-layout_mode = 0
-offset_left = 19.0
-offset_top = 31.0
-offset_right = 524.0
-offset_bottom = 413.0
-color = Color(0.74, 0.47989, 0.4662, 1)
+[node name="Auchon" type="Node2D" parent="." unique_id=1498088343]
 
 [node name="Parking" type="ColorRect" parent="Auchon" unique_id=2131530336]
-layout_mode = 0
-offset_left = 724.0
-offset_top = 340.0
-offset_right = 762.0
-offset_bottom = 402.0
+offset_left = 240.0
+offset_top = 828.0
+offset_right = 278.0
+offset_bottom = 890.0
 rotation = 1.5707964
 
 [node name="black" type="ColorRect" parent="Auchon/Parking" unique_id=2133071994]
@@ -2074,11 +2020,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking2" type="ColorRect" parent="Auchon" unique_id=233033415]
-layout_mode = 0
-offset_left = 724.0
-offset_top = 375.0
-offset_right = 762.0
-offset_bottom = 437.0
+offset_left = 240.0
+offset_top = 863.0
+offset_right = 278.0
+offset_bottom = 925.0
 rotation = 1.5707964
 
 [node name="black" type="ColorRect" parent="Auchon/Parking2" unique_id=1821662092]
@@ -2089,11 +2034,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking3" type="ColorRect" parent="Auchon" unique_id=1994376020]
-layout_mode = 0
-offset_left = 603.0
-offset_top = 378.0
-offset_right = 641.0
-offset_bottom = 440.0
+offset_left = 119.0
+offset_top = 866.0
+offset_right = 157.0
+offset_bottom = 928.0
 rotation = -1.5707964
 
 [node name="black" type="ColorRect" parent="Auchon/Parking3" unique_id=920416780]
@@ -2104,11 +2048,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking4" type="ColorRect" parent="Auchon" unique_id=1897627361]
-layout_mode = 0
-offset_left = 603.0
-offset_top = 413.0
-offset_right = 641.0
-offset_bottom = 475.0
+offset_left = 119.0
+offset_top = 901.0
+offset_right = 157.0
+offset_bottom = 963.0
 rotation = -1.5707964
 
 [node name="black" type="ColorRect" parent="Auchon/Parking4" unique_id=874128927]
@@ -2119,11 +2062,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking5" type="ColorRect" parent="Auchon" unique_id=1622535790]
-layout_mode = 0
-offset_left = 133.0
-offset_top = -147.99994
-offset_right = 171.0
-offset_bottom = -85.99994
+offset_left = -351.0
+offset_top = 327.00006
+offset_right = -313.0
+offset_bottom = 389.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
 
@@ -2135,11 +2077,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking6" type="ColorRect" parent="Auchon" unique_id=971961388]
-layout_mode = 0
-offset_left = 168.0
-offset_top = -147.99994
-offset_right = 206.0
-offset_bottom = -85.99994
+offset_left = -316.0
+offset_top = 327.00006
+offset_right = -278.0
+offset_bottom = 389.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-35.99997, -3.0517578e-05)
 
@@ -2151,11 +2092,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking7" type="ColorRect" parent="Auchon" unique_id=365562601]
-layout_mode = 0
-offset_left = 93.00008
-offset_top = -268.99997
-offset_right = 131.00008
-offset_bottom = -206.99997
+offset_left = -390.9999
+offset_top = 206.00003
+offset_right = -352.9999
+offset_bottom = 268.00003
 rotation = -1.5707964
 pivot_offset = Vector2(38.99997, 121)
 
@@ -2167,11 +2107,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking8" type="ColorRect" parent="Auchon" unique_id=1209670732]
-layout_mode = 0
-offset_left = 58.000046
-offset_top = -269.0
-offset_right = 96.000046
-offset_bottom = -207.0
+offset_left = -425.99997
+offset_top = 206.0
+offset_right = -387.99997
+offset_bottom = 268.0
 rotation = -1.5707964
 pivot_offset = Vector2(74, 121.00003)
 
@@ -2183,11 +2122,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking9" type="ColorRect" parent="Auchon" unique_id=561124362]
-layout_mode = 0
-offset_left = 133.0
-offset_top = -217.99994
-offset_right = 171.0
-offset_bottom = -155.99994
+offset_left = -351.0
+offset_top = 257.00006
+offset_right = -313.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
 
@@ -2199,11 +2137,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking10" type="ColorRect" parent="Auchon" unique_id=1779326707]
-layout_mode = 0
-offset_left = 168.0
-offset_top = -217.99994
-offset_right = 206.0
-offset_bottom = -155.99994
+offset_left = -316.0
+offset_top = 257.00006
+offset_right = -278.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-35.99997, -3.0517578e-05)
 
@@ -2215,11 +2152,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking11" type="ColorRect" parent="Auchon" unique_id=2090085559]
-layout_mode = 0
-offset_left = 93.00008
-offset_top = -338.99997
-offset_right = 131.00008
-offset_bottom = -276.99997
+offset_left = -390.9999
+offset_top = 136.00003
+offset_right = -352.9999
+offset_bottom = 198.00003
 rotation = -1.5707964
 pivot_offset = Vector2(38.99997, 121)
 
@@ -2231,11 +2167,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking12" type="ColorRect" parent="Auchon" unique_id=1378306420]
-layout_mode = 0
-offset_left = 58.000046
-offset_top = -339.0
-offset_right = 96.000046
-offset_bottom = -277.0
+offset_left = -425.99997
+offset_top = 136.0
+offset_right = -387.99997
+offset_bottom = 198.0
 rotation = -1.5707964
 pivot_offset = Vector2(74, 121.00003)
 
@@ -2247,11 +2182,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking13" type="ColorRect" parent="Auchon" unique_id=723421636]
-layout_mode = 0
-offset_left = 133.0
-offset_top = -217.99994
-offset_right = 171.0
-offset_bottom = -155.99994
+offset_left = -351.0
+offset_top = 257.00006
+offset_right = -313.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
 
@@ -2263,11 +2197,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking14" type="ColorRect" parent="Auchon" unique_id=1222950983]
-layout_mode = 0
-offset_left = 168.0
-offset_top = -217.99994
-offset_right = 206.0
-offset_bottom = -155.99994
+offset_left = -316.0
+offset_top = 257.00006
+offset_right = -278.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-35.99997, -3.0517578e-05)
 
@@ -2279,11 +2212,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking15" type="ColorRect" parent="Auchon" unique_id=2016335400]
-layout_mode = 0
-offset_left = 93.00008
-offset_top = -338.99997
-offset_right = 131.00008
-offset_bottom = -276.99997
+offset_left = -390.9999
+offset_top = 136.00003
+offset_right = -352.9999
+offset_bottom = 198.00003
 rotation = -1.5707964
 pivot_offset = Vector2(38.99997, 121)
 
@@ -2295,11 +2227,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking16" type="ColorRect" parent="Auchon" unique_id=159347461]
-layout_mode = 0
-offset_left = 58.000046
-offset_top = -339.0
-offset_right = 96.000046
-offset_bottom = -277.0
+offset_left = -425.99997
+offset_top = 136.0
+offset_right = -387.99997
+offset_bottom = 198.0
 rotation = -1.5707964
 pivot_offset = Vector2(74, 121.00003)
 
@@ -2311,11 +2242,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking17" type="ColorRect" parent="Auchon" unique_id=521979621]
-layout_mode = 0
-offset_left = 333.0
-offset_top = -147.99994
-offset_right = 371.0
-offset_bottom = -85.99994
+offset_left = -151.0
+offset_top = 327.00006
+offset_right = -113.0
+offset_bottom = 389.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
 
@@ -2327,11 +2257,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking18" type="ColorRect" parent="Auchon" unique_id=545364782]
-layout_mode = 0
-offset_left = 368.0
-offset_top = -147.99994
-offset_right = 406.0
-offset_bottom = -85.99994
+offset_left = -116.0
+offset_top = 327.00006
+offset_right = -78.0
+offset_bottom = 389.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-35.99997, -3.0517578e-05)
 
@@ -2343,11 +2272,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking19" type="ColorRect" parent="Auchon" unique_id=921604228]
-layout_mode = 0
-offset_left = 293.00006
-offset_top = -268.99997
-offset_right = 331.00006
-offset_bottom = -206.99997
+offset_left = -190.99994
+offset_top = 206.00003
+offset_right = -152.99994
+offset_bottom = 268.00003
 rotation = -1.5707964
 pivot_offset = Vector2(38.99997, 121)
 
@@ -2359,11 +2287,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking20" type="ColorRect" parent="Auchon" unique_id=887023805]
-layout_mode = 0
-offset_left = 258.00006
-offset_top = -269.0
-offset_right = 296.00006
-offset_bottom = -207.0
+offset_left = -225.99994
+offset_top = 206.0
+offset_right = -187.99994
+offset_bottom = 268.0
 rotation = -1.5707964
 pivot_offset = Vector2(74, 121.00003)
 
@@ -2375,11 +2302,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking21" type="ColorRect" parent="Auchon" unique_id=1909430546]
-layout_mode = 0
-offset_left = 333.0
-offset_top = -217.99994
-offset_right = 371.0
-offset_bottom = -155.99994
+offset_left = -151.0
+offset_top = 257.00006
+offset_right = -113.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
 
@@ -2391,11 +2317,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking22" type="ColorRect" parent="Auchon" unique_id=257140357]
-layout_mode = 0
-offset_left = 368.0
-offset_top = -217.99994
-offset_right = 406.0
-offset_bottom = -155.99994
+offset_left = -116.0
+offset_top = 257.00006
+offset_right = -78.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-35.99997, -3.0517578e-05)
 
@@ -2407,11 +2332,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking23" type="ColorRect" parent="Auchon" unique_id=615275762]
-layout_mode = 0
-offset_left = 293.00006
-offset_top = -338.99997
-offset_right = 331.00006
-offset_bottom = -276.99997
+offset_left = -190.99994
+offset_top = 136.00003
+offset_right = -152.99994
+offset_bottom = 198.00003
 rotation = -1.5707964
 pivot_offset = Vector2(38.99997, 121)
 
@@ -2423,11 +2347,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking24" type="ColorRect" parent="Auchon" unique_id=468748592]
-layout_mode = 0
-offset_left = 258.00006
-offset_top = -339.0
-offset_right = 296.00006
-offset_bottom = -277.0
+offset_left = -225.99994
+offset_top = 136.0
+offset_right = -187.99994
+offset_bottom = 198.0
 rotation = -1.5707964
 pivot_offset = Vector2(74, 121.00003)
 
@@ -2439,11 +2362,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking25" type="ColorRect" parent="Auchon" unique_id=170365083]
-layout_mode = 0
-offset_left = 333.0
-offset_top = -217.99994
-offset_right = 371.0
-offset_bottom = -155.99994
+offset_left = -151.0
+offset_top = 257.00006
+offset_right = -113.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
 
@@ -2455,11 +2377,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking26" type="ColorRect" parent="Auchon" unique_id=1412663998]
-layout_mode = 0
-offset_left = 368.0
-offset_top = -217.99994
-offset_right = 406.0
-offset_bottom = -155.99994
+offset_left = -116.0
+offset_top = 257.00006
+offset_right = -78.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-35.99997, -3.0517578e-05)
 
@@ -2471,11 +2392,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking27" type="ColorRect" parent="Auchon" unique_id=1056063450]
-layout_mode = 0
-offset_left = 293.00006
-offset_top = -338.99997
-offset_right = 331.00006
-offset_bottom = -276.99997
+offset_left = -190.99994
+offset_top = 136.00003
+offset_right = -152.99994
+offset_bottom = 198.00003
 rotation = -1.5707964
 pivot_offset = Vector2(38.99997, 121)
 
@@ -2487,11 +2407,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking28" type="ColorRect" parent="Auchon" unique_id=853382772]
-layout_mode = 0
-offset_left = 258.00006
-offset_top = -339.0
-offset_right = 296.00006
-offset_bottom = -277.0
+offset_left = -225.99994
+offset_top = 136.0
+offset_right = -187.99994
+offset_bottom = 198.0
 rotation = -1.5707964
 pivot_offset = Vector2(74, 121.00003)
 
@@ -2503,11 +2422,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking29" type="ColorRect" parent="Auchon" unique_id=1188286095]
-layout_mode = 0
-offset_left = 533.0
-offset_top = -147.99994
-offset_right = 571.0
-offset_bottom = -85.99994
+offset_left = 49.0
+offset_top = 327.00006
+offset_right = 87.0
+offset_bottom = 389.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
 
@@ -2519,11 +2437,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking30" type="ColorRect" parent="Auchon" unique_id=573262733]
-layout_mode = 0
-offset_left = 568.0
-offset_top = -147.99994
-offset_right = 606.0
-offset_bottom = -85.99994
+offset_left = 84.0
+offset_top = 327.00006
+offset_right = 122.0
+offset_bottom = 389.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-35.99997, -3.0517578e-05)
 
@@ -2535,11 +2452,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking31" type="ColorRect" parent="Auchon" unique_id=2003926296]
-layout_mode = 0
-offset_left = 493.00003
-offset_top = -268.99997
-offset_right = 531.0
-offset_bottom = -206.99997
+offset_left = 9.0000305
+offset_top = 206.00003
+offset_right = 47.0
+offset_bottom = 268.00003
 rotation = -1.5707964
 pivot_offset = Vector2(38.99997, 121)
 
@@ -2551,11 +2467,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking32" type="ColorRect" parent="Auchon" unique_id=1208554783]
-layout_mode = 0
-offset_left = 458.00003
-offset_top = -269.0
-offset_right = 496.00003
-offset_bottom = -207.0
+offset_left = -25.99997
+offset_top = 206.0
+offset_right = 12.0000305
+offset_bottom = 268.0
 rotation = -1.5707964
 pivot_offset = Vector2(74, 121.00003)
 
@@ -2567,11 +2482,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking33" type="ColorRect" parent="Auchon" unique_id=333834229]
-layout_mode = 0
-offset_left = 533.0
-offset_top = -217.99994
-offset_right = 571.0
-offset_bottom = -155.99994
+offset_left = 49.0
+offset_top = 257.00006
+offset_right = 87.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
 
@@ -2583,11 +2497,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking34" type="ColorRect" parent="Auchon" unique_id=2017648642]
-layout_mode = 0
-offset_left = 568.0
-offset_top = -217.99994
-offset_right = 606.0
-offset_bottom = -155.99994
+offset_left = 84.0
+offset_top = 257.00006
+offset_right = 122.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-35.99997, -3.0517578e-05)
 
@@ -2599,11 +2512,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking35" type="ColorRect" parent="Auchon" unique_id=204172885]
-layout_mode = 0
-offset_left = 493.00003
-offset_top = -338.99997
-offset_right = 531.0
-offset_bottom = -276.99997
+offset_left = 9.0000305
+offset_top = 136.00003
+offset_right = 47.0
+offset_bottom = 198.00003
 rotation = -1.5707964
 pivot_offset = Vector2(38.99997, 121)
 
@@ -2615,11 +2527,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking36" type="ColorRect" parent="Auchon" unique_id=289072911]
-layout_mode = 0
-offset_left = 458.00003
-offset_top = -339.0
-offset_right = 496.00003
-offset_bottom = -277.0
+offset_left = -25.99997
+offset_top = 136.0
+offset_right = 12.0000305
+offset_bottom = 198.0
 rotation = -1.5707964
 pivot_offset = Vector2(74, 121.00003)
 
@@ -2631,11 +2542,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking37" type="ColorRect" parent="Auchon" unique_id=1493744398]
-layout_mode = 0
-offset_left = 533.0
-offset_top = -217.99994
-offset_right = 571.0
-offset_bottom = -155.99994
+offset_left = 49.0
+offset_top = 257.00006
+offset_right = 87.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
 
@@ -2647,11 +2557,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking38" type="ColorRect" parent="Auchon" unique_id=1041974071]
-layout_mode = 0
-offset_left = 568.0
-offset_top = -217.99994
-offset_right = 606.0
-offset_bottom = -155.99994
+offset_left = 84.0
+offset_top = 257.00006
+offset_right = 122.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-35.99997, -3.0517578e-05)
 
@@ -2663,11 +2572,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking39" type="ColorRect" parent="Auchon" unique_id=906019340]
-layout_mode = 0
-offset_left = 493.00003
-offset_top = -338.99997
-offset_right = 531.0
-offset_bottom = -276.99997
+offset_left = 9.0000305
+offset_top = 136.00003
+offset_right = 47.0
+offset_bottom = 198.00003
 rotation = -1.5707964
 pivot_offset = Vector2(38.99997, 121)
 
@@ -2679,11 +2587,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking40" type="ColorRect" parent="Auchon" unique_id=1009585693]
-layout_mode = 0
-offset_left = 458.00003
-offset_top = -339.0
-offset_right = 496.00003
-offset_bottom = -277.0
+offset_left = -25.99997
+offset_top = 136.0
+offset_right = 12.0000305
+offset_bottom = 198.0
 rotation = -1.5707964
 pivot_offset = Vector2(74, 121.00003)
 
@@ -2695,11 +2602,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking41" type="ColorRect" parent="Auchon" unique_id=1545389782]
-layout_mode = 0
-offset_left = 733.0
-offset_top = -147.99994
-offset_right = 771.0
-offset_bottom = -85.99994
+offset_left = 249.0
+offset_top = 327.00006
+offset_right = 287.0
+offset_bottom = 389.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
 
@@ -2711,11 +2617,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking42" type="ColorRect" parent="Auchon" unique_id=1826960385]
-layout_mode = 0
-offset_left = 768.0
-offset_top = -147.99994
-offset_right = 806.0
-offset_bottom = -85.99994
+offset_left = 284.0
+offset_top = 327.00006
+offset_right = 322.0
+offset_bottom = 389.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-35.99997, -3.0517578e-05)
 
@@ -2727,11 +2632,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking43" type="ColorRect" parent="Auchon" unique_id=894708019]
-layout_mode = 0
-offset_left = 693.0
-offset_top = -268.99997
-offset_right = 731.0
-offset_bottom = -206.99997
+offset_left = 209.00003
+offset_top = 206.00003
+offset_right = 247.00003
+offset_bottom = 268.00003
 rotation = -1.5707964
 pivot_offset = Vector2(38.99997, 121)
 
@@ -2743,11 +2647,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking44" type="ColorRect" parent="Auchon" unique_id=1828743294]
-layout_mode = 0
-offset_left = 658.0
-offset_top = -269.0
-offset_right = 696.0
-offset_bottom = -207.0
+offset_left = 174.00003
+offset_top = 206.0
+offset_right = 212.00003
+offset_bottom = 268.0
 rotation = -1.5707964
 pivot_offset = Vector2(74, 121.00003)
 
@@ -2759,11 +2662,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking45" type="ColorRect" parent="Auchon" unique_id=617295730]
-layout_mode = 0
-offset_left = 733.0
-offset_top = -217.99994
-offset_right = 771.0
-offset_bottom = -155.99994
+offset_left = 249.0
+offset_top = 257.00006
+offset_right = 287.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
 
@@ -2775,11 +2677,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking46" type="ColorRect" parent="Auchon" unique_id=1107505537]
-layout_mode = 0
-offset_left = 768.0
-offset_top = -217.99994
-offset_right = 806.0
-offset_bottom = -155.99994
+offset_left = 284.0
+offset_top = 257.00006
+offset_right = 322.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-35.99997, -3.0517578e-05)
 
@@ -2791,11 +2692,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking47" type="ColorRect" parent="Auchon" unique_id=1558596323]
-layout_mode = 0
-offset_left = 693.0
-offset_top = -338.99997
-offset_right = 731.0
-offset_bottom = -276.99997
+offset_left = 209.00003
+offset_top = 136.00003
+offset_right = 247.00003
+offset_bottom = 198.00003
 rotation = -1.5707964
 pivot_offset = Vector2(38.99997, 121)
 
@@ -2807,11 +2707,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking48" type="ColorRect" parent="Auchon" unique_id=2042725862]
-layout_mode = 0
-offset_left = 658.0
-offset_top = -339.0
-offset_right = 696.0
-offset_bottom = -277.0
+offset_left = 174.00003
+offset_top = 136.0
+offset_right = 212.00003
+offset_bottom = 198.0
 rotation = -1.5707964
 pivot_offset = Vector2(74, 121.00003)
 
@@ -2823,11 +2722,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking49" type="ColorRect" parent="Auchon" unique_id=1797572054]
-layout_mode = 0
-offset_left = 733.0
-offset_top = -217.99994
-offset_right = 771.0
-offset_bottom = -155.99994
+offset_left = 249.0
+offset_top = 257.00006
+offset_right = 287.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
 
@@ -2839,11 +2737,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking50" type="ColorRect" parent="Auchon" unique_id=1993235057]
-layout_mode = 0
-offset_left = 768.0
-offset_top = -217.99994
-offset_right = 806.0
-offset_bottom = -155.99994
+offset_left = 284.0
+offset_top = 257.00006
+offset_right = 322.0
+offset_bottom = 319.00006
 rotation = 1.5707964
 pivot_offset = Vector2(-35.99997, -3.0517578e-05)
 
@@ -2855,11 +2752,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking51" type="ColorRect" parent="Auchon" unique_id=1391610622]
-layout_mode = 0
-offset_left = 693.0
-offset_top = -338.99997
-offset_right = 731.0
-offset_bottom = -276.99997
+offset_left = 209.00003
+offset_top = 136.00003
+offset_right = 247.00003
+offset_bottom = 198.00003
 rotation = -1.5707964
 pivot_offset = Vector2(38.99997, 121)
 
@@ -2871,11 +2767,10 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Parking52" type="ColorRect" parent="Auchon" unique_id=752241254]
-layout_mode = 0
-offset_left = 658.0
-offset_top = -339.0
-offset_right = 696.0
-offset_bottom = -277.0
+offset_left = 174.00003
+offset_top = 136.0
+offset_right = 212.00003
+offset_bottom = 198.0
 rotation = -1.5707964
 pivot_offset = Vector2(74, 121.00003)
 
@@ -2886,9 +2781,19 @@ offset_right = 35.0
 offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=354378286]
-position = Vector2(-85, 1009)
-zoom = Vector2(0.34, 0.34)
+[node name="Label" type="Label" parent="Auchon" unique_id=1884709277]
+offset_left = 254.0
+offset_top = 410.0
+offset_right = 872.0
+offset_bottom = 479.0
+scale = Vector2(-1, 1)
+theme_override_font_sizes/font_size = 50
+text = "AUCHON Der Supermarkt"
+
+[node name="Sprite2D" type="Sprite2D" parent="Auchon" unique_id=935458079]
+position = Vector2(-107, 703)
+scale = Vector2(4, 4)
+texture = ExtResource("9_n6dyj")
 
 [editable path="Bg/River7"]
 [editable path="Bg/River10"]
