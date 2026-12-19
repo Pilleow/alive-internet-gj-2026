@@ -7,10 +7,11 @@
 [ext_resource type="Script" uid="uid://bmlkh4nwnn2st" path="res://objects/player/attention_span.gd" id="4_x7n0c"]
 [ext_resource type="Texture2D" uid="uid://nx4w8h457ow3" path="res://assets/sprites/player/skull.png" id="5_8gh8t"]
 [ext_resource type="Script" uid="uid://dh3c6e8rcay05" path="res://objects/player/boxes_left.gd" id="5_lxu68"]
-[ext_resource type="Script" uid="uid://caxbedyprlyjs" path="res://objects/player/score.gd" id="5_rgtcc"]
+[ext_resource type="Script" path="res://objects/player/score.gd" id="5_rgtcc"]
 [ext_resource type="Texture2D" uid="uid://byuec7tcg7w5e" path="res://assets/ui/arrow.png" id="6_6oktv"]
 [ext_resource type="Script" uid="uid://de4slocpy71j3" path="res://objects/player/arrow.gd" id="6_qdeuk"]
 [ext_resource type="PackedScene" uid="uid://u8gmnrvebkap" path="res://objects/phone/phone.tscn" id="7_1snei"]
+[ext_resource type="Script" uid="uid://cd5j1nf15vs85" path="res://objects/player/time_label.gd" id="7_4ma6p"]
 [ext_resource type="Script" uid="uid://bp2qs1ku2blab" path="res://objects/player/police_penalty.gd" id="8_c2d64"]
 [ext_resource type="Texture2D" uid="uid://bnd8cj41vaqxi" path="res://assets/sprites/policeCamera/camera_none.png" id="8_qlmiy"]
 [ext_resource type="Texture2D" uid="uid://rahb6ntmhhpu" path="res://assets/sprites/policeCamera/camera.png" id="9_5ijdb"]
@@ -183,24 +184,51 @@ modulate = Color(0.99, 1, 0.99, 1)
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -1880.0
+offset_left = -1918.0
 offset_top = 79.0
-offset_right = -1728.0
+offset_right = -1760.0
 offset_bottom = 178.0
 grow_horizontal = 0
 pivot_offset = Vector2(152, 22)
 theme_override_font_sizes/font_size = 72
-text = "3/14"
+text = "3/9"
 horizontal_alignment = 2
 script = ExtResource("5_lxu68")
 
 [node name="Score2" type="Label" parent="BoxesDelivered" unique_id=1761887697]
-offset_left = 198.0
-offset_top = 96.0
-offset_right = 350.0
-offset_bottom = 195.0
+offset_left = 176.0
+offset_top = 101.0
+offset_right = 328.0
+offset_bottom = 200.0
 theme_override_font_sizes/font_size = 20
 text = "DELIVERED"
+
+[node name="DeliveryTimer" type="CanvasLayer" parent="." unique_id=279320590]
+layer = 8
+
+[node name="TimeLabel" type="Label" parent="DeliveryTimer" unique_id=1359360848]
+modulate = Color(0.99, 1, 0.99, 1)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1917.0
+offset_top = 160.0
+offset_right = -1761.0
+offset_bottom = 259.0
+grow_horizontal = 0
+pivot_offset = Vector2(152, 22)
+theme_override_font_sizes/font_size = 72
+text = "17s"
+horizontal_alignment = 2
+script = ExtResource("7_4ma6p")
+
+[node name="TimeLabel2" type="Label" parent="DeliveryTimer" unique_id=897986677]
+offset_left = 178.0
+offset_top = 183.0
+offset_right = 330.0
+offset_bottom = 282.0
+theme_override_font_sizes/font_size = 20
+text = "TIME LEFT"
 
 [node name="Arrow" type="Node2D" parent="." unique_id=120369858]
 z_index = 5
@@ -368,10 +396,10 @@ phone = NodePath("../Phone")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=376448149]
 z_index = -4096
-offset_left = -1775.0
-offset_top = -1124.0
-offset_right = 1815.0
-offset_bottom = 1164.0
+offset_left = -1802.0
+offset_top = -1009.0
+offset_right = 1788.0
+offset_bottom = 1279.0
 color = Color(0.054129787, 0.054730445, 0.058122665, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1816179499]

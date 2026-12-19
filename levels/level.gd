@@ -13,6 +13,9 @@ extends Node2D
 @onready var min_score: int = Score.min
 @onready var max_score: int = Score.max
 
+@export var delivery_time_limit: float = 20.0
+var delivery_time_left: float = 0.0
+
 var max_penalties := 3
 var elapsed_time:= 0.0
 var final_score:= 0.0
@@ -35,6 +38,7 @@ var bonus_score: int = 0
 @export var time_to_10_percent: float = 375.0
 
 func _ready():
+	delivery_time_left = delivery_time_limit
 	Game.shader.set_fisheye(true)
 	Audio.clear_music_low_pass(1.0)
 	Events.delivery_completed.connect(increment_total_delivered)
@@ -53,6 +57,7 @@ func _exit_tree() -> void:
 
 
 func increment_total_delivered():
+	delivery_time_left = delivery_time_limit
 	total_delivered += 1 
 	if total_delivered >= total_deliveryAreas:
 		final_score = calculate_score()
@@ -104,8 +109,14 @@ func substract_car_hp(v: float) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_READY:
 		add_to_group("level")
+		delivery_time_left = delivery_time_limit
 		set_process(true)
 		Game.start_level(self)
 	elif what == NOTIFICATION_PROCESS and not level_finished:
+		var delta := get_process_delta_time()
 		calculate_score()
-		elapsed_time += get_process_delta_time()
+		elapsed_time += delta
+		delivery_time_left = maxf(0.0, delivery_time_left - delta)
+		if delivery_time_left <= 0.0:
+			level_finished = true
+			Events.level_failed.emit()
