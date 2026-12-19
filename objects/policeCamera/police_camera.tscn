@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://2sfwnjif0ul4"]
+
+[ext_resource type="Script" uid="uid://dwa7u5ypovrn4" path="res://objects/policeCamera/police_camera.gd" id="1_fsmo0"]
+[ext_resource type="AudioStream" uid="uid://chyh5i2j5js70" path="res://assets/sfx/policeCamera/policeCamera.mp3" id="2_ft3cx"]
+
+[sub_resource type="Animation" id="Animation_ft3cx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PoliceRight:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.99, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_fsmo0"]
+resource_name = "blink"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PoliceRight:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1000000, 1, 1000000, 1),
+"update": 1,
+"values": [Color(0.99, 0, 0, 1), Color(0, 0.13199988, 0.99, 1), Color(0.99, 0, 0, 1), Color(0, 0.13199988, 0.99, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PoliceLeft:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1000000, 1, 1000000, 1),
+"update": 1,
+"values": [Color(0, 0.13333334, 0.99215686, 1), Color(0.99215686, 0.007843138, 0, 1), Color(0, 0.13333334, 0.99215686, 1), Color(0.99215686, 0.007843138, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Polygon2D:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1000000, 1),
+"update": 1,
+"values": [Color(0, 0.13333334, 0.99215686, 1), Color(0.99215686, 0.007843138, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ft3cx"]
+_data = {
+&"RESET": SubResource("Animation_ft3cx"),
+&"blink": SubResource("Animation_fsmo0")
+}
+
+[node name="PoliceCamera" type="Node2D" unique_id=1206527984 groups=["policeCamera"]]
+script = ExtResource("1_fsmo0")
+
+[node name="CamBody" type="ColorRect" parent="." unique_id=1668288898]
+offset_top = -4.0
+offset_right = 16.0
+offset_bottom = 4.0
+
+[node name="PoliceRight" type="ColorRect" parent="." unique_id=1508101928]
+offset_left = 5.0
+offset_top = -6.0
+offset_right = 11.0
+color = Color(0.99, 0, 0, 1)
+
+[node name="PoliceLeft" type="ColorRect" parent="." unique_id=873216853]
+offset_left = 5.0
+offset_right = 11.0
+offset_bottom = 6.0
+color = Color(0.99215686, 0.007843138, 0, 1)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1270362540]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1159064657]
+polygon = PackedVector2Array(140, 140, 40, 40, 40, -40, 140, -140, 240, -80, 260, 0, 240, 80)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1110205663]
+libraries/ = SubResource("AnimationLibrary_ft3cx")
+autoplay = &"blink"
+
+[node name="Shutter" type="AudioStreamPlayer2D" parent="." unique_id=869328969]
+stream = ExtResource("2_ft3cx")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=354118379]
+modulate = Color(1, 1, 1, 0.19607843)
+color = Color(0.99215686, 0.007843138, 0, 1)
+polygon = PackedVector2Array(140, 140, 40, 40, 40.000015, 6.8132324, 40, -40, 140, -140, 240, -80, 260, 0, 240, 80)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

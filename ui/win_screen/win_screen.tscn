@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://bixofj62ri0lp"]
+
+[ext_resource type="Script" uid="uid://d2r2rkfnwljr" path="res://ui/win_screen/win_screen.gd" id="1_win"]
+[ext_resource type="Script" uid="uid://c62pnpsn8ndcu" path="res://ui/win_screen/spinner.gd" id="2_dcw1d"]
+[ext_resource type="AudioStream" uid="uid://cmg6yydh7paka" path="res://assets/music/main_theme_auchan.wav" id="2_oklgd"]
+[ext_resource type="Texture2D" uid="uid://d1s8xwig2v0dd" path="res://assets/sprites/ui/laurel.png" id="4_tcstv"]
+[ext_resource type="Script" uid="uid://6xg50q3x6v2i" path="res://ui/main_menu/leaderboard.gd" id="5_vy4dh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j4s6r"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="WinScreen" type="Control" unique_id=966321852]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_win")
+music = ExtResource("2_oklgd")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1092970140]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0784314, 0.0823529, 0.129412, 1)
+
+[node name="HighScore" type="Node2D" parent="." unique_id=136287228]
+unique_name_in_owner = true
+position = Vector2(-344, 44)
+
+[node name="Label" type="Label" parent="HighScore" unique_id=686379450]
+offset_left = 914.0
+offset_top = 550.0
+offset_right = 1009.0
+offset_bottom = 584.0
+theme_override_colors/font_color = Color(1, 0.78431374, 0.011764706, 1)
+text = "New PR!"
+
+[node name="Sprite2D" type="Sprite2D" parent="HighScore" unique_id=1460609505]
+position = Vector2(731, 505.12)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("4_tcstv")
+
+[node name="Sprite2D2" type="Sprite2D" parent="HighScore" unique_id=1209383142]
+position = Vector2(1186, 505.12)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("4_tcstv")
+flip_h = true
+
+[node name="Title" type="Label" parent="." unique_id=404858224]
+layout_mode = 0
+offset_left = 295.0
+offset_top = 319.0
+offset_right = 949.0
+offset_bottom = 456.0
+theme_override_font_sizes/font_size = 48
+text = "Attention has been spanned"
+horizontal_alignment = 1
+
+[node name="Center" type="CenterContainer" parent="." unique_id=129043327]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -344.0
+offset_top = 101.0
+offset_right = -344.0
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center" unique_id=1848309436]
+layout_mode = 2
+theme_override_constants/separation = 145
+
+[node name="Final_score" type="Label" parent="Center/VBox" unique_id=902059533]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7833333, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Score: 2137"
+horizontal_alignment = 1
+
+[node name="ButtonsStack" type="MarginContainer" parent="Center/VBox" unique_id=1105608662]
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Center/VBox/ButtonsStack" unique_id=1839756127]
+layout_mode = 2
+
+[node name="PlayAgainButton" type="Button" parent="Center/VBox/ButtonsStack/Buttons" unique_id=1201772544]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "One more"
+
+[node name="MainMenuButton" type="Button" parent="Center/VBox/ButtonsStack/Buttons" unique_id=1620266225]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "I'm out"
+
+[node name="SavingOverlay" type="PanelContainer" parent="Center/VBox/ButtonsStack" unique_id=155314437]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Center/VBox/ButtonsStack/SavingOverlay" unique_id=435342375]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Center/VBox/ButtonsStack/SavingOverlay/CenterContainer" unique_id=1325108758]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Spinner" type="Control" parent="Center/VBox/ButtonsStack/SavingOverlay/CenterContainer/HBoxContainer" unique_id=1284495416]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_dcw1d")
+thickness = 5.0
+speed = 5.0
+
+[node name="SavingLabel" type="Label" parent="Center/VBox/ButtonsStack/SavingOverlay/CenterContainer/HBoxContainer" unique_id=1647279502]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Uploading score..."
+
+[node name="Leaderboard" type="PanelContainer" parent="." unique_id=1051626527]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 0
+offset_left = 1090.0
+offset_top = 345.0
+offset_right = 1690.0
+offset_bottom = 450.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_j4s6r")
+script = ExtResource("5_vy4dh")
+
+[node name="MarginContainer" type="MarginContainer" parent="Leaderboard" unique_id=970866955]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Leaderboard/MarginContainer" unique_id=2064814085]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Leaderboard/MarginContainer/VBoxContainer" unique_id=945874615]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Global Leaderboard (All Time)"
+
+[node name="Rows" type="VBoxContainer" parent="Leaderboard/MarginContainer/VBoxContainer" unique_id=567553608]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Status" type="Label" parent="Leaderboard/MarginContainer/VBoxContainer" unique_id=1692498822]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Loading..."
+
+[node name="RefreshButton" type="Button" parent="Leaderboard/MarginContainer/VBoxContainer" unique_id=287241962]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Refresh"
+flat = true
+alignment = 0

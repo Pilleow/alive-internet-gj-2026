@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://d2hfhmujkc2y1"]
+
+[ext_resource type="Texture2D" uid="uid://h51rlalsrfod" path="res://assets/sprites/map/tree.png" id="1_d41qq"]
+[ext_resource type="Texture2D" uid="uid://mktup1ob5s0f" path="res://assets/sprites/map/trunk.png" id="2_ypa7t"]
+
+[sub_resource type="GDScript" id="GDScript_d41qq"]
+script/source = "extends StaticBody2D
+
+@export var max_offset := 50.0                                  # maks. przesunięcie w pikselach (na oś)
+@export_range(0.0, 180.0) var max_rotation_degrees := 180.0    # 180 = pełny obrót
+@export var seed_salt := \"body\"                                # odróżnia ziarno od innych obiektów na tej samej pozycji
+
+@export_group(\"Leaves fade\")
+@export var leaves: CanvasItem                                 # sprite z liśćmi
+@export var fade_area: Area2D                                  # obszar, w którym liście znikają
+@export var player_group := \"player\"                           # grupa, do której należy gracz
+@export_range(0.0, 1.0) var leaves_min_alpha := 0.0            # alfa przy pełnym wjechaniu
+@export var fade_outer_radius := 0.0                           # 0 = auto z CircleShape2D w fade_area
+@export var fade_inner_radius := 0.0                           # od tej odległości alfa = min
+
+var _player: Node2D = null
+
+
+func _ready() -> void:
+	apply_random_transform()
+
+	if fade_area:
+		fade_area.body_entered.connect(_on_fade_area_body_entered)
+		fade_area.body_exited.connect(_on_fade_area_body_exited)
+		if fade_outer_radius <= 0.0:
+			fade_outer_radius = _detect_area_radius()
+
+	set_process(false)
+
+
+func apply_random_transform() -> void:
+	var rng := RandomNumberGenerator.new()
+	# Ziarno liczone PRZED przesunięciem, żeby wynik był stały
+	rng.seed = MapGenerator.get_seed(_position_key(global_position))
+
+	rotation += deg_to_rad(rng.randf_range(-max_rotation_degrees, max_rotation_degrees))
+
+	global_position += Vector2(
+		rng.randf_range(-max_offset, max_offset),
+		rng.randf_range(-max_offset, max_offset)
+	)
+
+
+func _process(_delta: float) -> void:
+	if not is_instance_valid(_player):
+		_reset_leaves()
+		return
+
+	var distance := _player.global_position.distance_to(fade_area.global_position)
+	# 0 = gracz w środku (lub w promieniu wewnętrznym), 1 = gracz na krawędzi
+	var t := clampf(inverse_lerp(fade_inner_radius, fade_outer_radius, distance), 0.0, 1.0)
+	_set_leaves_alpha(lerpf(leaves_min_alpha, 1.0, t))
+
+
+func _on_fade_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group(player_group):
+		_player = body
+		set_process(true)
+
+
+func _on_fade_area_body_exited(body: Node2D) -> void:
+	if body == _player:
+		_reset_leaves()
+
+
+func _reset_leaves() -> void:
+	_player = null
+	_set_leaves_alpha(1.0)
+	set_process(false)
+
+
+func _set_leaves_alpha(alpha: float) -> void:
+	if leaves:
+		leaves.modulate.a = alpha
+
+
+# Promień z pierwszego CircleShape2D w fade_area (z uwzględnieniem skali)
+func _detect_area_radius() -> float:
+	for child in fade_area.get_children():
+		var shape_node := child as CollisionShape2D
+		if shape_node and shape_node.shape is CircleShape2D:
+			var s := shape_node.global_scale
+			return (shape_node.shape as CircleShape2D).radius * maxf(absf(s.x), absf(s.y))
+	push_warning(\"%s: brak CircleShape2D w fade_area, ustaw fade_outer_radius ręcznie\" % name)
+	return 100.0
+
+
+# Vector2 -> stabilny string, np. (1280.0001, -64.4999) -> \"body_1280_-64\"
+func _position_key(pos: Vector2) -> String:
+	return \"%s_%d_%d\" % [seed_salt, roundi(pos.x), roundi(pos.y)]
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2of54"]
+radius = 23.021729
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ypa7t"]
+radius = 176.07101
+
+[node name="Tree" type="StaticBody2D" unique_id=1568387038 node_paths=PackedStringArray("leaves", "fade_area")]
+script = SubResource("GDScript_d41qq")
+leaves = NodePath("leaves")
+fade_area = NodePath("Area2D")
+leaves_min_alpha = 0.4
+fade_inner_radius = 60.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=725217130]
+position = Vector2(4, -1)
+shape = SubResource("CircleShape2D_2of54")
+
+[node name="trunk" type="Sprite2D" parent="." unique_id=591994039]
+z_index = 2
+scale = Vector2(4, 4)
+texture = ExtResource("2_ypa7t")
+
+[node name="leaves" type="Sprite2D" parent="." unique_id=1154584293]
+z_index = 2
+scale = Vector2(4, 4)
+texture = ExtResource("1_d41qq")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2143443974]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1645480200]
+position = Vector2(4, 0)
+shape = SubResource("CircleShape2D_ypa7t")

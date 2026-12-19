@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b6at1smstrx2j"]
+
+[ext_resource type="Script" uid="uid://dtspygg4p2xnq" path="res://ui/button_hint/button_hint.gd" id="1_hint"]
+
+[node name="ButtonHint" type="HBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 4
+script = ExtResource("1_hint")
+
+[node name="Icon" type="TextureRect" parent="."]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyLabel" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.819608, 0.4, 1)
+text = "[E]"
+
+[node name="TextLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Interact"

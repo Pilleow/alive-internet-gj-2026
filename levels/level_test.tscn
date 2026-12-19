@@ -1,0 +1,256 @@
+[gd_scene format=3 uid="uid://b0i0ljvsm37ho"]
+
+[ext_resource type="Script" uid="uid://db1h7tdgfaxj" path="res://levels/level.gd" id="1_y0s4v"]
+[ext_resource type="AudioStream" uid="uid://cmg6yydh7paka" path="res://assets/music/main_theme_auchan.wav" id="2_sop0g"]
+[ext_resource type="PackedScene" uid="uid://c6fvf7vox5mqm" path="res://objects/staticPrefabs/wall.tscn" id="2_tt56a"]
+[ext_resource type="PackedScene" uid="uid://dawfk48n7sng5" path="res://objects/staticPrefabs/delivery_area.tscn" id="3_sop0g"]
+[ext_resource type="PackedScene" uid="uid://2sfwnjif0ul4" path="res://objects/policeCamera/police_camera.tscn" id="4_vac4a"]
+[ext_resource type="PackedScene" uid="uid://bb8d7vlb855ye" path="res://objects/pedestrian/pedestrian.tscn" id="5_cd850"]
+[ext_resource type="PackedScene" uid="uid://ivw0vyf0t4d8" path="res://objects/player/car.tscn" id="6_gcim3"]
+
+[sub_resource type="Curve2D" id="Curve2D_btoec"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 382, 1097, 0, 0, 0, 0, 873, 1112, 0, 0, 0, 0, 870, 1161, 0, 0, 0, 0, 470, 1161, 0, 0, 0, 0, 400, 1140, 0, 0, 0, 0, 333, 1116, 0, 0, 0, 0, 382, 1097)
+}
+point_count = 7
+
+[node name="TestLevel" type="Node2D" unique_id=1114048198]
+script = ExtResource("1_y0s4v")
+music = ExtResource("2_sop0g")
+
+[node name="Crosses" type="Node" parent="." unique_id=1797139914]
+
+[node name="Cross" type="Node2D" parent="Crosses" unique_id=85103192]
+
+[node name="Wall" parent="Crosses/Cross" unique_id=1568387038 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Crosses/Cross" unique_id=1936087534 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Crosses/Cross" unique_id=769312486 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Crosses/Cross" unique_id=59014836 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="Cross2" type="Node2D" parent="Crosses" unique_id=1725694154]
+position = Vector2(0, -1400)
+
+[node name="Wall" parent="Crosses/Cross2" unique_id=1650546420 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Crosses/Cross2" unique_id=1263837007 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Crosses/Cross2" unique_id=1578440313 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Crosses/Cross2" unique_id=1813166715 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="Cross3" type="Node2D" parent="Crosses" unique_id=43722878]
+position = Vector2(1400, 0)
+
+[node name="Wall" parent="Crosses/Cross3" unique_id=498315622 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Crosses/Cross3" unique_id=207213209 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Cross4" type="Node2D" parent="Crosses" unique_id=973604557]
+position = Vector2(1400, -1400)
+
+[node name="Wall" parent="Crosses/Cross4" unique_id=11328633 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Crosses/Cross4" unique_id=288043548 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Crosses/Cross4" unique_id=2120175906 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Crosses/Cross4" unique_id=441553543 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="Cross5" type="Node2D" parent="Crosses" unique_id=500652473]
+position = Vector2(2800, 0)
+
+[node name="Wall" parent="Crosses/Cross5" unique_id=858601764 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Crosses/Cross5" unique_id=1786688527 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Crosses/Cross5" unique_id=1067362798 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Crosses/Cross5" unique_id=1196536488 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="Cross7" type="Node2D" parent="Crosses" unique_id=1820179144]
+position = Vector2(0, 1400)
+
+[node name="Wall" parent="Crosses/Cross7" unique_id=1788938290 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Crosses/Cross7" unique_id=913573263 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Crosses/Cross7" unique_id=101062184 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Crosses/Cross7" unique_id=852911619 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="Cross8" type="Node2D" parent="Crosses" unique_id=1225762737]
+position = Vector2(1400, 1400)
+
+[node name="Wall" parent="Crosses/Cross8" unique_id=1779306956 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Crosses/Cross8" unique_id=40724789 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Crosses/Cross8" unique_id=1919204735 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Crosses/Cross8" unique_id=909617977 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="Cross9" type="Node2D" parent="Crosses" unique_id=1135387635]
+position = Vector2(2800, 1400)
+
+[node name="Wall" parent="Crosses/Cross9" unique_id=1006177278 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Crosses/Cross9" unique_id=660074869 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Crosses/Cross9" unique_id=1665804974 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Crosses/Cross9" unique_id=2090290628 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="Cross6" type="Node2D" parent="Crosses" unique_id=998587488]
+position = Vector2(2800, -1400)
+
+[node name="Wall" parent="Crosses/Cross6" unique_id=826780630 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 841.99994)
+scale = Vector2(5, 5)
+
+[node name="Wall2" parent="Crosses/Cross6" unique_id=617060888 instance=ExtResource("2_tt56a")]
+position = Vector2(-118, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall3" parent="Crosses/Cross6" unique_id=1269596127 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 142)
+scale = Vector2(5, 5)
+
+[node name="Wall4" parent="Crosses/Cross6" unique_id=566824827 instance=ExtResource("2_tt56a")]
+position = Vector2(582, 842)
+scale = Vector2(5, 5)
+
+[node name="DeliveryAreas" type="Node" parent="." unique_id=626342133]
+
+[node name="DeliveryArea" parent="DeliveryAreas" unique_id=1135164103 instance=ExtResource("3_sop0g")]
+position = Vector2(515, 1245)
+active = true
+
+[node name="DeliveryArea2" parent="DeliveryAreas" unique_id=256333372 instance=ExtResource("3_sop0g")]
+position = Vector2(924, 1245)
+active = true
+
+[node name="PoliceCameras" type="Node" parent="." unique_id=1778636885]
+
+[node name="PoliceCamera" parent="PoliceCameras" unique_id=1206527984 instance=ExtResource("4_vac4a")]
+position = Vector2(1533.0001, 1793.0001)
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="PoliceCamera7" parent="PoliceCameras" unique_id=949071366 instance=ExtResource("4_vac4a")]
+position = Vector2(2233, -306.99994)
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="PoliceCamera8" parent="PoliceCameras" unique_id=1168784173 instance=ExtResource("4_vac4a")]
+position = Vector2(833.00006, 393.00006)
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="PoliceCamera2" parent="PoliceCameras" unique_id=1199719542 instance=ExtResource("4_vac4a")]
+position = Vector2(3132, 1092.0002)
+rotation = 2.3561945
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="PoliceCamera5" parent="PoliceCameras" unique_id=1507920400 instance=ExtResource("4_vac4a")]
+position = Vector2(1532, -308.00012)
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="PoliceCamera6" parent="PoliceCameras" unique_id=1952351560 instance=ExtResource("4_vac4a")]
+position = Vector2(3131, -1009)
+rotation = 2.3561945
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="PoliceCamera3" parent="PoliceCameras" unique_id=96558114 instance=ExtResource("4_vac4a")]
+position = Vector2(132, -308.00012)
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="PoliceCamera4" parent="PoliceCameras" unique_id=1717844709 instance=ExtResource("4_vac4a")]
+position = Vector2(1731, -1009)
+rotation = 2.3561945
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="PedestrianPath" type="Path2D" parent="." unique_id=773438806]
+curve = SubResource("Curve2D_btoec")
+
+[node name="pedestrian" parent="PedestrianPath" unique_id=1471100139 instance=ExtResource("5_cd850")]
+position = Vector2(530.2899, 1161)
+rotation = 3.1415925
+progress = 880.0222
+
+[node name="pedestrian2" parent="PedestrianPath" unique_id=2004635094 instance=ExtResource("5_cd850")]
+position = Vector2(530.2899, 1161)
+rotation = 3.1415925
+progress = 880.0222
+
+[node name="pedestrian3" parent="PedestrianPath" unique_id=1662805608 instance=ExtResource("5_cd850")]
+position = Vector2(530.2899, 1161)
+rotation = 3.1415925
+progress = 880.0222
+
+[node name="Car" parent="." unique_id=187657220 instance=ExtResource("6_gcim3")]
+position = Vector2(372, 1204)

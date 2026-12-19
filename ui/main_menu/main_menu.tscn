@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://djgq2f3452f4k"]
+
+[ext_resource type="Script" uid="uid://bnbcnp5epagtf" path="res://ui/main_menu/main_menu.gd" id="1_menu"]
+[ext_resource type="AudioStream" uid="uid://cmg6yydh7paka" path="res://assets/music/main_theme_auchan.wav" id="2_i5wg5"]
+[ext_resource type="Script" uid="uid://6xg50q3x6v2i" path="res://ui/main_menu/leaderboard.gd" id="2_omy8q"]
+[ext_resource type="PackedScene" uid="uid://mom0qqf0nyia" path="res://ui/settings_menu/settings_menu.tscn" id="2_settings"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mu8pm"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="MainMenu" type="Control" unique_id=216995752]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_menu")
+music = ExtResource("2_i5wg5")
+
+[node name="Background" type="ColorRect" parent="." unique_id=929919439]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0784314, 0.0823529, 0.129412, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=248611695]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Center" unique_id=47154872]
+layout_mode = 2
+
+[node name="Menu" type="VBoxContainer" parent="Center/HBoxContainer" unique_id=607770801]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Center/HBoxContainer/Menu" unique_id=1404573824]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Auchon Delivery Driver"
+horizontal_alignment = 1
+
+[node name="Timer" type="Label" parent="Center/HBoxContainer/Menu" unique_id=330406345]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92266667, 0.42000002, 1)
+theme_override_font_sizes/font_size = 16
+text = "Next map in: Loading..."
+
+[node name="Spacer" type="Control" parent="Center/HBoxContainer/Menu" unique_id=89172709]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="Center/HBoxContainer/Menu" unique_id=550695824]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Clock in"
+
+[node name="SettingsButton" type="Button" parent="Center/HBoxContainer/Menu" unique_id=1434532120]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="Center/HBoxContainer/Menu" unique_id=1976189686]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Leave"
+
+[node name="Leaderboard" type="PanelContainer" parent="Center/HBoxContainer" unique_id=878383144]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mu8pm")
+script = ExtResource("2_omy8q")
+
+[node name="MarginContainer" type="MarginContainer" parent="Center/HBoxContainer/Leaderboard" unique_id=1805361260]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Center/HBoxContainer/Leaderboard/MarginContainer" unique_id=621222109]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Center/HBoxContainer/Leaderboard/MarginContainer/VBoxContainer" unique_id=1842114618]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Global Leaderboard (All Time)"
+
+[node name="Rows" type="VBoxContainer" parent="Center/HBoxContainer/Leaderboard/MarginContainer/VBoxContainer" unique_id=2722003]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Status" type="Label" parent="Center/HBoxContainer/Leaderboard/MarginContainer/VBoxContainer" unique_id=2001227846]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Loading..."
+
+[node name="RefreshButton" type="Button" parent="Center/HBoxContainer/Leaderboard/MarginContainer/VBoxContainer" unique_id=1932216648]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Refresh"
+flat = true
+alignment = 0
+
+[node name="SettingsMenu" parent="Center" unique_id=1493758125 instance=ExtResource("2_settings")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2

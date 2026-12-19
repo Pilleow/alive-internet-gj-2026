@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://dp6h554vng01o"]
+
+[ext_resource type="Texture2D" uid="uid://c544v28rcd2el" path="res://assets/sprites/house/center/house_center/base.PNG" id="1_g7qlg"]
+[ext_resource type="Texture2D" uid="uid://bgvbsbuhlexw3" path="res://assets/sprites/house/center/house_center/antiThunder 1.PNG" id="2_eqbd0"]
+[ext_resource type="Texture2D" uid="uid://dvmwoortj8xwj" path="res://assets/sprites/house/center/house_center/antiThunderExt 1.PNG" id="3_w5bek"]
+[ext_resource type="Texture2D" uid="uid://d363k8qubw20t" path="res://assets/sprites/house/center/house_center/antiThunderExt 2.PNG" id="4_3v04p"]
+[ext_resource type="Texture2D" uid="uid://cbqcj0s5icwcv" path="res://assets/sprites/house/center/house_center/antiThunderOut 1.PNG" id="5_b0teu"]
+[ext_resource type="Texture2D" uid="uid://df4vearep2k00" path="res://assets/sprites/house/center/house_center/antiThunderOut 2.PNG" id="6_0meop"]
+[ext_resource type="Texture2D" uid="uid://cho3ack3m122l" path="res://assets/sprites/house/center/house_center/antiThunderOut 3.PNG" id="7_vfl31"]
+[ext_resource type="Texture2D" uid="uid://d2x8rhl7nqs1u" path="res://assets/sprites/house/center/house_center/antiThunderOut 4.PNG" id="8_tmpy4"]
+[ext_resource type="Texture2D" uid="uid://d3a5hweu5ouv2" path="res://assets/sprites/house/center/house_center/pipe 1.PNG" id="9_gayod"]
+[ext_resource type="Texture2D" uid="uid://d3fdpamhho5mb" path="res://assets/sprites/house/center/house_center/pipe 2.PNG" id="10_oibmr"]
+[ext_resource type="Texture2D" uid="uid://5d7dtnf1moi4" path="res://assets/sprites/house/center/house_center/aircon 1.PNG" id="11_f1g85"]
+[ext_resource type="Texture2D" uid="uid://dyh6jvy1c0of2" path="res://assets/sprites/house/center/house_center/aircon 2.PNG" id="12_fm4ct"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrsem"]
+size = Vector2(300, 300)
+
+[sub_resource type="GDScript" id="GDScript_gayod"]
+script/source = "extends Sprite2D
+
+@export var single_weight := 1.0   # waga każdego pojedynczego wariantu
+@export var none_weight := 0.5     # waga opcji \"brak wariantu\"
+@export var double_weight := 0.5   # waga opcji \"dwa warianty naraz\"
+
+var _rng := RandomNumberGenerator.new()
+
+
+func _ready() -> void:
+	randomize_variants()
+
+
+func randomize_variants() -> void:
+	_rng.seed = MapGenerator.get_seed(_position_key(global_position))
+
+	var categories := {}  # nazwa kategorii -> Array[CanvasItem]
+
+	for child in get_children():
+		var item := child as CanvasItem
+		if item == null:
+			continue
+
+		var parts := String(item.name).strip_edges().split(\" \", false, 1)
+
+		# Jeden człon (bez spacji) = element obowiązkowy, zawsze widoczny
+		if parts.size() < 2:
+			item.visible = true
+			continue
+
+		var category := parts[0]
+		if not categories.has(category):
+			categories[category] = []
+		categories[category].append(item)
+
+	# Słownik zachowuje kolejność wstawiania (= kolejność dzieci),
+	# więc przy tym samym ziarnie wynik jest zawsze ten sam
+	for category in categories:
+		var variants: Array = categories[category]
+		var chosen := _pick_variants(variants)
+		for v in variants:
+			v.visible = chosen.has(v)
+
+
+# Vector2 -> stabilny string, np. (1280.0001, -64.4999) -> \"1280_-64\"
+func _position_key(pos: Vector2) -> String:
+	return \"%d_%d\" % [roundi(pos.x), roundi(pos.y)]
+
+
+# Zwraca listę wariantów do pokazania: 0, 1 albo 2 elementy
+func _pick_variants(variants: Array) -> Array:
+	var count := variants.size()
+	var singles_total := single_weight * count
+	var can_double := count >= 2
+
+	var total := singles_total + none_weight
+	if can_double:
+		total += double_weight
+
+	var roll := _rng.randf() * total
+
+	# Jeden konkretny wariant
+	if roll < singles_total:
+		var index := mini(int(roll / single_weight), count - 1)
+		return [variants[index]]
+	roll -= singles_total
+
+	# Żaden wariant
+	if roll < none_weight:
+		return []
+
+	# Dwa różne warianty (bez shuffle(), bo ten używa globalnego RNG)
+	var first := _rng.randi_range(0, count - 1)
+	var second := _rng.randi_range(0, count - 2)
+	if second >= first:
+		second += 1
+	return [variants[first], variants[second]]
+"
+
+[node name="HouseCenter" type="StaticBody2D" unique_id=345168399]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=311692567]
+shape = SubResource("RectangleShape2D_rrsem")
+
+[node name="Base" type="Sprite2D" parent="." unique_id=1689952848]
+z_index = 2
+scale = Vector2(4, 4)
+texture = ExtResource("1_g7qlg")
+script = SubResource("GDScript_gayod")
+
+[node name="AntiThunder1" type="Sprite2D" parent="Base" unique_id=1828959351]
+texture = ExtResource("2_eqbd0")
+
+[node name="AntiThunderExt 1" type="Sprite2D" parent="Base" unique_id=1218739873]
+texture = ExtResource("3_w5bek")
+
+[node name="AntiThunderExt 2" type="Sprite2D" parent="Base" unique_id=475332440]
+texture = ExtResource("4_3v04p")
+
+[node name="AntiThunderOut 1" type="Sprite2D" parent="Base" unique_id=1019898361]
+position = Vector2(0.25, 0)
+texture = ExtResource("5_b0teu")
+
+[node name="AntiThunderOut 2" type="Sprite2D" parent="Base" unique_id=1991844572]
+position = Vector2(0.25, 0)
+texture = ExtResource("6_0meop")
+
+[node name="AntiThunderOut 3" type="Sprite2D" parent="Base" unique_id=1815542074]
+position = Vector2(0.25, 0)
+texture = ExtResource("7_vfl31")
+
+[node name="AntiThunderOut 4" type="Sprite2D" parent="Base" unique_id=1673640993]
+position = Vector2(0.25, 0)
+texture = ExtResource("8_tmpy4")
+
+[node name="pipe 1" type="Sprite2D" parent="Base" unique_id=1212518495]
+position = Vector2(0.25, 0)
+texture = ExtResource("9_gayod")
+
+[node name="pipe 2" type="Sprite2D" parent="Base" unique_id=822017459]
+position = Vector2(0.25, 0)
+texture = ExtResource("10_oibmr")
+
+[node name="aircon 1" type="Sprite2D" parent="Base" unique_id=743683666]
+position = Vector2(0.25, 0)
+texture = ExtResource("11_f1g85")
+
+[node name="aircon 2" type="Sprite2D" parent="Base" unique_id=1368158639]
+position = Vector2(0.25, 0)
+texture = ExtResource("12_fm4ct")
+
+[node name="daL" type="Marker2D" parent="." unique_id=2074169822 groups=["deliveryAreaCandidate"]]
+position = Vector2(-195, 0)
+rotation = -1.5707964
+
+[node name="daR" type="Marker2D" parent="." unique_id=1409205741 groups=["deliveryAreaCandidate"]]
+position = Vector2(195, 0)
+rotation = 1.5707964
+
+[node name="daB" type="Marker2D" parent="." unique_id=409439724 groups=["deliveryAreaCandidate"]]
+position = Vector2(0, 195)
+rotation = 3.1415925
+
+[node name="daT" type="Marker2D" parent="." unique_id=884032499 groups=["deliveryAreaCandidate"]]
+position = Vector2(0, -195)
+
+[node name="ca1" type="Marker2D" parent="." unique_id=1394853191 groups=["cameraCandidate"]]
+position = Vector2(150, -150)
+rotation = -0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="ca2" type="Marker2D" parent="." unique_id=561707250 groups=["cameraCandidate"]]
+position = Vector2(150, 150)
+rotation = 0.7853978
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="ca3" type="Marker2D" parent="." unique_id=1153766813 groups=["cameraCandidate"]]
+position = Vector2(-150, 150)
+rotation = 2.3561943
+
+[node name="ca4" type="Marker2D" parent="." unique_id=319170236 groups=["cameraCandidate"]]
+position = Vector2(-150, -150)
+rotation = -2.3561945
+scale = Vector2(0.99999994, 0.99999994)
