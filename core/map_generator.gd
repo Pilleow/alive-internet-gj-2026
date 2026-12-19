@@ -18,10 +18,6 @@ const MAP_PERIOD_SECONDS: int = 10 * 60
 @export var camera_count: int = 16
 @export var camera_min_distance: float = 300.0
 
-@export_group("")
-## Ilu kandydatów losujemy na każdy obiekt. Więcej = bardziej równomiernie
-@export var samples_per_object: int = 10
-
 ## Numer aktualnego przedziału czasu (ziarno mapy)
 var map_index: int = -1
 
@@ -79,8 +75,8 @@ func _clear_spawned() -> void:
 	_spawned.clear()
 
 
-## Rozmieszcza `count` instancji sceny na markerach z grupy kandydatów,
-## zachowując minimalną odległość i równomierny rozkład.
+## Rozmieszcza `count` instancji sceny na losowych markerach z grupy kandydatów,
+## tak żeby żadne dwa nie były bliżej niż `min_distance`.
 ## `setup` (opcjonalne) jest wywoływane na każdej instancji przed dodaniem do drzewa.
 func _spawn_scattered(scene: PackedScene, candidate_group: String, parent_group: String,
 		count: int, min_distance: float, setup: Callable = Callable()) -> Array[Node]:
@@ -92,43 +88,45 @@ func _spawn_scattered(scene: PackedScene, candidate_group: String, parent_group:
 		push_error("Nie znaleziono węzła w grupie '%s'" % parent_group)
 		return result
 
-	# Stała kolejność kandydatów, żeby to samo ziarno dawało ten sam wynik
+	# Stała kolejność przed tasowaniem, żeby to samo ziarno dawało ten sam wynik
 	candidates.sort_custom(func(a, b): return str(a.get_path()) < str(b.get_path()))
+	_shuffle(candidates)
 
 	var chosen: Array[Vector2] = []
 	var min_dist_sq: float = min_distance * min_distance
 
-	for i in range(count):
-		# Kandydaci wystarczająco daleko od wszystkich już postawionych obiektów
-		var valid := candidates.filter(func(c):
-			return _min_dist_sq_to(c.global_position, chosen) >= min_dist_sq)
-
-		if valid.is_empty():
-			push_warning("'%s': rozmieszczono tylko %d z %d – zmniejsz min_distance"
-				% [candidate_group, i, count])
+	for c in candidates:
+		if chosen.size() >= count:
 			break
+		# Za blisko któregoś z już wybranych — pomijamy
+		if _min_dist_sq_to(c.global_position, chosen) < min_dist_sq:
+			continue
 
-		# Wylosuj kilku dozwolonych kandydatów i wybierz najdalszego od reszty
-		var best = null
-		var best_score: float = -1.0
-		for s in range(mini(samples_per_object, valid.size())):
-			var c = valid[_rng.randi_range(0, valid.size() - 1)]
-			var score: float = _min_dist_sq_to(c.global_position, chosen)
-			if score > best_score:
-				best_score = score
-				best = c
-
-		chosen.append(best.global_position)
+		chosen.append(c.global_position)
 
 		var instance = scene.instantiate()
 		if setup.is_valid():
 			setup.call(instance)
 		par.add_child(instance)
-		instance.global_position = best.global_position
-		instance.global_rotation = best.global_rotation
+		instance.global_position = c.global_position
+		instance.global_rotation = c.global_rotation
 		result.append(instance)
 
+	if chosen.size() < count:
+		push_warning("'%s': rozmieszczono tylko %d z %d – zmniejsz min_distance"
+			% [candidate_group, chosen.size(), count])
+
 	return result
+
+
+## Tasowanie Fishera–Yatesa na _rng (Array.shuffle() używa globalnego RNG,
+## więc nie dałoby tej samej mapy dla tego samego ziarna)
+func _shuffle(arr: Array) -> void:
+	for i in range(arr.size() - 1, 0, -1):
+		var j := _rng.randi_range(0, i)
+		var tmp = arr[i]
+		arr[i] = arr[j]
+		arr[j] = tmp
 
 
 ## Kwadrat odległości od pos do najbliższego punktu z listy (INF, gdy lista pusta)

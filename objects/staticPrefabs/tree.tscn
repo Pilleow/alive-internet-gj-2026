@@ -123,6 +123,7 @@ scale = Vector2(4, 4)
 texture = ExtResource("1_d41qq")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2143443974]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1645480200]
 position = Vector2(4, 0)

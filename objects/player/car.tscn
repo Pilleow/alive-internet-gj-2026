@@ -7,11 +7,11 @@
 [ext_resource type="Script" uid="uid://bmlkh4nwnn2st" path="res://objects/player/attention_span.gd" id="4_x7n0c"]
 [ext_resource type="Texture2D" uid="uid://nx4w8h457ow3" path="res://assets/sprites/player/skull.png" id="5_8gh8t"]
 [ext_resource type="Script" uid="uid://dh3c6e8rcay05" path="res://objects/player/boxes_left.gd" id="5_lxu68"]
-[ext_resource type="Script" path="res://objects/player/score.gd" id="5_rgtcc"]
+[ext_resource type="Script" uid="uid://caxbedyprlyjs" path="res://objects/player/score.gd" id="5_rgtcc"]
 [ext_resource type="Texture2D" uid="uid://byuec7tcg7w5e" path="res://assets/ui/arrow.png" id="6_6oktv"]
 [ext_resource type="Script" uid="uid://de4slocpy71j3" path="res://objects/player/arrow.gd" id="6_qdeuk"]
 [ext_resource type="PackedScene" uid="uid://u8gmnrvebkap" path="res://objects/phone/phone.tscn" id="7_1snei"]
-[ext_resource type="Script" uid="uid://cd5j1nf15vs85" path="res://objects/player/time_label.gd" id="7_4ma6p"]
+[ext_resource type="Script" path="res://objects/player/time_label.gd" id="7_4ma6p"]
 [ext_resource type="Script" uid="uid://bp2qs1ku2blab" path="res://objects/player/police_penalty.gd" id="8_c2d64"]
 [ext_resource type="Texture2D" uid="uid://bnd8cj41vaqxi" path="res://assets/sprites/policeCamera/camera_none.png" id="8_qlmiy"]
 [ext_resource type="Texture2D" uid="uid://rahb6ntmhhpu" path="res://assets/sprites/policeCamera/camera.png" id="9_5ijdb"]
@@ -29,19 +29,28 @@ size = Vector2(16.000004, 8)
 [sub_resource type="GDScript" id="GDScript_ynkls"]
 script/source = "extends Camera2D
 
-
 @export var zero_move_z := 1.5
 @export var zoom_mod := 0.001
 @export var zoom_min := 0.7
-@export var zoom_smooth := 25.0
+@export var zoom_smooth_speed := 2.5
+
+var extra_zoom := 0.0
+
+var _speed_zoom := 1.5
+
 @onready var car: Car = get_tree().get_first_node_in_group(\"player\")
 
-func _physics_process(delta: float) -> void:
-	var dv = car.velocity.length()
-	var z = clamp(zero_move_z - dv * zoom_mod, zoom_min, zero_move_z)
-	var dz = abs(zoom.x - z)
-	zoom.x = move_toward(zoom.x, z, dz/zoom_smooth)
-	zoom.y = move_toward(zoom.y, z, dz/zoom_smooth)
+
+func _ready() -> void:
+	_speed_zoom = zoom.x
+
+
+func _process(delta: float) -> void:
+	var dv := car.velocity.length()
+	var z := clampf(zero_move_z - dv * zoom_mod, zoom_min, zero_move_z)
+	_speed_zoom = lerpf(_speed_zoom, z, 1.0 - exp(-zoom_smooth_speed * delta))
+	var final := _speed_zoom * (1.0 + extra_zoom)
+	zoom = Vector2(final, final)
 "
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_unaht"]
@@ -227,8 +236,10 @@ offset_left = 178.0
 offset_top = 183.0
 offset_right = 330.0
 offset_bottom = 282.0
+theme_override_constants/paragraph_spacing = -9
 theme_override_font_sizes/font_size = 20
-text = "TIME LEFT"
+text = "FOR NEXT 
+DELIVERY"
 
 [node name="Arrow" type="Node2D" parent="." unique_id=120369858]
 z_index = 5
@@ -366,13 +377,14 @@ script = ExtResource("13_53a3t")
 phone = NodePath("../Phone")
 tablet = NodePath("../Tablet")
 recover_speed = 15.0
-grace_time = 4.0
-ramp_time = 4.0
-max_blur = 5.0
-max_darkness = 0.9
-darkness_ramp_time = 8.0
-zoom_in = 0.5
-zoom_speed = 0.4
+grace_time = 1.0
+ramp_time = 3.0
+max_darkness = 1.0
+darkness_ramp_time = 5.0
+zoom_target = 2.0
+zoom_in_percent = 0.7
+zoom_out_percent = 0.99
+device_max_scale = 0.2
 device_scale_delay = 1.0
 device_scale_time = 12.0
 device_scale_smooth = 12.0
@@ -391,7 +403,6 @@ tablet = NodePath("../Tablet")
 
 [node name="Tablet" parent="." unique_id=1108536210 node_paths=PackedStringArray("phone") instance=ExtResource("15_ldgbs")]
 layer = 10
-visible = false
 phone = NodePath("../Phone")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=376448149]

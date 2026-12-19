@@ -7,12 +7,24 @@
 [node name="Phone" type="CanvasLayer" unique_id=179658203]
 script = ExtResource("1_bhkrj")
 
+[node name="HudHint" type="RichTextLabel" parent="." unique_id=846404821]
+offset_left = 25.0
+offset_top = 998.0
+offset_right = 1906.0
+offset_bottom = 1079.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "[color=#FFD700]Up[/color]   Phone"
+horizontal_alignment = 2
+
 [node name="Hand" type="Node2D" parent="." unique_id=1320739131]
-position = Vector2(3089, 598)
+position = Vector2(3089, 636)
 scale = Vector2(0.8, 0.8)
 
 [node name="Frame" type="Sprite2D" parent="Hand" unique_id=442532839]
-rotation = -0.5229875
+rotation = -0.61086524
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("1_5olo0")
 offset = Vector2(-1711.8168, 183.86176)
@@ -45,3 +57,27 @@ offset_right = -2113.5696
 offset_bottom = 314.75
 scale = Vector2(1.1499996, 1.1499996)
 expand = true
+
+[node name="Hint" type="RichTextLabel" parent="Hand/Frame" unique_id=1853229040]
+offset_left = -4554.166
+offset_top = -336.82666
+offset_right = -1708.8359
+offset_bottom = 37.17334
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "[color=#FFD700]Up[/color]    Scroll"
+horizontal_alignment = 2
+
+[node name="Hint2" type="RichTextLabel" parent="Hand/Frame" unique_id=701411107]
+offset_left = -4533.5938
+offset_top = 477.18558
+offset_right = -1688.2637
+offset_bottom = 851.18555
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "[color=#FFD700]Down[/color]    Hide"
+horizontal_alignment = 2

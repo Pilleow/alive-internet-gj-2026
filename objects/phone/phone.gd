@@ -12,7 +12,7 @@ const REELS_DIR := "res://assets/reels/"
 @export var tablet: Tablet
 @export var phone_state := STATES.HIDDEN
 @export var scroll_speed := 0.5
-@export var attention_increase := 3.0
+@export var attention_increase := 4.0
 
 @onready var hand := $Hand
 @onready var frame := $Hand/Frame
@@ -20,8 +20,8 @@ const REELS_DIR := "res://assets/reels/"
 @onready var current_reel: VideoStreamPlayer = $Hand/Frame/screenMask/reels/reel1
 @onready var next_reel: VideoStreamPlayer = $Hand/Frame/screenMask/reels/reel2
 
-var rotation_on_hidden := 30.0
-var transition_time := 0.0
+var rotation_on_hidden := 35.0
+var transition_time := 1.0
 var scroll_time := 1.1
 
 var reel_paths: Array[String] = []
@@ -41,6 +41,11 @@ func _ready() -> void:
 	current_reel.play()
 	_set_paused(phone_state == STATES.HIDDEN)
 	Events.camera_sees_player.connect(check_penalty)
+	Events.attention_span_depleted.connect(_on_attention_span_depleted)
+
+func _on_attention_span_depleted():
+	hide_phone()
+
 
 func check_penalty():
 	if phone_state == STATES.SHOWN:
@@ -53,19 +58,19 @@ func check_penalty():
 
 func _physics_process(delta: float) -> void:
 	hand.rotation_degrees = sin(Time.get_ticks_msec() / 600.0) / 7.0
-
+	if phone_state == STATES.SHOWN:
+		AttentionSpan.add(attention_increase * max(transition_time, 1) * delta)
+	
 	if transition_time <= 1.0:
 		var d = Util.easeOutElastic(transition_time, 3, -10, 5, 1)
 		var state_decr = 0
 		if phone_state == STATES.SHOWN:
-			state_decr = -30
+			state_decr = -35
 			d *= -1
 		frame.rotation_degrees = -d * rotation_on_hidden + state_decr
 		transition_time += delta
 		if transition_time > 1.0:
 			check_penalty()
-			if phone_state == STATES.SHOWN:
-				AttentionSpan.add(attention_increase)
 
 	if scroll_time <= 1.0:
 		scroll_time += delta / scroll_speed
@@ -76,12 +81,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_phone") and tablet.tablet_state == Tablet.STATES.HIDDEN:
-		if phone_state == STATES.HIDDEN:
+	if tablet.tablet_state == Tablet.STATES.HIDDEN:
+		if event.is_action_pressed("open_phone") and phone_state == STATES.HIDDEN:
 			show_phone()
-		else:
+		if event.is_action_pressed("close_phone") and phone_state == STATES.SHOWN:
 			hide_phone()
-	elif event.is_action_pressed("scroll_phone"):
+	if event.is_action_pressed("scroll_phone"):
 		if not is_scrolling() and phone_state == STATES.SHOWN:
 			scroll_phone()
 
@@ -93,10 +98,10 @@ func is_scrolling() -> bool:
 func scroll_phone() -> void:
 	scroll_time = 0.0
 	next_reel.play()
-	AttentionSpan.add(attention_increase)
 
 
 func show_phone() -> void:
+	$HudHint.hide()
 	Audio.set_music_low_pass(Audio.phone_low_pass)
 	Events.phone_show.emit()
 	phone_state = STATES.SHOWN
@@ -106,6 +111,7 @@ func show_phone() -> void:
 
 
 func hide_phone() -> void:
+	$HudHint.show()
 	Audio.clear_music_low_pass(0.7)
 	Events.phone_hide.emit()
 	phone_state = STATES.HIDDEN

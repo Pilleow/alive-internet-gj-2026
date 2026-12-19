@@ -19,7 +19,7 @@ const GD_LEVEL := preload("res://objects/gd/levels/geometry_dash_level1.tscn")
 
 var gd_level: Node
 var rotation_on_hidden := 20.0
-var transition_time := 0.0
+var transition_time := 1.0
 
 
 func _ready() -> void:
@@ -27,7 +27,11 @@ func _ready() -> void:
 	Events.camera_sees_player.connect(check_penalty)
 	gd_level = gd_viewport.get_child(0)
 	_stop_level()
-	
+	Events.attention_span_depleted.connect(_on_attention_span_depleted)
+
+func _on_attention_span_depleted():
+	show_tablet()
+
 func _stop_level() -> void:
 	gd_viewport.process_mode = Node.PROCESS_MODE_DISABLED
 
@@ -51,6 +55,8 @@ func check_penalty():
 func _physics_process(delta: float) -> void:
 	hand.rotation_degrees = sin(Time.get_ticks_msec() / 600.0) / 7.0
 	AttentionSpan.add(delta * 2.0)
+	if AttentionSpan.value >= AttentionSpan.max_attention_span:
+		hide_tablet()
 	if transition_time <= 1.0:
 		var d = Util.easeOutElastic(transition_time, 3, -10, 5, 1)
 		var state_decr = 0
@@ -62,20 +68,17 @@ func _physics_process(delta: float) -> void:
 		if transition_time > 1.0:
 			check_penalty()
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_tablet") and phone.phone_state == Phone.STATES.HIDDEN:
-		if tablet_state == STATES.HIDDEN:
-			show_tablet()
-		else:
-			hide_tablet()
-
 func show_tablet() -> void:
+	if tablet_state == STATES.SHOWN:
+		return
 	Audio.set_music_low_pass(Audio.phone_low_pass)
 	tablet_state = STATES.SHOWN
 	transition_time = 0.0
 	_restart_level()
 
 func hide_tablet() -> void:
+	if tablet_state == STATES.HIDDEN:
+		return
 	Audio.clear_music_low_pass(0.7)
 	tablet_state = STATES.HIDDEN
 	transition_time = 0.0

@@ -15,8 +15,9 @@ extends CanvasLayer
 @export var darkness_ramp_time := 3.0
 
 @export_group("Zoom")
-@export var zoom_in := 0.08
-@export var zoom_speed := 4.0
+@export var zoom_target := 1.0
+@export_range(0.0, 1.0) var zoom_in_percent := 0.2
+@export_range(0.0, 1.0) var zoom_out_percent := 0.9
 
 @export_group("Device Scale")
 ## Maksymalne powiększenie (0.15 = +15%)
@@ -41,6 +42,7 @@ extends CanvasLayer
 @export var tablet_pivot := Vector2(960, 540)
 
 var phone_time := 0.0
+var _extra_zoom := 0.0
 
 var _camera: Camera2D
 var _base_zoom := Vector2.ONE
@@ -101,9 +103,12 @@ func _update_zoom(shown: bool, delta: float) -> void:
 		_camera = get_viewport().get_camera_2d()
 		if _camera == null:
 			return
-		_base_zoom = _camera.zoom
-	var target := _base_zoom * (1.0 + zoom_in) if shown else _base_zoom
-	_camera.zoom = _camera.zoom.lerp(target, 1.0 - exp(-zoom_speed * delta))
+	var target := zoom_target if shown else 0.0
+	var percent := zoom_in_percent if shown else zoom_out_percent
+	# procent różnicy na sekundę, niezależnie od liczby klatek
+	var t := 1.0 - pow(1.0 - percent, delta)
+	_extra_zoom = lerpf(_extra_zoom, target, t)
+	_camera.set("extra_zoom", _extra_zoom)
 
 
 ## Skaluje węzeł (Control / Node2D / CanvasLayer) względem punktu na ekranie.

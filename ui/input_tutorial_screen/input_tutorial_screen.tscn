@@ -58,6 +58,5 @@ bbcode_enabled = true
 text = "[center][font_size=28][b][color=#FFD700]KEY MAPPINGS[/color][/b][/font_size][/center]
 
 [color=#FFD700]WASD[/color]  Drive
-[color=#FFD700]Left Arrow[/color]  Open/close tablet
-[color=#FFD700]Right Arrow[/color]  Open/close phone
-[color=#FFD700]Up & Down Arrow[/color]  Scroll or jump"
+[color=#FFD700]Up Arrow[/color]  Open phone or scroll
+[color=#FFD700]Down Arrow[/color]  Hide phone"

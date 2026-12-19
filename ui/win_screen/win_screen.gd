@@ -56,6 +56,7 @@ func submit_score(final_score: int, player_name: String) -> bool:
 	if not result.is_success:
 		push_error("Failed to submit score: %s" % result.error.message)
 		return false
+	%Leaderboard.refresh()
 	return true
 
 

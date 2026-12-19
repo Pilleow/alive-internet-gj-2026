@@ -13,7 +13,7 @@ extends Node2D
 @onready var min_score: int = Score.min
 @onready var max_score: int = Score.max
 
-@export var delivery_time_limit: float = 20.0
+@export var delivery_time_limit: float = 60.0
 var delivery_time_left: float = 0.0
 
 var max_penalties := 3
@@ -29,8 +29,8 @@ var total_delivered = 0
 var max_attention_span := 100
 var min_attention_span := 0
 
-@export var car_hp: float = 100
-var max_car_hp := 100
+@export var car_hp: float = 200
+var max_car_hp := 200
 var min_car_hp := 0
 
 var bonus_score: int = 0
