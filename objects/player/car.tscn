@@ -251,9 +251,16 @@ position = Vector2(121, 0)
 scale = Vector2(0.006841587, 0.006841587)
 texture = ExtResource("6_6oktv")
 
-[node name="AttentionSpan" type="CanvasLayer" parent="." unique_id=989233837]
+[node name="AttentionSpan" type="CanvasLayer" parent="." unique_id=989233837 node_paths=PackedStringArray("tablet")]
 layer = 8
 script = ExtResource("4_x7n0c")
+tablet = NodePath("../Tablet")
+
+[node name="border" type="ColorRect" parent="AttentionSpan" unique_id=1455305039]
+offset_left = 490.0
+offset_top = 1017.0
+offset_right = 1463.0
+offset_bottom = 1053.0
 
 [node name="ProgressBar" type="ProgressBar" parent="AttentionSpan" unique_id=1708544111]
 custom_minimum_size = Vector2(1000, 25)
@@ -299,21 +306,6 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 20
 text = "ATTENTION SPAN"
-
-[node name="cue" type="Label" parent="AttentionSpan" unique_id=1154120235]
-offset_top = 165.0
-offset_right = 1920.0
-offset_bottom = 253.0
-theme_override_colors/font_color = Color(1, 0.5254902, 0.27058825, 1)
-theme_override_colors/font_shadow_color = Color(1, 0.5254902, 0.27058825, 0.12156863)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 0
-theme_override_constants/shadow_offset_y = 0
-theme_override_constants/outline_size = 16
-theme_override_constants/shadow_outline_size = 32
-theme_override_font_sizes/font_size = 64
-text = "[Q] TABLET"
-horizontal_alignment = 1
 
 [node name="Car_HP" type="CanvasLayer" parent="." unique_id=771370269]
 layer = 8

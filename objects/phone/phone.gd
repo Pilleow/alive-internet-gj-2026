@@ -115,7 +115,7 @@ func show_phone() -> void:
 
 func hide_phone() -> void:
 	hudHint.show()
-	Audio.clear_music_low_pass(0.7)
+	Audio.clear_music_low_pass()
 	Events.phone_hide.emit()
 	phone_state = STATES.HIDDEN
 	reels.hide()

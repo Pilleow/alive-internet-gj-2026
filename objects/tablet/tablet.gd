@@ -74,7 +74,7 @@ func hide_tablet() -> void:
 	if tablet_state == STATES.HIDDEN:
 		return
 	phone.hudHint.show()
-	Audio.clear_music_low_pass(0.7)
+	Audio.clear_music_low_pass()
 	tablet_state = STATES.HIDDEN
 	transition_time = 0.0
 	_stop_level()
