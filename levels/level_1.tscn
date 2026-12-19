@@ -232,4 +232,4 @@ frequency = 1000.0
 
 [node name="Car" parent="." unique_id=187657220 instance=ExtResource("2_bt44k")]
 z_index = 1
-position = Vector2(378, 618)
+position = Vector2(208, 834)

@@ -3,6 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://c36jycyta5fdq" path="res://objects/houses/house_suburb.tscn" id="1_7dcko"]
 [ext_resource type="PackedScene" uid="uid://dp6h554vng01o" path="res://objects/houses/house_center.tscn" id="2_1nwa6"]
 [ext_resource type="PackedScene" uid="uid://c6fvf7vox5mqm" path="res://objects/staticPrefabs/wall.tscn" id="2_7dcko"]
+[ext_resource type="Texture2D" uid="uid://cneh34n70c8e3" path="res://assets/sprites/map/road.png" id="4_yrwf7"]
+[ext_resource type="Texture2D" uid="uid://bdpt8yvw2t8if" path="res://assets/sprites/map/road303.png" id="5_4im7c"]
+[ext_resource type="Texture2D" uid="uid://bhj4arddp0aah" path="res://assets/sprites/map/intersection303.png" id="6_m02oy"]
+[ext_resource type="Texture2D" uid="uid://du0vx3xe0a5n4" path="res://assets/sprites/map/roadSuburbs.png" id="7_5qk0x"]
+[ext_resource type="PackedScene" uid="uid://d2hfhmujkc2y1" path="res://objects/staticPrefabs/tree.tscn" id="8_iln03"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1nwa6"]
 size = Vector2(1000, 1000)
@@ -16,326 +21,171 @@ offset_right = 3505.0
 offset_bottom = 3669.0
 color = Color(0, 0, 0, 1)
 
-[node name="Green" type="Node2D" parent="." unique_id=1015281455]
+[node name="Bg" type="Node2D" parent="." unique_id=1015281455]
 
-[node name="ColorRect2" type="ColorRect" parent="Green" unique_id=1878176051]
-offset_left = -604.0
-offset_top = 1075.0
-offset_right = 95.0
-offset_bottom = 1127.0
-color = Color(0.41579995, 0.77, 0.4453166, 1)
+[node name="ColorRect5" type="ColorRect" parent="Bg" unique_id=642694174]
+offset_left = -2897.0
+offset_top = -2020.0
+offset_right = 3236.0
+offset_bottom = 2907.0
+color = Color(0.20519999, 0.38, 0.21976663, 1)
 
-[node name="ColorRect11" type="ColorRect" parent="Green" unique_id=1748774454]
-offset_left = 294.0
-offset_top = 1075.0
-offset_right = 2194.0
-offset_bottom = 1127.4634
-color = Color(0.41579995, 0.77, 0.4453166, 1)
+[node name="ColorRect6" type="ColorRect" parent="Bg" unique_id=971062669]
+offset_left = 290.0
+offset_top = -544.0
+offset_right = 3236.0
+offset_bottom = 2702.0
+color = Color(0.1691, 0.178505, 0.19, 1)
 
-[node name="ColorRect3" type="ColorRect" parent="Green" unique_id=111175076]
-offset_left = -604.0
-offset_top = 1205.0
-offset_right = 95.0
-offset_bottom = 2404.0
-color = Color(0.41579995, 0.77, 0.4453166, 1)
+[node name="ColorRect7" type="ColorRect" parent="Bg" unique_id=1905519117]
+offset_left = -618.0
+offset_top = 203.0
+offset_right = 380.0
+offset_bottom = 1074.0
+color = Color(0.1691, 0.178505, 0.19, 1)
 
-[node name="ColorRect10" type="ColorRect" parent="Green" unique_id=881783520]
-offset_left = 2332.0
-offset_top = 1075.0
-offset_right = 2445.0
-offset_bottom = 2190.0
-color = Color(0.41579995, 0.77, 0.4453166, 1)
-
-[node name="ColorRect4" type="ColorRect" parent="Green" unique_id=2134627528]
-offset_left = 8.0
-offset_top = -198.0
-offset_right = 388.0
-offset_bottom = 992.0
-color = Color(0.41579995, 0.77, 0.4453166, 1)
-
-[node name="ColorRect5" type="ColorRect" parent="Green" unique_id=642694174]
-offset_left = -604.0
-offset_top = 417.0
-offset_right = 388.0
-offset_bottom = 992.0
-color = Color(0.41579995, 0.77, 0.4453166, 1)
-
-[node name="ColorRect7" type="ColorRect" parent="Green" unique_id=1545054026]
-offset_left = 622.0
-offset_top = -1482.0
-offset_right = 2437.0
-offset_bottom = -392.0
-color = Color(0.41579995, 0.77, 0.4453166, 1)
-
-[node name="ColorRect6" type="ColorRect" parent="Green" unique_id=1785765082]
-offset_left = -879.98016
-offset_top = -242.16284
-offset_right = -11.821716
-offset_bottom = 207.34732
-rotation = -0.7940869
-pivot_offset = Vector2(924.4979, 1.0043335)
-color = Color(0.41579995, 0.77, 0.4453166, 1)
-
-[node name="ColorRect8" type="ColorRect" parent="Green" unique_id=448396206]
-offset_left = -2368.7068
-offset_top = -171.24672
-offset_right = -1551.1401
-offset_bottom = 561.3772
-rotation = -0.77076906
-pivot_offset = Vector2(924.4979, 1.0043335)
-color = Color(0.41579995, 0.77, 0.4453166, 1)
-
-[node name="ColorRect9" type="ColorRect" parent="Green" unique_id=1612491249]
-offset_left = -2246.0
-offset_top = 346.0
-offset_right = -794.43335
-offset_bottom = 1078.6239
-pivot_offset = Vector2(924.4979, 1.0043335)
-color = Color(0, 0, 0, 1)
-
-[node name="River5" parent="Green" unique_id=1568387038 instance=ExtResource("2_7dcko")]
-modulate = Color(0.44, 0.72, 1, 1)
-position = Vector2(-2991.0005, 97)
-rotation = 2.3561945
-
-[node name="CollisionShape2D" parent="Green/River5" index="0" unique_id=725217130]
-shape = SubResource("RectangleShape2D_1nwa6")
-
-[node name="ColorRect" parent="Green/River5" index="1" unique_id=1056683415]
-offset_left = -500.0
-offset_top = -500.0
-offset_right = 500.0
-offset_bottom = 500.0
-
-[node name="River13" parent="Green" unique_id=1285637933 instance=ExtResource("2_7dcko")]
-modulate = Color(0.44, 0.72, 1, 1)
-position = Vector2(-3166.0002, -841)
-rotation = 2.3561945
-
-[node name="CollisionShape2D" parent="Green/River13" index="0" unique_id=725217130]
-shape = SubResource("RectangleShape2D_1nwa6")
-
-[node name="ColorRect" parent="Green/River13" index="1" unique_id=1056683415]
-offset_left = -500.0
-offset_top = -500.0
-offset_right = 500.0
-offset_bottom = 500.0
-
-[node name="River6" parent="Green" unique_id=1231749234 instance=ExtResource("2_7dcko")]
-modulate = Color(0.44, 0.72, 1, 1)
-position = Vector2(-1400, -1975)
-rotation = 2.3561945
-
-[node name="CollisionShape2D" parent="Green/River6" index="0" unique_id=725217130]
-shape = SubResource("RectangleShape2D_1nwa6")
-
-[node name="ColorRect" parent="Green/River6" index="1" unique_id=1056683415]
-offset_left = -500.0
-offset_top = -500.0
-offset_right = 500.0
-offset_bottom = 500.0
-
-[node name="River7" parent="Green" unique_id=1217238371 instance=ExtResource("2_7dcko")]
+[node name="River7" parent="Bg" unique_id=1217238371 instance=ExtResource("2_7dcko")]
 modulate = Color(0.44, 0.72, 1, 1)
 position = Vector2(-2973, -1797.0001)
 rotation = 2.3561945
 
-[node name="CollisionShape2D" parent="Green/River7" index="0" unique_id=725217130]
+[node name="CollisionShape2D" parent="Bg/River7" index="0" unique_id=725217130]
 shape = SubResource("RectangleShape2D_1nwa6")
 
-[node name="ColorRect" parent="Green/River7" index="1" unique_id=1056683415]
+[node name="ColorRect" parent="Bg/River7" index="1" unique_id=1056683415]
 offset_left = -500.0
 offset_top = -500.0
 offset_right = 500.0
 offset_bottom = 500.0
 
-[node name="River8" parent="Green" unique_id=197292663 instance=ExtResource("2_7dcko")]
-modulate = Color(0.44, 0.72, 1, 1)
-position = Vector2(-565, -2041.9999)
-rotation = 2.3561945
-
-[node name="CollisionShape2D" parent="Green/River8" index="0" unique_id=725217130]
-shape = SubResource("RectangleShape2D_1nwa6")
-
-[node name="ColorRect" parent="Green/River8" index="1" unique_id=1056683415]
-offset_left = -500.0
-offset_top = -500.0
-offset_right = 500.0
-offset_bottom = 500.0
-
-[node name="River9" parent="Green" unique_id=494811808 instance=ExtResource("2_7dcko")]
-modulate = Color(0.44, 0.72, 1, 1)
-position = Vector2(231.99994, -2113)
-rotation = 2.3561945
-
-[node name="CollisionShape2D" parent="Green/River9" index="0" unique_id=725217130]
-shape = SubResource("RectangleShape2D_1nwa6")
-
-[node name="ColorRect" parent="Green/River9" index="1" unique_id=1056683415]
-offset_left = -500.0
-offset_top = -500.0
-offset_right = 500.0
-offset_bottom = 500.0
-
-[node name="River10" parent="Green" unique_id=210967518 instance=ExtResource("2_7dcko")]
+[node name="River10" parent="Bg" unique_id=210967518 instance=ExtResource("2_7dcko")]
 modulate = Color(0.44, 0.72, 1, 1)
 position = Vector2(-3056, 2812)
 rotation = 2.3561945
 
-[node name="CollisionShape2D" parent="Green/River10" index="0" unique_id=725217130]
+[node name="CollisionShape2D" parent="Bg/River10" index="0" unique_id=725217130]
 shape = SubResource("RectangleShape2D_1nwa6")
 
-[node name="ColorRect" parent="Green/River10" index="1" unique_id=1056683415]
+[node name="ColorRect" parent="Bg/River10" index="1" unique_id=1056683415]
 offset_left = -500.0
 offset_top = -500.0
 offset_right = 500.0
 offset_bottom = 500.0
 
-[node name="River11" parent="Green" unique_id=1788588836 instance=ExtResource("2_7dcko")]
+[node name="River11" parent="Bg" unique_id=1788588836 instance=ExtResource("2_7dcko")]
 modulate = Color(0.44, 0.72, 1, 1)
 position = Vector2(2821, -2106)
 rotation = 2.3561945
 
-[node name="CollisionShape2D" parent="Green/River11" index="0" unique_id=725217130]
+[node name="CollisionShape2D" parent="Bg/River11" index="0" unique_id=725217130]
 shape = SubResource("RectangleShape2D_1nwa6")
 
-[node name="ColorRect" parent="Green/River11" index="1" unique_id=1056683415]
+[node name="ColorRect" parent="Bg/River11" index="1" unique_id=1056683415]
 offset_left = -500.0
 offset_top = -500.0
 offset_right = 500.0
 offset_bottom = 500.0
 
-[node name="River12" parent="Green" unique_id=1097753507 instance=ExtResource("2_7dcko")]
+[node name="River12" parent="Bg" unique_id=1097753507 instance=ExtResource("2_7dcko")]
 modulate = Color(0.44, 0.72, 1, 1)
 position = Vector2(2794, 2820.0002)
 rotation = 2.3561945
 
-[node name="CollisionShape2D" parent="Green/River12" index="0" unique_id=725217130]
+[node name="CollisionShape2D" parent="Bg/River12" index="0" unique_id=725217130]
 shape = SubResource("RectangleShape2D_1nwa6")
 
-[node name="ColorRect" parent="Green/River12" index="1" unique_id=1056683415]
+[node name="ColorRect" parent="Bg/River12" index="1" unique_id=1056683415]
 offset_left = -500.0
 offset_top = -500.0
 offset_right = 500.0
 offset_bottom = 500.0
 
-[node name="suburbs1" type="Node2D" parent="." unique_id=179846438]
+[node name="suburbs" type="Node2D" parent="." unique_id=179846438]
 position = Vector2(-1820, 997)
 
-[node name="HouseSuburb" parent="suburbs1" unique_id=345168399 instance=ExtResource("1_7dcko")]
-position = Vector2(-450, -308)
+[node name="HouseSuburb" parent="suburbs" unique_id=345168399 instance=ExtResource("1_7dcko")]
+position = Vector2(-450, -300)
 
-[node name="HouseSuburb2" parent="suburbs1" unique_id=1600195013 instance=ExtResource("1_7dcko")]
-position = Vector2(200, -308)
+[node name="HouseSuburb2" parent="suburbs" unique_id=1600195013 instance=ExtResource("1_7dcko")]
+position = Vector2(200, -300)
 
-[node name="HouseSuburb3" parent="suburbs1" unique_id=266508512 instance=ExtResource("1_7dcko")]
+[node name="HouseSuburb3" parent="suburbs" unique_id=266508512 instance=ExtResource("1_7dcko")]
 position = Vector2(-450, 200)
 
-[node name="HouseSuburb4" parent="suburbs1" unique_id=869185276 instance=ExtResource("1_7dcko")]
+[node name="HouseSuburb4" parent="suburbs" unique_id=869185276 instance=ExtResource("1_7dcko")]
 position = Vector2(200, 200)
 
-[node name="HouseSuburb5" parent="suburbs1" unique_id=1252361440 instance=ExtResource("1_7dcko")]
-position = Vector2(850, -308)
+[node name="HouseSuburb5" parent="suburbs" unique_id=1252361440 instance=ExtResource("1_7dcko")]
+position = Vector2(850, -300)
 
-[node name="HouseSuburb6" parent="suburbs1" unique_id=1798598024 instance=ExtResource("1_7dcko")]
+[node name="HouseSuburb13" parent="suburbs" unique_id=1683002209 instance=ExtResource("1_7dcko")]
+position = Vector2(-450, -800)
+
+[node name="HouseSuburb14" parent="suburbs" unique_id=1791276152 instance=ExtResource("1_7dcko")]
+position = Vector2(200, -800)
+
+[node name="HouseSuburb15" parent="suburbs" unique_id=1842263742 instance=ExtResource("1_7dcko")]
+position = Vector2(850, -800)
+
+[node name="HouseSuburb6" parent="suburbs" unique_id=1798598024 instance=ExtResource("1_7dcko")]
 position = Vector2(850, 200)
 
-[node name="HouseSuburb7" parent="suburbs1" unique_id=2122108144 instance=ExtResource("1_7dcko")]
+[node name="HouseSuburb7" parent="suburbs" unique_id=2122108144 instance=ExtResource("1_7dcko")]
 position = Vector2(-450, 699.99994)
 
-[node name="HouseSuburb8" parent="suburbs1" unique_id=1429028075 instance=ExtResource("1_7dcko")]
+[node name="HouseSuburb8" parent="suburbs" unique_id=1429028075 instance=ExtResource("1_7dcko")]
 position = Vector2(200, 699.99994)
 
-[node name="HouseSuburb9" parent="suburbs1" unique_id=437438665 instance=ExtResource("1_7dcko")]
-position = Vector2(-450, 1208)
+[node name="HouseSuburb9" parent="suburbs" unique_id=437438665 instance=ExtResource("1_7dcko")]
+position = Vector2(-450, 1200)
 
-[node name="HouseSuburb10" parent="suburbs1" unique_id=514137747 instance=ExtResource("1_7dcko")]
-position = Vector2(200, 1208)
+[node name="HouseSuburb10" parent="suburbs" unique_id=514137747 instance=ExtResource("1_7dcko")]
+position = Vector2(200, 1200)
 
-[node name="HouseSuburb11" parent="suburbs1" unique_id=1469891361 instance=ExtResource("1_7dcko")]
+[node name="HouseSuburb11" parent="suburbs" unique_id=1469891361 instance=ExtResource("1_7dcko")]
 position = Vector2(850, 699.99994)
 
-[node name="HouseSuburb12" parent="suburbs1" unique_id=744034986 instance=ExtResource("1_7dcko")]
-position = Vector2(850, 1208)
-
-[node name="suburbs2" type="Node2D" parent="." unique_id=735818324]
-position = Vector2(-825, -301)
-rotation = 2.3561945
-
-[node name="HouseSuburb" parent="suburbs2" unique_id=1933373283 instance=ExtResource("1_7dcko")]
-position = Vector2(-450, -308)
-
-[node name="HouseSuburb2" parent="suburbs2" unique_id=399863171 instance=ExtResource("1_7dcko")]
-position = Vector2(200, -308)
-
-[node name="HouseSuburb3" parent="suburbs2" unique_id=363722395 instance=ExtResource("1_7dcko")]
-position = Vector2(-450, 200)
-
-[node name="HouseSuburb4" parent="suburbs2" unique_id=1700831130 instance=ExtResource("1_7dcko")]
-position = Vector2(200, 200)
-
-[node name="HouseSuburb5" parent="suburbs2" unique_id=1980073017 instance=ExtResource("1_7dcko")]
-position = Vector2(350.72485, 1723.9264)
-
-[node name="HouseSuburb6" parent="suburbs2" unique_id=1604867672 instance=ExtResource("1_7dcko")]
-position = Vector2(-1095.3085, -301.9346)
-
-[node name="HouseSuburb7" parent="suburbs2" unique_id=1735004281 instance=ExtResource("1_7dcko")]
-position = Vector2(-450, 699.99994)
-
-[node name="HouseSuburb8" parent="suburbs2" unique_id=1323328815 instance=ExtResource("1_7dcko")]
-position = Vector2(200, 699.99994)
-
-[node name="HouseSuburb9" parent="suburbs2" unique_id=1285981095 instance=ExtResource("1_7dcko")]
-position = Vector2(-1100.2582, 205.06093)
-
-[node name="HouseSuburb10" parent="suburbs2" unique_id=486640622 instance=ExtResource("1_7dcko")]
-position = Vector2(200, 1208)
-
-[node name="HouseSuburb11" parent="suburbs2" unique_id=779994687 instance=ExtResource("1_7dcko")]
-position = Vector2(850, 699.99994)
-
-[node name="HouseSuburb12" parent="suburbs2" unique_id=122129918 instance=ExtResource("1_7dcko")]
-position = Vector2(850, 1208)
+[node name="HouseSuburb12" parent="suburbs" unique_id=744034986 instance=ExtResource("1_7dcko")]
+position = Vector2(850, 1200)
 
 [node name="center" type="Node2D" parent="." unique_id=526716503]
 position = Vector2(245, 202)
 
 [node name="HouseCenter" parent="center" unique_id=1367420478 instance=ExtResource("2_1nwa6")]
-position = Vector2(249, 2000)
+position = Vector2(500, 2012)
 
 [node name="HouseCenter2" parent="center" unique_id=1919927778 instance=ExtResource("2_1nwa6")]
-position = Vector2(749, 2000)
+position = Vector2(1000, 2012)
 
 [node name="HouseCenter3" parent="center" unique_id=1459378520 instance=ExtResource("2_1nwa6")]
-position = Vector2(1249, 2000)
+position = Vector2(1500, 2012)
 
 [node name="HouseCenter4" parent="center" unique_id=1564129717 instance=ExtResource("2_1nwa6")]
-position = Vector2(1749, 2000)
+position = Vector2(2000, 2012)
 
 [node name="HouseCenter5" parent="center" unique_id=2099637925 instance=ExtResource("2_1nwa6")]
-position = Vector2(249, 1600)
+position = Vector2(500, 1612)
 
 [node name="HouseCenter6" parent="center" unique_id=2117695526 instance=ExtResource("2_1nwa6")]
-position = Vector2(749, 1600)
+position = Vector2(1000, 1612)
 
 [node name="HouseCenter7" parent="center" unique_id=402150996 instance=ExtResource("2_1nwa6")]
-position = Vector2(1249, 1600)
+position = Vector2(1500, 1612)
 
 [node name="HouseCenter8" parent="center" unique_id=1631569349 instance=ExtResource("2_1nwa6")]
-position = Vector2(1749, 1600)
+position = Vector2(2000, 1612)
 
 [node name="HouseCenter9" parent="center" unique_id=1262671362 instance=ExtResource("2_1nwa6")]
-position = Vector2(249, 1200)
+position = Vector2(500, 1212)
 
 [node name="HouseCenter10" parent="center" unique_id=1269352509 instance=ExtResource("2_1nwa6")]
-position = Vector2(749, 1200)
+position = Vector2(1000, 1212)
 
 [node name="HouseCenter11" parent="center" unique_id=1355785903 instance=ExtResource("2_1nwa6")]
-position = Vector2(1249, 1200)
+position = Vector2(1500, 1212)
 
 [node name="HouseCenter12" parent="center" unique_id=1837428067 instance=ExtResource("2_1nwa6")]
-position = Vector2(1749, 1200)
+position = Vector2(2000, 1212)
 
 [node name="HouseCenter13" parent="center" unique_id=786012682 instance=ExtResource("2_1nwa6")]
 position = Vector2(500, 600)
@@ -380,7 +230,7 @@ scale = Vector2(200.79, 12.8)
 
 [node name="River" parent="rivers" unique_id=1911116371 instance=ExtResource("2_7dcko")]
 modulate = Color(0.44, 0.72, 1, 1)
-position = Vector2(16.345436, -251.95305)
+position = Vector2(16.345436, -252.65622)
 rotation = -1.5707964
 scale = Vector2(15.686717, 0.063748196)
 
@@ -399,12 +249,2648 @@ scale = Vector2(0.99999994, 0.99999994)
 modulate = Color(0.44, 0.72, 1, 1)
 scale = Vector2(0.99999994, 0.99999994)
 
-[editable path="Green/River5"]
-[editable path="Green/River13"]
-[editable path="Green/River6"]
-[editable path="Green/River7"]
-[editable path="Green/River8"]
-[editable path="Green/River9"]
-[editable path="Green/River10"]
-[editable path="Green/River11"]
-[editable path="Green/River12"]
+[node name="sprites" type="Node2D" parent="." unique_id=485563063]
+
+[node name="roadsCenter" type="Node2D" parent="sprites" unique_id=1359575407]
+modulate = Color(0.5, 0.5, 0.5, 1)
+
+[node name="Road" type="Sprite2D" parent="sprites/roadsCenter" unique_id=378111667]
+position = Vector2(995, -52)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road2" type="Sprite2D" parent="sprites/roadsCenter" unique_id=504019069]
+position = Vector2(995, 140)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road3" type="Sprite2D" parent="sprites/roadsCenter" unique_id=966977566]
+position = Vector2(995, 332)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road4" type="Sprite2D" parent="sprites/roadsCenter" unique_id=670977681]
+position = Vector2(995, 524)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road5" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1557732739]
+position = Vector2(995, 716)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road6" type="Sprite2D" parent="sprites/roadsCenter" unique_id=864793471]
+position = Vector2(995, 882)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_enabled = true
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="Road7" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1613623541]
+position = Vector2(1495, -52)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road8" type="Sprite2D" parent="sprites/roadsCenter" unique_id=733720634]
+position = Vector2(1495, 140)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road9" type="Sprite2D" parent="sprites/roadsCenter" unique_id=892345992]
+position = Vector2(1495, 332)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road10" type="Sprite2D" parent="sprites/roadsCenter" unique_id=868382817]
+position = Vector2(1495, 524)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road11" type="Sprite2D" parent="sprites/roadsCenter" unique_id=459918751]
+position = Vector2(1495, 716)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road12" type="Sprite2D" parent="sprites/roadsCenter" unique_id=63290622]
+position = Vector2(1495, 882)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_enabled = true
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="Road13" type="Sprite2D" parent="sprites/roadsCenter" unique_id=809015075]
+position = Vector2(1995, -52)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road14" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1099304746]
+position = Vector2(1995, 140)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road15" type="Sprite2D" parent="sprites/roadsCenter" unique_id=278535715]
+position = Vector2(1995, 332)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road16" type="Sprite2D" parent="sprites/roadsCenter" unique_id=173416758]
+position = Vector2(1995, 524)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road17" type="Sprite2D" parent="sprites/roadsCenter" unique_id=859661484]
+position = Vector2(1995, 716)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road18" type="Sprite2D" parent="sprites/roadsCenter" unique_id=205904210]
+position = Vector2(1995, 882)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_enabled = true
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="Road19" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1882527683]
+position = Vector2(1995, 1360)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road20" type="Sprite2D" parent="sprites/roadsCenter" unique_id=835404690]
+position = Vector2(1995, 1552)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road21" type="Sprite2D" parent="sprites/roadsCenter" unique_id=423158680]
+position = Vector2(1995, 1744)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road22" type="Sprite2D" parent="sprites/roadsCenter" unique_id=698458262]
+position = Vector2(1995, 1936)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road23" type="Sprite2D" parent="sprites/roadsCenter" unique_id=526746491]
+position = Vector2(1995, 2128)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road24" type="Sprite2D" parent="sprites/roadsCenter" unique_id=190575454]
+position = Vector2(1995, 2294)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_enabled = true
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="Road25" type="Sprite2D" parent="sprites/roadsCenter" unique_id=276561486]
+position = Vector2(1496, 1360)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road26" type="Sprite2D" parent="sprites/roadsCenter" unique_id=766500658]
+position = Vector2(1496, 1552)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road27" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1020886031]
+position = Vector2(1496, 1744)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road28" type="Sprite2D" parent="sprites/roadsCenter" unique_id=854147291]
+position = Vector2(1496, 1936)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road29" type="Sprite2D" parent="sprites/roadsCenter" unique_id=942227193]
+position = Vector2(1496, 2128)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road30" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1888573285]
+position = Vector2(1496, 2294)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_enabled = true
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="Road31" type="Sprite2D" parent="sprites/roadsCenter" unique_id=456486035]
+position = Vector2(996, 1360)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road32" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1022213570]
+position = Vector2(996, 1552)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road33" type="Sprite2D" parent="sprites/roadsCenter" unique_id=2039529379]
+position = Vector2(996, 1744)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road34" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1736607378]
+position = Vector2(996, 1936)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road35" type="Sprite2D" parent="sprites/roadsCenter" unique_id=168246618]
+position = Vector2(996, 2128)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road36" type="Sprite2D" parent="sprites/roadsCenter" unique_id=782988093]
+position = Vector2(996, 2294)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_enabled = true
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="Road37" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1642810914]
+position = Vector2(495, 1360)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road38" type="Sprite2D" parent="sprites/roadsCenter" unique_id=795182783]
+position = Vector2(495, 1552)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road39" type="Sprite2D" parent="sprites/roadsCenter" unique_id=700653547]
+position = Vector2(495, 1744)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road40" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1058489889]
+position = Vector2(495, 1936)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road41" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1772823232]
+position = Vector2(495, 2128)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road42" type="Sprite2D" parent="sprites/roadsCenter" unique_id=688030872]
+position = Vector2(495, 2294)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_enabled = true
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="Road43" type="Sprite2D" parent="sprites/roadsCenter" unique_id=823776681]
+position = Vector2(2495, 1360)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road44" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1329357274]
+position = Vector2(2495, 1552)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road45" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1515864302]
+position = Vector2(2495, 1744)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road46" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1820905893]
+position = Vector2(2495, 1936)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road47" type="Sprite2D" parent="sprites/roadsCenter" unique_id=2120399196]
+position = Vector2(2495, 2128)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road49" type="Sprite2D" parent="sprites/roadsCenter" unique_id=153152535]
+position = Vector2(2495, -52)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road50" type="Sprite2D" parent="sprites/roadsCenter" unique_id=496781231]
+position = Vector2(2495, 140)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road51" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1961273169]
+position = Vector2(2495, 332)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road52" type="Sprite2D" parent="sprites/roadsCenter" unique_id=1868299449]
+position = Vector2(2495, 524)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road53" type="Sprite2D" parent="sprites/roadsCenter" unique_id=850230249]
+position = Vector2(2495, 716)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road54" type="Sprite2D" parent="sprites/roadsCenter" unique_id=774054178]
+position = Vector2(2495, 882)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_enabled = true
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="Road55" type="Sprite2D" parent="sprites/roadsCenter" unique_id=202571561]
+position = Vector2(495, -52)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road56" type="Sprite2D" parent="sprites/roadsCenter" unique_id=698445367]
+position = Vector2(495, 140)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road57" type="Sprite2D" parent="sprites/roadsCenter" unique_id=2138794294]
+position = Vector2(495, 332)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road58" type="Sprite2D" parent="sprites/roadsCenter" unique_id=29382743]
+position = Vector2(495, 524)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road59" type="Sprite2D" parent="sprites/roadsCenter" unique_id=180544074]
+position = Vector2(495, 716)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road60" type="Sprite2D" parent="sprites/roadsCenter" unique_id=2066368157]
+position = Vector2(495, 882)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_enabled = true
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="pavements" type="Node2D" parent="sprites" unique_id=699384640]
+modulate = Color(0.5, 0.5, 0.5, 1)
+
+[node name="ColorRect" type="ColorRect" parent="sprites/pavements" unique_id=1823092562]
+offset_left = 568.0
+offset_top = 132.0
+offset_right = 916.0
+offset_bottom = 279.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="sprites/pavements" unique_id=726495313]
+offset_left = 567.0
+offset_top = 532.0
+offset_right = 915.0
+offset_bottom = 679.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="sprites/pavements" unique_id=477967142]
+offset_left = 1071.0
+offset_top = 132.0
+offset_right = 1419.0
+offset_bottom = 279.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="sprites/pavements" unique_id=2139042815]
+offset_left = 1070.0
+offset_top = 532.0
+offset_right = 1418.0
+offset_bottom = 679.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="sprites/pavements" unique_id=1190902225]
+offset_left = 1574.0
+offset_top = 132.0
+offset_right = 1922.0
+offset_bottom = 279.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="sprites/pavements" unique_id=220546162]
+offset_left = 1573.0
+offset_top = 532.0
+offset_right = 1921.0
+offset_bottom = 679.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect7" type="ColorRect" parent="sprites/pavements" unique_id=1679389865]
+offset_left = 2077.0
+offset_top = 132.0
+offset_right = 2425.0
+offset_bottom = 279.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect8" type="ColorRect" parent="sprites/pavements" unique_id=1258754710]
+offset_left = 2076.0
+offset_top = 532.0
+offset_right = 2424.0
+offset_bottom = 679.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect9" type="ColorRect" parent="sprites/pavements" unique_id=640276334]
+offset_left = 574.0
+offset_top = 1549.0
+offset_right = 922.0
+offset_bottom = 1696.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect10" type="ColorRect" parent="sprites/pavements" unique_id=1217426874]
+offset_left = 573.0
+offset_top = 1949.0
+offset_right = 921.0
+offset_bottom = 2096.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect11" type="ColorRect" parent="sprites/pavements" unique_id=1333916958]
+offset_left = 1077.0
+offset_top = 1549.0
+offset_right = 1425.0
+offset_bottom = 1696.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect12" type="ColorRect" parent="sprites/pavements" unique_id=281046131]
+offset_left = 1076.0
+offset_top = 1949.0
+offset_right = 1424.0
+offset_bottom = 2096.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect13" type="ColorRect" parent="sprites/pavements" unique_id=590320671]
+offset_left = 1580.0
+offset_top = 1549.0
+offset_right = 1928.0
+offset_bottom = 1696.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect14" type="ColorRect" parent="sprites/pavements" unique_id=842229300]
+offset_left = 1579.0
+offset_top = 1949.0
+offset_right = 1927.0
+offset_bottom = 2096.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect15" type="ColorRect" parent="sprites/pavements" unique_id=1078850422]
+offset_left = 2083.0
+offset_top = 1549.0
+offset_right = 2431.0
+offset_bottom = 1696.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="ColorRect16" type="ColorRect" parent="sprites/pavements" unique_id=2040305144]
+offset_left = 2082.0
+offset_top = 1949.0
+offset_right = 2430.0
+offset_bottom = 2096.0
+color = Color(0.3372549, 0.35686275, 0.38039216, 1)
+
+[node name="roads303" type="Node2D" parent="sprites" unique_id=982158510]
+modulate = Color(0.5, 0.5, 0.5, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="sprites/roads303" unique_id=997338850]
+position = Vector2(2571, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D2" type="Sprite2D" parent="sprites/roads303" unique_id=257165793]
+position = Vector2(2379, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D3" type="Sprite2D" parent="sprites/roads303" unique_id=899410104]
+position = Vector2(2187, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D4" type="Sprite2D" parent="sprites/roads303" unique_id=724387236]
+position = Vector2(1995, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D5" type="Sprite2D" parent="sprites/roads303" unique_id=922292187]
+position = Vector2(1803, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D6" type="Sprite2D" parent="sprites/roads303" unique_id=305124449]
+position = Vector2(1611, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D7" type="Sprite2D" parent="sprites/roads303" unique_id=1195389632]
+position = Vector2(1419, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D8" type="Sprite2D" parent="sprites/roads303" unique_id=25187983]
+position = Vector2(1227, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D9" type="Sprite2D" parent="sprites/roads303" unique_id=893197513]
+position = Vector2(1035, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D10" type="Sprite2D" parent="sprites/roads303" unique_id=742095362]
+position = Vector2(843, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D11" type="Sprite2D" parent="sprites/roads303" unique_id=1637863936]
+position = Vector2(651, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D12" type="Sprite2D" parent="sprites/roads303" unique_id=1641015020]
+position = Vector2(459, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D13" type="Sprite2D" parent="sprites/roads303" unique_id=1490511886]
+position = Vector2(267, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D14" type="Sprite2D" parent="sprites/roads303" unique_id=698404346]
+position = Vector2(75, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D47" type="Sprite2D" parent="sprites/roads303" unique_id=88734307]
+position = Vector2(3531, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D61" type="Sprite2D" parent="sprites/roads303" unique_id=1278305083]
+position = Vector2(3339, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D62" type="Sprite2D" parent="sprites/roads303" unique_id=1169035798]
+position = Vector2(3147, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D63" type="Sprite2D" parent="sprites/roads303" unique_id=335680092]
+position = Vector2(2955, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D64" type="Sprite2D" parent="sprites/roads303" unique_id=427535074]
+position = Vector2(2763, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D65" type="Sprite2D" parent="sprites/roads303" unique_id=1148836190]
+position = Vector2(3531, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D66" type="Sprite2D" parent="sprites/roads303" unique_id=167510629]
+position = Vector2(3339, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D67" type="Sprite2D" parent="sprites/roads303" unique_id=967190590]
+position = Vector2(3147, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D70" type="Sprite2D" parent="sprites/roads303" unique_id=1980958350]
+position = Vector2(4107, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D71" type="Sprite2D" parent="sprites/roads303" unique_id=1857582987]
+position = Vector2(3915, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D72" type="Sprite2D" parent="sprites/roads303" unique_id=369359933]
+position = Vector2(3723, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D73" type="Sprite2D" parent="sprites/roads303" unique_id=2039399336]
+position = Vector2(4107, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D74" type="Sprite2D" parent="sprites/roads303" unique_id=524051439]
+position = Vector2(3915, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D75" type="Sprite2D" parent="sprites/roads303" unique_id=134639709]
+position = Vector2(3723, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D76" type="Sprite2D" parent="sprites/roads303" unique_id=646942798]
+position = Vector2(-501, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D77" type="Sprite2D" parent="sprites/roads303" unique_id=681759834]
+position = Vector2(-693, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D78" type="Sprite2D" parent="sprites/roads303" unique_id=1553813053]
+position = Vector2(-885, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D79" type="Sprite2D" parent="sprites/roads303" unique_id=943779907]
+position = Vector2(75, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D80" type="Sprite2D" parent="sprites/roads303" unique_id=46059528]
+position = Vector2(-117, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D81" type="Sprite2D" parent="sprites/roads303" unique_id=1878174532]
+position = Vector2(-309, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D82" type="Sprite2D" parent="sprites/roads303" unique_id=1060565697]
+position = Vector2(-1653, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D83" type="Sprite2D" parent="sprites/roads303" unique_id=1923601432]
+position = Vector2(-1845, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D84" type="Sprite2D" parent="sprites/roads303" unique_id=941733426]
+position = Vector2(-2037, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D85" type="Sprite2D" parent="sprites/roads303" unique_id=957532085]
+position = Vector2(-1077, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D86" type="Sprite2D" parent="sprites/roads303" unique_id=2019748943]
+position = Vector2(-1269, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D87" type="Sprite2D" parent="sprites/roads303" unique_id=1183251171]
+position = Vector2(-1461, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D88" type="Sprite2D" parent="sprites/roads303" unique_id=1207842785]
+position = Vector2(-2805, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D89" type="Sprite2D" parent="sprites/roads303" unique_id=1745743058]
+position = Vector2(-2997, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D90" type="Sprite2D" parent="sprites/roads303" unique_id=1634472258]
+position = Vector2(-3189, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D91" type="Sprite2D" parent="sprites/roads303" unique_id=518612535]
+position = Vector2(-2229, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D92" type="Sprite2D" parent="sprites/roads303" unique_id=1388256987]
+position = Vector2(-2421, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D93" type="Sprite2D" parent="sprites/roads303" unique_id=1055271022]
+position = Vector2(-2613, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D94" type="Sprite2D" parent="sprites/roads303" unique_id=594517892]
+position = Vector2(-3957, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D95" type="Sprite2D" parent="sprites/roads303" unique_id=1242708719]
+position = Vector2(-4149, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D96" type="Sprite2D" parent="sprites/roads303" unique_id=1922895287]
+position = Vector2(-4341, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D97" type="Sprite2D" parent="sprites/roads303" unique_id=1978685983]
+position = Vector2(-3381, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D98" type="Sprite2D" parent="sprites/roads303" unique_id=60324064]
+position = Vector2(-3573, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D99" type="Sprite2D" parent="sprites/roads303" unique_id=469055693]
+position = Vector2(-3765, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D68" type="Sprite2D" parent="sprites/roads303" unique_id=602934686]
+position = Vector2(2955, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D69" type="Sprite2D" parent="sprites/roads303" unique_id=237613366]
+position = Vector2(2763, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D20" type="Sprite2D" parent="sprites/roads303" unique_id=1514575079]
+position = Vector2(2571, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D21" type="Sprite2D" parent="sprites/roads303" unique_id=1615712412]
+position = Vector2(2379, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D22" type="Sprite2D" parent="sprites/roads303" unique_id=1405416891]
+position = Vector2(2187, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D23" type="Sprite2D" parent="sprites/roads303" unique_id=885100140]
+position = Vector2(1995, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D24" type="Sprite2D" parent="sprites/roads303" unique_id=2117870800]
+position = Vector2(1803, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D25" type="Sprite2D" parent="sprites/roads303" unique_id=73273922]
+position = Vector2(1611, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D26" type="Sprite2D" parent="sprites/roads303" unique_id=1731483235]
+position = Vector2(1419, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D27" type="Sprite2D" parent="sprites/roads303" unique_id=35363651]
+position = Vector2(1227, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D28" type="Sprite2D" parent="sprites/roads303" unique_id=413361218]
+position = Vector2(1035, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D29" type="Sprite2D" parent="sprites/roads303" unique_id=25374058]
+position = Vector2(843, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D30" type="Sprite2D" parent="sprites/roads303" unique_id=853730487]
+position = Vector2(651, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D31" type="Sprite2D" parent="sprites/roads303" unique_id=128093224]
+position = Vector2(459, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D32" type="Sprite2D" parent="sprites/roads303" unique_id=903181324]
+position = Vector2(267, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D34" type="Sprite2D" parent="sprites/roads303" unique_id=851935229]
+position = Vector2(2571, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D35" type="Sprite2D" parent="sprites/roads303" unique_id=1575784750]
+position = Vector2(2379, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D36" type="Sprite2D" parent="sprites/roads303" unique_id=1516251790]
+position = Vector2(2187, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D37" type="Sprite2D" parent="sprites/roads303" unique_id=1097641126]
+position = Vector2(1995, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D38" type="Sprite2D" parent="sprites/roads303" unique_id=1454297694]
+position = Vector2(1803, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D39" type="Sprite2D" parent="sprites/roads303" unique_id=1587840290]
+position = Vector2(1611, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D40" type="Sprite2D" parent="sprites/roads303" unique_id=488272251]
+position = Vector2(1419, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D41" type="Sprite2D" parent="sprites/roads303" unique_id=1381465216]
+position = Vector2(1227, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D42" type="Sprite2D" parent="sprites/roads303" unique_id=1469323672]
+position = Vector2(1035, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D43" type="Sprite2D" parent="sprites/roads303" unique_id=729240697]
+position = Vector2(843, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D44" type="Sprite2D" parent="sprites/roads303" unique_id=1623389187]
+position = Vector2(651, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D45" type="Sprite2D" parent="sprites/roads303" unique_id=163782615]
+position = Vector2(459, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D46" type="Sprite2D" parent="sprites/roads303" unique_id=339880329]
+position = Vector2(267, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D48" type="Sprite2D" parent="sprites/roads303" unique_id=1113166116]
+position = Vector2(2571, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D49" type="Sprite2D" parent="sprites/roads303" unique_id=1216855438]
+position = Vector2(2379, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D50" type="Sprite2D" parent="sprites/roads303" unique_id=1641200971]
+position = Vector2(2187, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D51" type="Sprite2D" parent="sprites/roads303" unique_id=410427709]
+position = Vector2(1995, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D52" type="Sprite2D" parent="sprites/roads303" unique_id=1446701614]
+position = Vector2(1803, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D53" type="Sprite2D" parent="sprites/roads303" unique_id=1656484191]
+position = Vector2(1611, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D54" type="Sprite2D" parent="sprites/roads303" unique_id=1841846341]
+position = Vector2(1419, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D55" type="Sprite2D" parent="sprites/roads303" unique_id=1927068389]
+position = Vector2(1227, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D56" type="Sprite2D" parent="sprites/roads303" unique_id=642935400]
+position = Vector2(1035, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D57" type="Sprite2D" parent="sprites/roads303" unique_id=1019730212]
+position = Vector2(843, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D58" type="Sprite2D" parent="sprites/roads303" unique_id=1805963093]
+position = Vector2(651, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D59" type="Sprite2D" parent="sprites/roads303" unique_id=341061486]
+position = Vector2(459, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D60" type="Sprite2D" parent="sprites/roads303" unique_id=1036129249]
+position = Vector2(267, -304)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D33" type="Sprite2D" parent="sprites/roads303" unique_id=250873374]
+position = Vector2(75, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D15" type="Sprite2D" parent="sprites/roads303" unique_id=2035184979]
+position = Vector2(-117, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D16" type="Sprite2D" parent="sprites/roads303" unique_id=1793036146]
+position = Vector2(-309, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D17" type="Sprite2D" parent="sprites/roads303" unique_id=73387808]
+position = Vector2(-117, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D18" type="Sprite2D" parent="sprites/roads303" unique_id=1257373139]
+position = Vector2(-309, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="Sprite2D19" type="Sprite2D" parent="sprites/roads303" unique_id=540590488]
+position = Vector2(-501, 1108)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("5_4im7c")
+
+[node name="roadsAroundSuburbs" type="Node2D" parent="sprites" unique_id=1015722852]
+modulate = Color(0.5, 0.5, 0.5, 1)
+
+[node name="Road" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=597944642]
+position = Vector2(-620, 643)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road2" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1194452735]
+position = Vector2(-620, 835)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road3" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=628054056]
+position = Vector2(-620, 1027)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road4" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1142979854]
+position = Vector2(-620, 1219)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road5" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1509037526]
+position = Vector2(-620, 1411)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road33" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=724928074]
+position = Vector2(-620, 2947)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road34" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1197417089]
+position = Vector2(-620, 3139)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road35" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=755255173]
+position = Vector2(-620, 3331)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road36" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=766385773]
+position = Vector2(-620, 3523)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road37" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1092079537]
+position = Vector2(-620, 3715)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road6" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1582752036]
+position = Vector2(-620, 1603)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="Road7" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=204986641]
+position = Vector2(-620, 1795)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road19" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1618499696]
+position = Vector2(-620, -1852)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road20" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=211314783]
+position = Vector2(-620, -1660)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road21" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=35814599]
+position = Vector2(-620, -1468)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road22" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1153747057]
+position = Vector2(-620, -1276)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road23" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=108195208]
+position = Vector2(-620, -1084)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road24" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=932195433]
+position = Vector2(-620, -892)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="Road25" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=531524576]
+position = Vector2(-620, -700)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road26" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=310127957]
+position = Vector2(-620, -3196)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road27" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=2045929524]
+position = Vector2(-620, -3004)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road28" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1585401000]
+position = Vector2(-620, -2812)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road29" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1382581087]
+position = Vector2(-620, -2620)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road30" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=480343893]
+position = Vector2(-620, -2428)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road31" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=916572288]
+position = Vector2(-620, -2236)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="Road32" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1370392551]
+position = Vector2(-620, -2044)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road8" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=225947816]
+position = Vector2(-620, 1987)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road9" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=748347173]
+position = Vector2(-620, 2179)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road10" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=2049071013]
+position = Vector2(-620, 2371)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road11" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=160557646]
+position = Vector2(-620, 2563)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road12" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=258560812]
+position = Vector2(-620, 2755)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="Road13" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=2107037116]
+position = Vector2(-620, -508)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road14" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1990942110]
+position = Vector2(-620, -316)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road15" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=373808074]
+position = Vector2(-620, -124)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road16" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1608779057]
+position = Vector2(-620, 68)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road17" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1331832740]
+position = Vector2(-620, 260)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road18" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=716776392]
+position = Vector2(-620, 452)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="Road38" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=911996039]
+position = Vector2(-2620, 2059)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road39" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=142022683]
+position = Vector2(-2620, 2251)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road40" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1452893155]
+position = Vector2(-2620, 908)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road41" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1765191315]
+position = Vector2(-2620, 1100)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road42" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=936931085]
+position = Vector2(-2620, 1292)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road43" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=295034619]
+position = Vector2(-2620, 1484)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road44" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=73728110]
+position = Vector2(-2620, 1676)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road45" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=286543771]
+position = Vector2(-2620, 1868)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="Road46" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=2019927797]
+position = Vector2(-2620, 524)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road47" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1174987341]
+position = Vector2(-2620, 716)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road48" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1734521895]
+position = Vector2(-2620, -627)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road49" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1097805818]
+position = Vector2(-2620, -435)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road50" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1669852508]
+position = Vector2(-2620, -243)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road51" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=540471897]
+position = Vector2(-2620, -51)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road52" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=1821609450]
+position = Vector2(-2620, 141)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+
+[node name="Road53" type="Sprite2D" parent="sprites/roadsAroundSuburbs" unique_id=271476806]
+position = Vector2(-2620, 333)
+scale = Vector2(4, 4)
+texture = ExtResource("4_yrwf7")
+region_rect = Rect2(0, 0, 50, 35)
+
+[node name="intersections" type="Node2D" parent="sprites" unique_id=724462886]
+modulate = Color(0.5, 0.5, 0.5, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="sprites/intersections" unique_id=1970922901]
+position = Vector2(495, 1108)
+scale = Vector2(4, 4)
+texture = ExtResource("6_m02oy")
+
+[node name="Sprite2D11" type="Sprite2D" parent="sprites/intersections" unique_id=179550914]
+position = Vector2(-586, 1108)
+scale = Vector2(4, 4)
+texture = ExtResource("6_m02oy")
+region_enabled = true
+region_rect = Rect2(17, 0, 43, 88)
+
+[node name="Sprite2D2" type="Sprite2D" parent="sprites/intersections" unique_id=1115796770]
+position = Vector2(995, 1108)
+scale = Vector2(4, 4)
+texture = ExtResource("6_m02oy")
+
+[node name="Sprite2D3" type="Sprite2D" parent="sprites/intersections" unique_id=1044686282]
+position = Vector2(1495, 1108)
+scale = Vector2(4, 4)
+texture = ExtResource("6_m02oy")
+
+[node name="Sprite2D4" type="Sprite2D" parent="sprites/intersections" unique_id=1287741907]
+position = Vector2(1995, 1108)
+scale = Vector2(4, 4)
+texture = ExtResource("6_m02oy")
+
+[node name="Sprite2D5" type="Sprite2D" parent="sprites/intersections" unique_id=741394023]
+position = Vector2(2495, 1108)
+scale = Vector2(4, 4)
+texture = ExtResource("6_m02oy")
+
+[node name="Sprite2D8" type="Sprite2D" parent="sprites/intersections" unique_id=1015490644]
+position = Vector2(1495, -275)
+scale = Vector2(4, 4)
+texture = ExtResource("6_m02oy")
+region_enabled = true
+region_rect = Rect2(0, 15, 60, 73)
+
+[node name="Sprite2D9" type="Sprite2D" parent="sprites/intersections" unique_id=1575749630]
+position = Vector2(1995, -275)
+scale = Vector2(4, 4)
+texture = ExtResource("6_m02oy")
+region_enabled = true
+region_rect = Rect2(0, 15, 60, 73)
+
+[node name="Sprite2D10" type="Sprite2D" parent="sprites/intersections" unique_id=28925836]
+position = Vector2(2495, -275)
+scale = Vector2(4, 4)
+texture = ExtResource("6_m02oy")
+region_enabled = true
+region_rect = Rect2(0, 15, 60, 73)
+
+[node name="Sprite2D12" type="Sprite2D" parent="sprites/intersections" unique_id=645967741]
+position = Vector2(995, -275)
+scale = Vector2(4, 4)
+texture = ExtResource("6_m02oy")
+region_enabled = true
+region_rect = Rect2(0, 15, 60, 73)
+
+[node name="Sprite2D13" type="Sprite2D" parent="sprites/intersections" unique_id=1587332433]
+position = Vector2(495, -275)
+scale = Vector2(4, 4)
+texture = ExtResource("6_m02oy")
+region_enabled = true
+region_rect = Rect2(0, 15, 60, 73)
+
+[node name="roadsSuburbs" type="Node2D" parent="sprites" unique_id=137622725]
+modulate = Color(0.5, 0.5, 0.5, 1)
+position = Vector2(-2279, 1421)
+rotation = 1.5707964
+
+[node name="Sprite2D" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=2076971385]
+position = Vector2(526, -1463)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D2" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1763283465]
+position = Vector2(526, -1271)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D3" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=936579800]
+position = Vector2(526, -1079)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D4" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=2034922451]
+position = Vector2(526, -887)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D5" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1606163817]
+position = Vector2(526, -695)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D6" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1830581801]
+position = Vector2(526, -503)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D7" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1955899424]
+position = Vector2(526, -311)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D8" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=411335824]
+position = Vector2(526, -119)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D9" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1970899685]
+position = Vector2(526, 73)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D10" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1243855445]
+position = Vector2(-973, -1462.9999)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D20" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1613600235]
+position = Vector2(-973, -1270.9999)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D33" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=175924355]
+position = Vector2(-973, -1078.9999)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D34" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1508002708]
+position = Vector2(-973, -886.99994)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D35" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=596808191]
+position = Vector2(-973, -694.99994)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D36" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=64876060]
+position = Vector2(-973, -502.99994)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D37" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1286927977]
+position = Vector2(-973, -310.99994)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D38" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=415663195]
+position = Vector2(-973, -118.99993)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D39" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1431153562]
+position = Vector2(-973, 73.00007)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D11" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=2098900747]
+position = Vector2(26, -1463)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D12" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=656713971]
+position = Vector2(26, -1271)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D13" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1919976824]
+position = Vector2(26, -1079)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D14" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=51834414]
+position = Vector2(26, -887)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D15" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=87425267]
+position = Vector2(26, -695)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D16" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=325966689]
+position = Vector2(26, -502.99997)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D17" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=465611797]
+position = Vector2(26, -310.99997)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D18" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=947398396]
+position = Vector2(26, -118.99998)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D19" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1061269978]
+position = Vector2(26, 73.00002)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D21" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=2111747160]
+position = Vector2(-475, -1463)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D22" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=949556206]
+position = Vector2(-475, -1271)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D23" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=901379416]
+position = Vector2(-475, -1079)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D24" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=902729548]
+position = Vector2(-475, -887)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D25" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1354139260]
+position = Vector2(-475, -695)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D26" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1172843691]
+position = Vector2(-475, -502.99994)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D27" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=682901717]
+position = Vector2(-475, -310.99994)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D28" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=603671980]
+position = Vector2(-475, -118.999954)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D29" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1681323804]
+position = Vector2(-475, 73.000046)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+
+[node name="Sprite2D30" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1737350789]
+position = Vector2(-475, 177.00006)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+region_enabled = true
+region_rect = Rect2(0, 16, 54, 32)
+
+[node name="Sprite2D40" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=1275855664]
+position = Vector2(-973, 177.00008)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+region_enabled = true
+region_rect = Rect2(0, 16, 54, 32)
+
+[node name="Sprite2D31" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=441698915]
+position = Vector2(26, 177.00005)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+region_enabled = true
+region_rect = Rect2(0, 16, 54, 32)
+
+[node name="Sprite2D32" type="Sprite2D" parent="sprites/roadsSuburbs" unique_id=163577379]
+position = Vector2(526, 177.00003)
+scale = Vector2(4, 4)
+texture = ExtResource("7_5qk0x")
+region_enabled = true
+region_rect = Rect2(0, 16, 54, 32)
+
+[node name="trees" type="Node2D" parent="." unique_id=542486147]
+position = Vector2(-60, 1431)
+
+[node name="Tree" parent="trees" unique_id=1568387038 instance=ExtResource("8_iln03")]
+position = Vector2(216, 880)
+
+[node name="Tree2" parent="trees" unique_id=977602300 instance=ExtResource("8_iln03")]
+position = Vector2(25, 880)
+
+[node name="Tree3" parent="trees" unique_id=2022385956 instance=ExtResource("8_iln03")]
+position = Vector2(-181, 880)
+
+[node name="Tree4" parent="trees" unique_id=738665397 instance=ExtResource("8_iln03")]
+position = Vector2(-378, 880)
+
+[node name="Tree5" parent="trees" unique_id=294595472 instance=ExtResource("8_iln03")]
+position = Vector2(216, 692)
+
+[node name="Tree6" parent="trees" unique_id=1736852006 instance=ExtResource("8_iln03")]
+position = Vector2(25, 692)
+
+[node name="Tree7" parent="trees" unique_id=1097621014 instance=ExtResource("8_iln03")]
+position = Vector2(-181, 692)
+
+[node name="Tree8" parent="trees" unique_id=1046711665 instance=ExtResource("8_iln03")]
+position = Vector2(-378, 692)
+
+[node name="Tree9" parent="trees" unique_id=1200028640 instance=ExtResource("8_iln03")]
+position = Vector2(216, 498)
+
+[node name="Tree10" parent="trees" unique_id=54639777 instance=ExtResource("8_iln03")]
+position = Vector2(25, 498)
+
+[node name="Tree11" parent="trees" unique_id=37160277 instance=ExtResource("8_iln03")]
+position = Vector2(-181, 498)
+
+[node name="Tree12" parent="trees" unique_id=1954874871 instance=ExtResource("8_iln03")]
+position = Vector2(-378, 498)
+
+[node name="Tree13" parent="trees" unique_id=1934580435 instance=ExtResource("8_iln03")]
+position = Vector2(216, 307)
+
+[node name="Tree14" parent="trees" unique_id=1314146623 instance=ExtResource("8_iln03")]
+position = Vector2(25, 307)
+
+[node name="Tree15" parent="trees" unique_id=717300120 instance=ExtResource("8_iln03")]
+position = Vector2(-181, 307)
+
+[node name="Tree16" parent="trees" unique_id=1990283809 instance=ExtResource("8_iln03")]
+position = Vector2(-378, 307)
+
+[node name="Tree17" parent="trees" unique_id=1182550601 instance=ExtResource("8_iln03")]
+position = Vector2(216, 119)
+
+[node name="Tree18" parent="trees" unique_id=1677343325 instance=ExtResource("8_iln03")]
+position = Vector2(25, 119)
+
+[node name="Tree19" parent="trees" unique_id=2127310156 instance=ExtResource("8_iln03")]
+position = Vector2(-181, 119)
+
+[node name="Tree20" parent="trees" unique_id=45083718 instance=ExtResource("8_iln03")]
+position = Vector2(-378, 119)
+
+[node name="Tree21" parent="trees" unique_id=205220058 instance=ExtResource("8_iln03")]
+position = Vector2(216, -75)
+
+[node name="Tree22" parent="trees" unique_id=1101999799 instance=ExtResource("8_iln03")]
+position = Vector2(25, -75)
+
+[node name="Tree23" parent="trees" unique_id=154107928 instance=ExtResource("8_iln03")]
+position = Vector2(-181, -75)
+
+[node name="Tree24" parent="trees" unique_id=1577452730 instance=ExtResource("8_iln03")]
+position = Vector2(-378, -75)
+
+[node name="Tree38" parent="trees" unique_id=1190449298 instance=ExtResource("8_iln03")]
+position = Vector2(216, -1295)
+
+[node name="Tree39" parent="trees" unique_id=1553529526 instance=ExtResource("8_iln03")]
+position = Vector2(25, -1295)
+
+[node name="Tree40" parent="trees" unique_id=152997824 instance=ExtResource("8_iln03")]
+position = Vector2(-181, -1295)
+
+[node name="Tree41" parent="trees" unique_id=1245455169 instance=ExtResource("8_iln03")]
+position = Vector2(-378, -1295)
+
+[node name="Tree42" parent="trees" unique_id=1755165402 instance=ExtResource("8_iln03")]
+position = Vector2(216, -1481)
+
+[node name="Tree43" parent="trees" unique_id=1356966476 instance=ExtResource("8_iln03")]
+position = Vector2(25, -1481)
+
+[node name="Tree44" parent="trees" unique_id=1728423913 instance=ExtResource("8_iln03")]
+position = Vector2(-181, -1481)
+
+[node name="Tree45" parent="trees" unique_id=1291671682 instance=ExtResource("8_iln03")]
+position = Vector2(-378, -1481)
+
+[node name="Tree25" parent="trees" unique_id=610805437 instance=ExtResource("8_iln03")]
+position = Vector2(216, 1049)
+
+[node name="Tree26" parent="trees" unique_id=312970044 instance=ExtResource("8_iln03")]
+position = Vector2(25, 1049)
+
+[node name="Tree27" parent="trees" unique_id=1963083381 instance=ExtResource("8_iln03")]
+position = Vector2(-181, 1049)
+
+[node name="Tree28" parent="trees" unique_id=1037132690 instance=ExtResource("8_iln03")]
+position = Vector2(-378, 1049)
+
+[node name="Tree29" parent="trees" unique_id=687310248 instance=ExtResource("8_iln03")]
+position = Vector2(-764, -1476)
+
+[node name="Tree30" parent="trees" unique_id=1036317961 instance=ExtResource("8_iln03")]
+position = Vector2(-955, -1476)
+
+[node name="Tree31" parent="trees" unique_id=560332324 instance=ExtResource("8_iln03")]
+position = Vector2(-1161, -1476)
+
+[node name="Tree32" parent="trees" unique_id=1553086096 instance=ExtResource("8_iln03")]
+position = Vector2(-1358, -1476)
+
+[node name="Tree33" parent="trees" unique_id=29273365 instance=ExtResource("8_iln03")]
+position = Vector2(-1566, -1476)
+
+[node name="Tree34" parent="trees" unique_id=1633659398 instance=ExtResource("8_iln03")]
+position = Vector2(-1757, -1476)
+
+[node name="Tree35" parent="trees" unique_id=1708802152 instance=ExtResource("8_iln03")]
+position = Vector2(-1963, -1476)
+
+[node name="Tree36" parent="trees" unique_id=924643171 instance=ExtResource("8_iln03")]
+position = Vector2(-2160, -1476)
+
+[node name="Tree37" parent="trees" unique_id=379774969 instance=ExtResource("8_iln03")]
+position = Vector2(-2351, -1476)
+
+[node name="Tree46" parent="trees" unique_id=625686860 instance=ExtResource("8_iln03")]
+position = Vector2(-764, 1037)
+
+[node name="Tree47" parent="trees" unique_id=1919399467 instance=ExtResource("8_iln03")]
+position = Vector2(-955, 1037)
+
+[node name="Tree48" parent="trees" unique_id=1466914664 instance=ExtResource("8_iln03")]
+position = Vector2(-1161, 1037)
+
+[node name="Tree49" parent="trees" unique_id=1917660391 instance=ExtResource("8_iln03")]
+position = Vector2(-1358, 1037)
+
+[node name="Tree50" parent="trees" unique_id=812387309 instance=ExtResource("8_iln03")]
+position = Vector2(-1566, 1037)
+
+[node name="Tree51" parent="trees" unique_id=1851610824 instance=ExtResource("8_iln03")]
+position = Vector2(-1757, 1037)
+
+[node name="Tree52" parent="trees" unique_id=1953274536 instance=ExtResource("8_iln03")]
+position = Vector2(-1963, 1037)
+
+[node name="Tree53" parent="trees" unique_id=2126061293 instance=ExtResource("8_iln03")]
+position = Vector2(-2160, 1037)
+
+[node name="Tree54" parent="trees" unique_id=299053646 instance=ExtResource("8_iln03")]
+position = Vector2(-2351, 1037)
+
+[node name="Auchon" type="ColorRect" parent="." unique_id=763056260]
+offset_left = -484.0
+offset_top = 475.0
+offset_right = 56.0
+offset_bottom = 905.0
+color = Color(0.77, 0.21559997, 0.21559997, 1)
+
+[node name="Label" type="Label" parent="Auchon" unique_id=1884709277]
+layout_mode = 0
+offset_left = 729.0
+offset_top = -51.0
+offset_right = 1347.0
+offset_bottom = 18.0
+scale = Vector2(-1, 1)
+theme_override_font_sizes/font_size = 50
+text = "AUCHON Der Supermarkt"
+
+[node name="Auchon2" type="ColorRect" parent="Auchon" unique_id=933593376]
+layout_mode = 0
+offset_left = 66.0
+offset_right = 742.0
+offset_bottom = 326.0
+color = Color(0.76862746, 0.21568628, 0.21568628, 1)
+
+[node name="Auchon3" type="ColorRect" parent="Auchon" unique_id=2020100093]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 31.0
+offset_right = 725.0
+offset_bottom = 314.0
+color = Color(0.74, 0.47989, 0.4662, 1)
+
+[node name="Auchon5" type="ColorRect" parent="Auchon" unique_id=2025266537]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 15.0
+offset_right = 725.0
+offset_bottom = 31.0
+color = Color(0.34901962, 0.10980392, 0.09803922, 1)
+
+[node name="Auchon6" type="ColorRect" parent="Auchon" unique_id=1867143145]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 15.0
+offset_right = 25.0
+offset_bottom = 407.0
+color = Color(0.34901962, 0.10980392, 0.09803922, 1)
+
+[node name="Auchon4" type="ColorRect" parent="Auchon" unique_id=1106680437]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 31.0
+offset_right = 524.0
+offset_bottom = 413.0
+color = Color(0.74, 0.47989, 0.4662, 1)
+
+[node name="Parking" type="ColorRect" parent="Auchon" unique_id=2131530336]
+layout_mode = 0
+offset_left = 724.0
+offset_top = 340.0
+offset_right = 762.0
+offset_bottom = 402.0
+rotation = 1.5707964
+
+[node name="black" type="ColorRect" parent="Auchon/Parking" unique_id=2133071994]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking2" type="ColorRect" parent="Auchon" unique_id=233033415]
+layout_mode = 0
+offset_left = 724.0
+offset_top = 375.0
+offset_right = 762.0
+offset_bottom = 437.0
+rotation = 1.5707964
+
+[node name="black" type="ColorRect" parent="Auchon/Parking2" unique_id=1821662092]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking3" type="ColorRect" parent="Auchon" unique_id=1994376020]
+layout_mode = 0
+offset_left = 603.0
+offset_top = 378.0
+offset_right = 641.0
+offset_bottom = 440.0
+rotation = -1.5707964
+
+[node name="black" type="ColorRect" parent="Auchon/Parking3" unique_id=920416780]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking4" type="ColorRect" parent="Auchon" unique_id=1897627361]
+layout_mode = 0
+offset_left = 603.0
+offset_top = 413.0
+offset_right = 641.0
+offset_bottom = 475.0
+rotation = -1.5707964
+
+[node name="black" type="ColorRect" parent="Auchon/Parking4" unique_id=874128927]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking5" type="ColorRect" parent="Auchon" unique_id=1622535790]
+layout_mode = 0
+offset_left = 133.0
+offset_top = -147.99994
+offset_right = 171.0
+offset_bottom = -85.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking5" unique_id=1238743611]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking6" type="ColorRect" parent="Auchon" unique_id=971961388]
+layout_mode = 0
+offset_left = 168.0
+offset_top = -147.99994
+offset_right = 206.0
+offset_bottom = -85.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-35.99997, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking6" unique_id=912754693]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking7" type="ColorRect" parent="Auchon" unique_id=365562601]
+layout_mode = 0
+offset_left = 93.00008
+offset_top = -268.99997
+offset_right = 131.00008
+offset_bottom = -206.99997
+rotation = -1.5707964
+pivot_offset = Vector2(38.99997, 121)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking7" unique_id=1425498007]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking8" type="ColorRect" parent="Auchon" unique_id=1209670732]
+layout_mode = 0
+offset_left = 58.000046
+offset_top = -269.0
+offset_right = 96.000046
+offset_bottom = -207.0
+rotation = -1.5707964
+pivot_offset = Vector2(74, 121.00003)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking8" unique_id=1995573124]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking9" type="ColorRect" parent="Auchon" unique_id=561124362]
+layout_mode = 0
+offset_left = 133.0
+offset_top = -217.99994
+offset_right = 171.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking9" unique_id=1082635703]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking10" type="ColorRect" parent="Auchon" unique_id=1779326707]
+layout_mode = 0
+offset_left = 168.0
+offset_top = -217.99994
+offset_right = 206.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-35.99997, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking10" unique_id=1753535605]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking11" type="ColorRect" parent="Auchon" unique_id=2090085559]
+layout_mode = 0
+offset_left = 93.00008
+offset_top = -338.99997
+offset_right = 131.00008
+offset_bottom = -276.99997
+rotation = -1.5707964
+pivot_offset = Vector2(38.99997, 121)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking11" unique_id=1091913671]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking12" type="ColorRect" parent="Auchon" unique_id=1378306420]
+layout_mode = 0
+offset_left = 58.000046
+offset_top = -339.0
+offset_right = 96.000046
+offset_bottom = -277.0
+rotation = -1.5707964
+pivot_offset = Vector2(74, 121.00003)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking12" unique_id=1345830528]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking13" type="ColorRect" parent="Auchon" unique_id=723421636]
+layout_mode = 0
+offset_left = 133.0
+offset_top = -217.99994
+offset_right = 171.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking13" unique_id=819308834]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking14" type="ColorRect" parent="Auchon" unique_id=1222950983]
+layout_mode = 0
+offset_left = 168.0
+offset_top = -217.99994
+offset_right = 206.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-35.99997, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking14" unique_id=271381596]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking15" type="ColorRect" parent="Auchon" unique_id=2016335400]
+layout_mode = 0
+offset_left = 93.00008
+offset_top = -338.99997
+offset_right = 131.00008
+offset_bottom = -276.99997
+rotation = -1.5707964
+pivot_offset = Vector2(38.99997, 121)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking15" unique_id=789035277]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking16" type="ColorRect" parent="Auchon" unique_id=159347461]
+layout_mode = 0
+offset_left = 58.000046
+offset_top = -339.0
+offset_right = 96.000046
+offset_bottom = -277.0
+rotation = -1.5707964
+pivot_offset = Vector2(74, 121.00003)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking16" unique_id=2051205857]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking17" type="ColorRect" parent="Auchon" unique_id=521979621]
+layout_mode = 0
+offset_left = 333.0
+offset_top = -147.99994
+offset_right = 371.0
+offset_bottom = -85.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking17" unique_id=515854624]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking18" type="ColorRect" parent="Auchon" unique_id=545364782]
+layout_mode = 0
+offset_left = 368.0
+offset_top = -147.99994
+offset_right = 406.0
+offset_bottom = -85.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-35.99997, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking18" unique_id=2134287237]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking19" type="ColorRect" parent="Auchon" unique_id=921604228]
+layout_mode = 0
+offset_left = 293.00006
+offset_top = -268.99997
+offset_right = 331.00006
+offset_bottom = -206.99997
+rotation = -1.5707964
+pivot_offset = Vector2(38.99997, 121)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking19" unique_id=1404951515]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking20" type="ColorRect" parent="Auchon" unique_id=887023805]
+layout_mode = 0
+offset_left = 258.00006
+offset_top = -269.0
+offset_right = 296.00006
+offset_bottom = -207.0
+rotation = -1.5707964
+pivot_offset = Vector2(74, 121.00003)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking20" unique_id=432883606]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking21" type="ColorRect" parent="Auchon" unique_id=1909430546]
+layout_mode = 0
+offset_left = 333.0
+offset_top = -217.99994
+offset_right = 371.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking21" unique_id=1384379506]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking22" type="ColorRect" parent="Auchon" unique_id=257140357]
+layout_mode = 0
+offset_left = 368.0
+offset_top = -217.99994
+offset_right = 406.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-35.99997, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking22" unique_id=615145018]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking23" type="ColorRect" parent="Auchon" unique_id=615275762]
+layout_mode = 0
+offset_left = 293.00006
+offset_top = -338.99997
+offset_right = 331.00006
+offset_bottom = -276.99997
+rotation = -1.5707964
+pivot_offset = Vector2(38.99997, 121)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking23" unique_id=1175471294]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking24" type="ColorRect" parent="Auchon" unique_id=468748592]
+layout_mode = 0
+offset_left = 258.00006
+offset_top = -339.0
+offset_right = 296.00006
+offset_bottom = -277.0
+rotation = -1.5707964
+pivot_offset = Vector2(74, 121.00003)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking24" unique_id=1668885084]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking25" type="ColorRect" parent="Auchon" unique_id=170365083]
+layout_mode = 0
+offset_left = 333.0
+offset_top = -217.99994
+offset_right = 371.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking25" unique_id=313986088]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking26" type="ColorRect" parent="Auchon" unique_id=1412663998]
+layout_mode = 0
+offset_left = 368.0
+offset_top = -217.99994
+offset_right = 406.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-35.99997, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking26" unique_id=1620580124]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking27" type="ColorRect" parent="Auchon" unique_id=1056063450]
+layout_mode = 0
+offset_left = 293.00006
+offset_top = -338.99997
+offset_right = 331.00006
+offset_bottom = -276.99997
+rotation = -1.5707964
+pivot_offset = Vector2(38.99997, 121)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking27" unique_id=87951734]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking28" type="ColorRect" parent="Auchon" unique_id=853382772]
+layout_mode = 0
+offset_left = 258.00006
+offset_top = -339.0
+offset_right = 296.00006
+offset_bottom = -277.0
+rotation = -1.5707964
+pivot_offset = Vector2(74, 121.00003)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking28" unique_id=1328508610]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking29" type="ColorRect" parent="Auchon" unique_id=1188286095]
+layout_mode = 0
+offset_left = 533.0
+offset_top = -147.99994
+offset_right = 571.0
+offset_bottom = -85.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking29" unique_id=582602890]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking30" type="ColorRect" parent="Auchon" unique_id=573262733]
+layout_mode = 0
+offset_left = 568.0
+offset_top = -147.99994
+offset_right = 606.0
+offset_bottom = -85.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-35.99997, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking30" unique_id=1172519679]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking31" type="ColorRect" parent="Auchon" unique_id=2003926296]
+layout_mode = 0
+offset_left = 493.00003
+offset_top = -268.99997
+offset_right = 531.0
+offset_bottom = -206.99997
+rotation = -1.5707964
+pivot_offset = Vector2(38.99997, 121)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking31" unique_id=1584906949]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking32" type="ColorRect" parent="Auchon" unique_id=1208554783]
+layout_mode = 0
+offset_left = 458.00003
+offset_top = -269.0
+offset_right = 496.00003
+offset_bottom = -207.0
+rotation = -1.5707964
+pivot_offset = Vector2(74, 121.00003)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking32" unique_id=859940947]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking33" type="ColorRect" parent="Auchon" unique_id=333834229]
+layout_mode = 0
+offset_left = 533.0
+offset_top = -217.99994
+offset_right = 571.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking33" unique_id=1102053186]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking34" type="ColorRect" parent="Auchon" unique_id=2017648642]
+layout_mode = 0
+offset_left = 568.0
+offset_top = -217.99994
+offset_right = 606.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-35.99997, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking34" unique_id=331502421]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking35" type="ColorRect" parent="Auchon" unique_id=204172885]
+layout_mode = 0
+offset_left = 493.00003
+offset_top = -338.99997
+offset_right = 531.0
+offset_bottom = -276.99997
+rotation = -1.5707964
+pivot_offset = Vector2(38.99997, 121)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking35" unique_id=624063457]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking36" type="ColorRect" parent="Auchon" unique_id=289072911]
+layout_mode = 0
+offset_left = 458.00003
+offset_top = -339.0
+offset_right = 496.00003
+offset_bottom = -277.0
+rotation = -1.5707964
+pivot_offset = Vector2(74, 121.00003)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking36" unique_id=1357330107]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking37" type="ColorRect" parent="Auchon" unique_id=1493744398]
+layout_mode = 0
+offset_left = 533.0
+offset_top = -217.99994
+offset_right = 571.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking37" unique_id=736964164]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking38" type="ColorRect" parent="Auchon" unique_id=1041974071]
+layout_mode = 0
+offset_left = 568.0
+offset_top = -217.99994
+offset_right = 606.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-35.99997, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking38" unique_id=790934711]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking39" type="ColorRect" parent="Auchon" unique_id=906019340]
+layout_mode = 0
+offset_left = 493.00003
+offset_top = -338.99997
+offset_right = 531.0
+offset_bottom = -276.99997
+rotation = -1.5707964
+pivot_offset = Vector2(38.99997, 121)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking39" unique_id=494475003]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking40" type="ColorRect" parent="Auchon" unique_id=1009585693]
+layout_mode = 0
+offset_left = 458.00003
+offset_top = -339.0
+offset_right = 496.00003
+offset_bottom = -277.0
+rotation = -1.5707964
+pivot_offset = Vector2(74, 121.00003)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking40" unique_id=1653022496]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking41" type="ColorRect" parent="Auchon" unique_id=1545389782]
+layout_mode = 0
+offset_left = 733.0
+offset_top = -147.99994
+offset_right = 771.0
+offset_bottom = -85.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking41" unique_id=1810848397]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking42" type="ColorRect" parent="Auchon" unique_id=1826960385]
+layout_mode = 0
+offset_left = 768.0
+offset_top = -147.99994
+offset_right = 806.0
+offset_bottom = -85.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-35.99997, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking42" unique_id=202204929]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking43" type="ColorRect" parent="Auchon" unique_id=894708019]
+layout_mode = 0
+offset_left = 693.0
+offset_top = -268.99997
+offset_right = 731.0
+offset_bottom = -206.99997
+rotation = -1.5707964
+pivot_offset = Vector2(38.99997, 121)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking43" unique_id=1222842130]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking44" type="ColorRect" parent="Auchon" unique_id=1828743294]
+layout_mode = 0
+offset_left = 658.0
+offset_top = -269.0
+offset_right = 696.0
+offset_bottom = -207.0
+rotation = -1.5707964
+pivot_offset = Vector2(74, 121.00003)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking44" unique_id=96908047]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking45" type="ColorRect" parent="Auchon" unique_id=617295730]
+layout_mode = 0
+offset_left = 733.0
+offset_top = -217.99994
+offset_right = 771.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking45" unique_id=558292086]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking46" type="ColorRect" parent="Auchon" unique_id=1107505537]
+layout_mode = 0
+offset_left = 768.0
+offset_top = -217.99994
+offset_right = 806.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-35.99997, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking46" unique_id=2015155227]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking47" type="ColorRect" parent="Auchon" unique_id=1558596323]
+layout_mode = 0
+offset_left = 693.0
+offset_top = -338.99997
+offset_right = 731.0
+offset_bottom = -276.99997
+rotation = -1.5707964
+pivot_offset = Vector2(38.99997, 121)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking47" unique_id=1095864707]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking48" type="ColorRect" parent="Auchon" unique_id=2042725862]
+layout_mode = 0
+offset_left = 658.0
+offset_top = -339.0
+offset_right = 696.0
+offset_bottom = -277.0
+rotation = -1.5707964
+pivot_offset = Vector2(74, 121.00003)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking48" unique_id=1501406297]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking49" type="ColorRect" parent="Auchon" unique_id=1797572054]
+layout_mode = 0
+offset_left = 733.0
+offset_top = -217.99994
+offset_right = 771.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-0.9999695, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking49" unique_id=316372691]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking50" type="ColorRect" parent="Auchon" unique_id=1993235057]
+layout_mode = 0
+offset_left = 768.0
+offset_top = -217.99994
+offset_right = 806.0
+offset_bottom = -155.99994
+rotation = 1.5707964
+pivot_offset = Vector2(-35.99997, -3.0517578e-05)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking50" unique_id=1398860509]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking51" type="ColorRect" parent="Auchon" unique_id=1391610622]
+layout_mode = 0
+offset_left = 693.0
+offset_top = -338.99997
+offset_right = 731.0
+offset_bottom = -276.99997
+rotation = -1.5707964
+pivot_offset = Vector2(38.99997, 121)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking51" unique_id=855670321]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Parking52" type="ColorRect" parent="Auchon" unique_id=752241254]
+layout_mode = 0
+offset_left = 658.0
+offset_top = -339.0
+offset_right = 696.0
+offset_bottom = -277.0
+rotation = -1.5707964
+pivot_offset = Vector2(74, 121.00003)
+
+[node name="black" type="ColorRect" parent="Auchon/Parking52" unique_id=1964417118]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 35.0
+offset_bottom = 59.0
+color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=354378286]
+position = Vector2(-85, 1009)
+zoom = Vector2(0.34, 0.34)
+
+[editable path="Bg/River7"]
+[editable path="Bg/River10"]
+[editable path="Bg/River11"]
+[editable path="Bg/River12"]

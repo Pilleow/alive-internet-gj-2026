@@ -32,7 +32,7 @@ var min_car_hp := 0
 
 
 
-@export var time_to_10_percent: float = 500.0
+@export var time_to_10_percent: float = 375.0
 
 func _ready():
 	Game.shader.set_fisheye(true)

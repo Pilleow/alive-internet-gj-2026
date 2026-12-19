@@ -131,7 +131,7 @@ offset_top = -11.0
 offset_right = 35.0
 offset_bottom = 23.0
 rotation = 1.5707964
-color = Color(0.89, 0.23139998, 0.23139998, 1)
+color = Color(0.76862746, 0.21568628, 0.21568628, 1)
 
 [node name="KolorFront" type="ColorRect" parent="KolorBagaznik" unique_id=41080116]
 layout_mode = 0
@@ -141,6 +141,7 @@ offset_right = 19.0
 color = Color(0.78849995, 0.79472494, 0.83, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=497754533]
+zoom = Vector2(1.3, 1.3)
 position_smoothing_enabled = true
 position_smoothing_speed = 11.0
 

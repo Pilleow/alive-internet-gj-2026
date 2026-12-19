@@ -11,7 +11,7 @@ const CAMERA_PARENT_GROUP := "camerasGroup"
 const MAP_PERIOD_SECONDS: int = 20 * 60  # 20 minut
 
 @export_group("Delivery areas")
-@export var delivery_count: int = 8
+@export var delivery_count: int = 6
 @export var delivery_min_distance: float = 500.0
 
 @export_group("Police cameras")
@@ -33,6 +33,10 @@ func _process(_delta: float) -> void:
 	# Gdy zacznie się nowy przedział, wygeneruj nową mapę
 	if _get_current_map_index() != map_index:
 		generate()
+
+
+func get_seed(name):
+	return hash(name + "_%d" % map_index)
 
 
 func generate() -> void:
