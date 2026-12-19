@@ -17,9 +17,13 @@
 [ext_resource type="Script" uid="uid://h7rd422enqhg" path="res://objects/player/car_hp.gd" id="10_ldgbs"]
 [ext_resource type="Script" uid="uid://cng50tb8aax2v" path="res://objects/player/screen_blur.gd" id="13_53a3t"]
 [ext_resource type="PackedScene" uid="uid://b55rh771m722a" path="res://objects/tablet/tablet.tscn" id="15_ldgbs"]
+[ext_resource type="Texture2D" uid="uid://dhhqatbvbokhh" path="res://assets/sprites/player/car.png" id="18_ynkls"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hbit0"]
-size = Vector2(20, 42)
+size = Vector2(24.000002, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ynkls"]
+size = Vector2(16.000004, 8)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_unaht"]
 bg_color = Color(0.16, 0.11111999, 0.08479999, 1)
@@ -122,23 +126,14 @@ load_cutoff = 1000.0
 clatter = 0.5
 
 [node name="Collider" type="CollisionShape2D" parent="." unique_id=1755089708]
+position = Vector2(-4.0000005, 3.5762787e-07)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_hbit0")
 
-[node name="KolorBagaznik" type="ColorRect" parent="." unique_id=532144755]
-offset_left = 13.0
-offset_top = -11.0
-offset_right = 35.0
-offset_bottom = 23.0
+[node name="Collider2" type="CollisionShape2D" parent="." unique_id=377992462]
+position = Vector2(18, 1.3192785e-06)
 rotation = 1.5707964
-color = Color(0.76862746, 0.21568628, 0.21568628, 1)
-
-[node name="KolorFront" type="ColorRect" parent="KolorBagaznik" unique_id=41080116]
-layout_mode = 0
-offset_left = 3.0
-offset_top = -8.0
-offset_right = 19.0
-color = Color(0.78849995, 0.79472494, 0.83, 1)
+shape = SubResource("RectangleShape2D_ynkls")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=497754533]
 zoom = Vector2(1.3, 1.3)
@@ -336,3 +331,7 @@ offset_top = -1124.0
 offset_right = 1815.0
 offset_bottom = 1164.0
 color = Color(0.054129787, 0.054730445, 0.058122665, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1816179499]
+scale = Vector2(4, 4)
+texture = ExtResource("18_ynkls")
