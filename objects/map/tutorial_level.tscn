@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://0jwltgwlmbt0"]
+
+[ext_resource type="Texture2D" uid="uid://cneh34n70c8e3" path="res://assets/sprites/map/road.png" id="1_2n8ly"]
+
+[node name="TutorialLevel" type="Node2D" unique_id=790467396]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1675150515]
+offset_right = 52800.0
+offset_bottom = 5146.0
+color = Color(0.20392157, 0.38039216, 0.21960784, 1)
+
+[node name="Road32" type="Sprite2D" parent="." unique_id=1870701184]
+position = Vector2(560, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road33" type="Sprite2D" parent="." unique_id=1672082928]
+position = Vector2(800, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road34" type="Sprite2D" parent="." unique_id=1112514935]
+position = Vector2(1039, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road35" type="Sprite2D" parent="." unique_id=1902302382]
+position = Vector2(1279, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road36" type="Sprite2D" parent="." unique_id=1636265240]
+position = Vector2(1518, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road37" type="Sprite2D" parent="." unique_id=154796624]
+position = Vector2(1758, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road38" type="Sprite2D" parent="." unique_id=2067929057]
+position = Vector2(1997, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road39" type="Sprite2D" parent="." unique_id=1451842391]
+position = Vector2(2237, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road40" type="Sprite2D" parent="." unique_id=360998526]
+position = Vector2(2476, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road41" type="Sprite2D" parent="." unique_id=183173051]
+position = Vector2(2716, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road42" type="Sprite2D" parent="." unique_id=1110169125]
+position = Vector2(2955, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road43" type="Sprite2D" parent="." unique_id=2086103336]
+position = Vector2(3195, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road44" type="Sprite2D" parent="." unique_id=1342997028]
+position = Vector2(3434, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road45" type="Sprite2D" parent="." unique_id=2058848321]
+position = Vector2(3674, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road46" type="Sprite2D" parent="." unique_id=1673696993]
+position = Vector2(3913, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road47" type="Sprite2D" parent="." unique_id=1590948258]
+position = Vector2(4153, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road48" type="Sprite2D" parent="." unique_id=607448340]
+position = Vector2(4393, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road49" type="Sprite2D" parent="." unique_id=862172148]
+position = Vector2(4633, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road50" type="Sprite2D" parent="." unique_id=223913500]
+position = Vector2(4872, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road51" type="Sprite2D" parent="." unique_id=1152246676]
+position = Vector2(5112, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road52" type="Sprite2D" parent="." unique_id=1638054421]
+position = Vector2(5351, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road53" type="Sprite2D" parent="." unique_id=44402068]
+position = Vector2(5591, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road54" type="Sprite2D" parent="." unique_id=1433317343]
+position = Vector2(5830, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road55" type="Sprite2D" parent="." unique_id=1283729600]
+position = Vector2(6070, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road56" type="Sprite2D" parent="." unique_id=1520940490]
+position = Vector2(6309, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road57" type="Sprite2D" parent="." unique_id=833227157]
+position = Vector2(6549, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road58" type="Sprite2D" parent="." unique_id=298582099]
+position = Vector2(6788, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road59" type="Sprite2D" parent="." unique_id=103718907]
+position = Vector2(7028, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road60" type="Sprite2D" parent="." unique_id=1091318541]
+position = Vector2(7267, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road61" type="Sprite2D" parent="." unique_id=1873724205]
+position = Vector2(7507, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road62" type="Sprite2D" parent="." unique_id=877613217]
+position = Vector2(7746, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
+[node name="Road63" type="Sprite2D" parent="." unique_id=1075985251]
+position = Vector2(7986, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
