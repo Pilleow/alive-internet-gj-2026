@@ -54,8 +54,7 @@ func refresh() -> void:
 
 	status_label.hide()
 
-	var header := _make_row("#", "Player", "Score", Color.TRANSPARENT)
-	header.modulate.a = 0.6
+	var header := _make_row("#", "Player", "Score", Color.TRANSPARENT, null, false, 16)
 	rows.add_child(header)
 	rows.add_child(HSeparator.new())
 
@@ -80,7 +79,7 @@ func refresh() -> void:
 
 
 func _make_row(rank_text: String, name_text: String, value_text: String,
-		bg_color: Color, rank_color = null, is_me := false) -> PanelContainer:
+		bg_color: Color, rank_color = null, is_me := false, fsize:=24) -> PanelContainer:
 	var panel := PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = bg_color
@@ -89,18 +88,19 @@ func _make_row(rank_text: String, name_text: String, value_text: String,
 	style.content_margin_right = 8
 	style.content_margin_top = 4
 	style.content_margin_bottom = 4
+	
 	panel.add_theme_stylebox_override("panel", style)
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	panel.add_child(row)
 
-	var rank_label := _make_label(rank_text, RANK_WIDTH, HORIZONTAL_ALIGNMENT_LEFT)
+	var rank_label := _make_label(rank_text, RANK_WIDTH, HORIZONTAL_ALIGNMENT_LEFT, fsize)
 	if rank_color is Color:
 		rank_label.add_theme_color_override("font_color", rank_color)
 	row.add_child(rank_label)
 
-	var name_label := _make_label(name_text, 0, HORIZONTAL_ALIGNMENT_LEFT)
+	var name_label := _make_label(name_text, 0, HORIZONTAL_ALIGNMENT_LEFT, fsize)
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	row.add_child(name_label)
@@ -115,13 +115,14 @@ func _make_row(rank_text: String, name_text: String, value_text: String,
 		you_label.resized.connect(func(): you_label.pivot_offset = you_label.size / 2)
 		row.add_child(you_label)
 
-	row.add_child(_make_label(value_text, SCORE_WIDTH, HORIZONTAL_ALIGNMENT_RIGHT))
+	row.add_child(_make_label(value_text, SCORE_WIDTH, HORIZONTAL_ALIGNMENT_RIGHT, fsize))
 	return panel
 
 
-func _make_label(text: String, min_width: int, align: HorizontalAlignment) -> Label:
+func _make_label(text: String, min_width: int, align: HorizontalAlignment, fsize:=24) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.horizontal_alignment = align
 	label.custom_minimum_size.x = min_width
+	label.add_theme_font_size_override("font_size", fsize)
 	return label

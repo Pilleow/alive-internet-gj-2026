@@ -28,4 +28,3 @@ func calc_nearest_area():
 		if ds < dsmin:
 			dsmin = ds
 			nearest_area = a as Node2D
-	print(nearest_area, sqrt(dsmin))

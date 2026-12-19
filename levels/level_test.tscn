@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cyk3xgpwwppf6"]
+[gd_scene format=3 uid="uid://b0i0ljvsm37ho"]
 
 [ext_resource type="Script" uid="uid://db1h7tdgfaxj" path="res://levels/level.gd" id="1_y0s4v"]
 [ext_resource type="AudioStream" uid="uid://cmg6yydh7paka" path="res://assets/music/main_theme_auchan.wav" id="2_sop0g"]
@@ -184,8 +184,13 @@ scale = Vector2(5, 5)
 
 [node name="DeliveryAreas" type="Node" parent="." unique_id=626342133]
 
-[node name="DeliveryArea" parent="DeliveryAreas" unique_id=1135164103 groups=["deliveryArea"] instance=ExtResource("3_sop0g")]
-position = Vector2(741, 1243)
+[node name="DeliveryArea" parent="DeliveryAreas" unique_id=1135164103 instance=ExtResource("3_sop0g")]
+position = Vector2(515, 1245)
+active = true
+
+[node name="DeliveryArea2" parent="DeliveryAreas" unique_id=256333372 instance=ExtResource("3_sop0g")]
+position = Vector2(924, 1245)
+active = true
 
 [node name="PoliceCameras" type="Node" parent="." unique_id=1778636885]
 

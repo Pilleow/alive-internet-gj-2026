@@ -25,6 +25,24 @@ size = Vector2(24.000002, 36)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ynkls"]
 size = Vector2(16.000004, 8)
 
+[sub_resource type="GDScript" id="GDScript_ynkls"]
+script/source = "extends Camera2D
+
+
+@export var zero_move_z := 1.5
+@export var zoom_mod := 0.001
+@export var zoom_min := 0.7
+@export var zoom_smooth := 25.0
+@onready var car: Car = get_tree().get_first_node_in_group(\"player\")
+
+func _physics_process(delta: float) -> void:
+	var dv = car.velocity.length()
+	var z = clamp(zero_move_z - dv * zoom_mod, zoom_min, zero_move_z)
+	var dz = abs(zoom.x - z)
+	zoom.x = move_toward(zoom.x, z, dz/zoom_smooth)
+	zoom.y = move_toward(zoom.y, z, dz/zoom_smooth)
+"
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_unaht"]
 bg_color = Color(0.16, 0.11111999, 0.08479999, 1)
 
@@ -109,6 +127,9 @@ shader_parameter/edge_darkness = 0.6
 
 [node name="Car" type="CharacterBody2D" unique_id=187657220 groups=["player"]]
 script = ExtResource("1_8f6sk")
+engine_power = 300.0
+brake_power = 700.0
+max_steer_angle = 32.0
 grip = 8.0
 
 [node name="CarInput" type="Node" parent="." unique_id=195117862]
@@ -136,9 +157,10 @@ rotation = 1.5707964
 shape = SubResource("RectangleShape2D_ynkls")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=497754533]
-zoom = Vector2(1.3, 1.3)
+zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 11.0
+script = SubResource("GDScript_ynkls")
 
 [node name="Score" type="CanvasLayer" parent="." unique_id=1870244829]
 layer = 8
@@ -157,10 +179,16 @@ script = ExtResource("5_rgtcc")
 layer = 8
 
 [node name="Score" type="Label" parent="BoxesDelivered" unique_id=58903960]
-offset_left = 42.0
-offset_top = 78.0
-offset_right = 194.0
-offset_bottom = 177.0
+modulate = Color(0.99, 1, 0.99, 1)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1880.0
+offset_top = 79.0
+offset_right = -1728.0
+offset_bottom = 178.0
+grow_horizontal = 0
+pivot_offset = Vector2(152, 22)
 theme_override_font_sizes/font_size = 72
 text = "3/14"
 horizontal_alignment = 2
@@ -231,6 +259,21 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 20
 text = "ATTENTION SPAN"
+
+[node name="cue" type="Label" parent="AttentionSpan" unique_id=1154120235]
+offset_top = 165.0
+offset_right = 1920.0
+offset_bottom = 253.0
+theme_override_colors/font_color = Color(1, 0.5254902, 0.27058825, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.5254902, 0.27058825, 0.12156863)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 16
+theme_override_constants/shadow_outline_size = 32
+theme_override_font_sizes/font_size = 64
+text = "[E] OPEN PHONE"
+horizontal_alignment = 1
 
 [node name="Car_HP" type="CanvasLayer" parent="." unique_id=771370269]
 layer = 8
@@ -316,7 +359,6 @@ grow_vertical = 2
 
 [node name="Phone" parent="." unique_id=179658203 node_paths=PackedStringArray("tablet") instance=ExtResource("7_1snei")]
 layer = 10
-visible = false
 tablet = NodePath("../Tablet")
 
 [node name="Tablet" parent="." unique_id=1108536210 node_paths=PackedStringArray("phone") instance=ExtResource("15_ldgbs")]

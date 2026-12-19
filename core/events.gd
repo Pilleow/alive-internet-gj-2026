@@ -27,6 +27,12 @@ signal camera_sees_player
 signal delivery_completed
 
 @warning_ignore("unused_signal")
+signal phone_show
+
+@warning_ignore("unused_signal")
+signal phone_hide
+
+@warning_ignore("unused_signal")
 signal car_damaged(amount: float)
 
 @warning_ignore("unused_signal")
