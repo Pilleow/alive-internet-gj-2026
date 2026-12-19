@@ -57,7 +57,7 @@ func _physics_process(delta: float) -> void:
 			if speed > base_speed:
 				speed = base_speed
 	if collision() and not runover:
-		Events.car_damaged.emit(randi_range(5,10))
+		Events.car_damaged.emit(randi_range(3,6))
 		$AudioStreamPlayer2D.play()
 		hair2.visible = true
 		body2.visible = true

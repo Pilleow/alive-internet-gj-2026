@@ -41,7 +41,6 @@ func start_game() -> void:
 	RunState.reset()
 	if first_play:
 		first_play = false
-		print("yes")
 		change_scene(input_tutorial_scene)
 	else:
 		if levels.is_empty():

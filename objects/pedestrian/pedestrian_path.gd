@@ -7,7 +7,6 @@ func _ready() -> void:
 
 	var n = curve.get_baked_length()/ frequency
 	for i in range(n):
-		print(i)
 		var p := ped.instantiate() as PathFollow2D
 		add_child(p)
 		p.progress_ratio = (float(i) + randf()) / n

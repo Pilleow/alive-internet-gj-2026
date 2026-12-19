@@ -13,7 +13,10 @@ func _ready() -> void:
 
 func init() -> void:
 	level = get_tree().current_scene as Level
-	text = "0/" + str(level.total_deliveryAreas)
+	if level:
+		text = "0/" + str(level.total_deliveryAreas)
+	else:
+		get_tree().create_timer(0.1).timeout.connect(init)
 
 func _physics_process(delta: float) -> void:
 	if not is_equal_approx(fsize, dest_fsize):

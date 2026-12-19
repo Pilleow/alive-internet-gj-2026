@@ -59,7 +59,6 @@ func _on_un_changed(new_un: String):
 	if new_un.length() > 5:
 		Score._save_username(new_un)
 		Score.username = new_un
-		print(new_un)
 
 
 func _on_volume_changed(value: float, bus: StringName) -> void:

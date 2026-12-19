@@ -127,6 +127,9 @@ shader_parameter/edge_darkness = 0.6
 
 [node name="Car" type="CharacterBody2D" unique_id=187657220 groups=["player"]]
 script = ExtResource("1_8f6sk")
+engine_power = 300.0
+brake_power = 700.0
+max_steer_angle = 32.0
 grip = 8.0
 
 [node name="CarInput" type="Node" parent="." unique_id=195117862]
@@ -257,6 +260,21 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 20
 text = "ATTENTION SPAN"
 
+[node name="cue" type="Label" parent="AttentionSpan" unique_id=1154120235]
+offset_top = 165.0
+offset_right = 1920.0
+offset_bottom = 253.0
+theme_override_colors/font_color = Color(1, 0.5254902, 0.27058825, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.5254902, 0.27058825, 0.12156863)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 16
+theme_override_constants/shadow_outline_size = 32
+theme_override_font_sizes/font_size = 64
+text = "[E] OPEN PHONE"
+horizontal_alignment = 1
+
 [node name="Car_HP" type="CanvasLayer" parent="." unique_id=771370269]
 layer = 8
 script = ExtResource("10_ldgbs")
@@ -341,7 +359,6 @@ grow_vertical = 2
 
 [node name="Phone" parent="." unique_id=179658203 node_paths=PackedStringArray("tablet") instance=ExtResource("7_1snei")]
 layer = 10
-visible = false
 tablet = NodePath("../Tablet")
 
 [node name="Tablet" parent="." unique_id=1108536210 node_paths=PackedStringArray("phone") instance=ExtResource("15_ldgbs")]

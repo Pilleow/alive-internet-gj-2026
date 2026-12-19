@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dawfk48n7sng5"]
 
 [ext_resource type="Script" uid="uid://bx3f44f1nek21" path="res://objects/staticPrefabs/delivery_area.gd" id="1_pa1vm"]
+[ext_resource type="PackedScene" uid="uid://bb8d7vlb855ye" path="res://objects/pedestrian/pedestrian.tscn" id="2_5pcp7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5pcp7"]
 size = Vector2(148, 90)
@@ -20,27 +21,57 @@ shape = SubResource("RectangleShape2D_5pcp7")
 [node name="Timer" type="Timer" parent="." unique_id=188971977]
 one_shot = true
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=213838791]
+[node name="Zone" type="ColorRect" parent="." unique_id=213838791]
 offset_left = -74.0
 offset_top = -45.0
 offset_right = 74.0
 offset_bottom = 45.0
 color = Color(0.54509807, 0.8509804, 0.3647059, 0.33333334)
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=600464697]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=593588080]
+position = Vector2(-28, 33)
+volume_db = 6.0
+attenuation = 6.498015
+
+[node name="Pedestrian" parent="." unique_id=2004635094 instance=ExtResource("2_5pcp7")]
+position = Vector2(-28, 33.000004)
+rotation = -1.0986633
+
+[node name="Box" type="ColorRect" parent="." unique_id=2110821744]
+offset_left = -24.0
+offset_top = 2.9999995
+offset_right = -4.0
+offset_bottom = 23.0
+rotation = 0.2835624
+color = Color(0.48, 0.37936, 0.3024, 1)
+
+[node name="Box2" type="ColorRect" parent="Box" unique_id=2130353866]
+layout_mode = 0
+offset_left = 8.155114
+offset_right = 11.844886
+offset_bottom = 20.0
+color = Color(0.71, 0.68657, 0.5822, 0.6901961)
+
+[node name="Box3" type="ColorRect" parent="Box" unique_id=487904351]
+layout_mode = 0
+offset_left = 19.958206
+offset_top = 7.7246246
+offset_right = 23.647978
+offset_bottom = 27.724625
+rotation = 1.5707964
+color = Color(0.71, 0.68657, 0.5822, 0.6901961)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=61774889]
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer" unique_id=600464697]
 custom_minimum_size = Vector2(110.68, 0)
-offset_left = -56.0
-offset_top = -74.0
-offset_right = 54.68
-offset_bottom = -53.0
+offset_left = 860.0
+offset_top = 467.0
+offset_right = 1060.0
+offset_bottom = 492.0
 theme_override_styles/background = SubResource("StyleBoxFlat_pa1vm")
 theme_override_styles/fill = SubResource("StyleBoxFlat_5pcp7")
 show_percentage = false
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=593588080]
-position = Vector2(0, 45)
-volume_db = 4.0
-attenuation = 6.498015
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

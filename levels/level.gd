@@ -54,7 +54,6 @@ func increment_total_delivered():
 	total_delivered += 1 
 	if total_delivered >= total_deliveryAreas:
 		final_score = calculate_score()
-		print("%f s| : %d" % [elapsed_time, final_score])
 		Game.go_to_next_level()
 
 func calculate_score() -> int:
