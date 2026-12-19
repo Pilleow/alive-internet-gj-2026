@@ -12,7 +12,7 @@ const REELS_DIR := "res://assets/reels/"
 @export var tablet: Tablet
 @export var phone_state := STATES.HIDDEN
 @export var scroll_speed := 0.5
-@export var attention_increase := 8.0
+@export var attention_increase := 3.0
 
 @onready var hand := $Hand
 @onready var frame := $Hand/Frame

@@ -7,7 +7,7 @@ extends CharacterBody2D
 ## Maksymalna prędkość spadania
 @export var max_fall_speed := 1500.0
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: Node2D = $Body
 @onready var floor_part = $FloorPart
 
 var gravity := 0.0
