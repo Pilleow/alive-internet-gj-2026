@@ -1,74 +1,69 @@
 extends CharacterBody2D
 
-@export var gravity = 5000;
+## Wysokość skoku w pikselach (100 = jeden blok)
+@export var jump_height := 150.0
+## Czas w powietrzu jednego skoku, w sekundach
+@export var jump_air_time := 0.7
+## Maksymalna prędkość spadania
+@export var max_fall_speed := 1500.0
 
-@onready var rect = $Sprite2D
-@onready var cpp2D = $CPUParticles2D
-@onready var sprite = $Sprite2D;
-@onready var dead_sound = $AudioStreamPlayer2D;
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var floor_part = $FloorPart
 
-var is_jumping = false;
-var is_falling = false;
+var gravity := 0.0
+var jump_velocity := 0.0
+var rotation_speed := 0.0
+var start_y := 0.0
 
-var jump_speed = 600;
-var jump_high = 120;
+# Poziom ustawia plr.dead = false przy resecie — wtedy gracz się odradza.
+var dead := false:
+	set(value):
+		var was_dead := dead
+		dead = value
+		if was_dead and not dead and is_node_ready():
+			_respawn()
 
-var jump_dy = 0;
-
-var rotation_speed = 8;
-
-var dead = false;
 
 func _ready() -> void:
-	jump_high = sprite.texture.get_height();
-	
-	
-func _player_death()->void:
-	#cpp2D.emitting = true;
-	dead = true;
-	sprite.visible = false;
-	cpp2D.restart()
-	dead_sound.play(1.0);
-	
-	print("plsdasdasdad")
-	
-	pass
-	
-	
+	var half_time := jump_air_time / 2.0
+	gravity = 2.0 * jump_height / (half_time * half_time)
+	jump_velocity = gravity * half_time
+	rotation_speed = PI / jump_air_time   # pół obrotu na jeden skok
+	start_y = position.y
+
+
 func _physics_process(delta: float) -> void:
-			
-	if is_jumping:
-		velocity.y = -jump_speed;
-		if position.y <= jump_dy:
-			print("max position.y: ", position.y);
-			is_jumping = false;
-		
+	if dead:
+		return
+
+	floor_part.emitting = is_on_floor()
+	if is_on_floor():
+		sprite.rotation = wrapf(snappedf(sprite.rotation, PI / 2.0), 0.0, TAU)
+		if Input.is_action_pressed("jump"):
+			velocity.y = -jump_velocity
 	else:
-		if Input.is_action_pressed("jump") and is_on_floor() and not dead:
-			is_jumping = true;
-			jump_dy = position.y-jump_high;
-		
-			print("jumped : - ", jump_dy);
-			print("position.y = ", position.y, "jump_high = ", jump_high);
-		if is_on_floor():
-			if fmod(rotation,(PI/2)) != 0:
-				rotation = snapped(rotation, PI/2)
-		
-		if is_on_wall():
-			dead = true; 
-			cpp2D.restart()
+		velocity.y = minf(velocity.y + gravity * delta, max_fall_speed)
+		sprite.rotation += rotation_speed * delta
 
-		velocity.y = jump_speed*1.3;
-		
-	if not is_on_floor():
-		rotation += rotation_speed*delta;
 	move_and_slide()
-	print(velocity.y) 
-		
 
-		
-		
+	# Uderzenie przodem w ścianę bloku = śmierć
+	for i in get_slide_collision_count():
+		if get_slide_collision(i).get_normal().x < -0.7:
+			_player_death()
+			return
 
-		
-		
-	
+
+func _player_death() -> void:
+	if dead:
+		return
+	dead = true
+	velocity = Vector2.ZERO
+	sprite.visible = false
+
+
+func _respawn() -> void:
+	position.y = start_y
+	velocity.y = 0.0
+	sprite.rotation = 0.0
+	sprite.visible = true

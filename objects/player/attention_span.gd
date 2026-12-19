@@ -13,7 +13,7 @@ func _ready():
 	target_value = AttentionSpan.value
 	pbar.value = move_toward(pbar.value, target_value, 0.5)
 	Events.phone_show.connect(_on_phone_show)
-	Events.phone_hide.connect(_on_phone_hide)
+	Events.phone_hide.connect(_on_hide)
 
 func _physics_process(delta: float):
 	AttentionSpan.substract(delta * decay)
@@ -26,8 +26,10 @@ func _physics_process(delta: float):
 
 func _on_phone_show():
 	cue.text = "[R] SCROLL REELS"
+	$cue/or.hide()
 	cue.position = Vector2(630, 278)
 
-func _on_phone_hide():
-	cue.text = "[E] OPEN PHONE"
+func _on_hide():
+	cue.text = "[E] PHONE         [Q] TABLET"
+	$cue/or.show()
 	cue.position = Vector2(0, 165)

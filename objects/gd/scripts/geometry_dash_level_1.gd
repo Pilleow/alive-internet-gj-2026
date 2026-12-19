@@ -1,66 +1,60 @@
 extends Node2D
 
-@export var map_speed = 400;
-@export var map_startpoint = -1400;
-@export var start_plr_posx = 150;
+signal level_completed
 
+@export var map_speed := 400.0
+@export var map_startpoint := 0.0
+## Ile sekund po śmierci poziom się resetuje
+@export var respawn_delay := 1.5
+## Po ilu sekundach bez śmierci poziom jest ukończony
+@export var level_duration := 15.0
 
-@onready var plr = $PlayerGds;
-@onready var timer = $Timer;
-@onready var timer_lvl = $level_length;
+@onready var plr = $PlayerGds
+@onready var timer: Timer = $Timer
+@onready var timer_lvl: Timer = $level_length
 
-var timer_started = false;
-var level_end = false;
+var plr_start_x := 0.0
+var level_end := false
+
 
 func _ready() -> void:
-	position.x = map_startpoint;
-	plr.position.x = start_plr_posx - map_startpoint;
+	plr_start_x = plr.position.x   # pozycja gracza ustawiona w scenie
+	timer.wait_time = respawn_delay
+	timer.one_shot = true
+	timer_lvl.wait_time = level_duration
+	timer_lvl.one_shot = true
+	_start_run()
 
-	plr.velocity.x = map_speed;
-	timer.wait_time = 1.5;	
-	timer_lvl.start();
-	
 
-func _set_time()->void:
-
-	plr.velocity.x = 0;
-	if not timer_started:
-		timer.start()
-		timer_started = true;
+func _start_run() -> void:
+	position.x = map_startpoint
+	plr.position.x = plr_start_x
+	plr.velocity.x = map_speed
+	plr.dead = false              # setter w graczu przywraca y, obrót i sprite
+	level_end = false
+	timer_lvl.start()
 
 
 func _physics_process(delta: float) -> void:
-	#reset the level when player is dead
-	
-	#if not level_end:
-	if not plr.dead:
-		position.x -= map_speed*delta;
-	else:
-		print("reset level")
-		_set_time()
-	print("map pos x", position.x)
-	#else:
-		#pass
-		##--------here send signal ----
-		#queue_free()
+	if level_end:
+		return
+
+	if plr.dead:
+		plr.velocity.x = 0.0
+		if timer.is_stopped():
+			timer_lvl.stop()
+			timer.start()
+		return
+
+	position.x -= map_speed * delta
 
 
-#reset level
+# reset po śmierci
 func _on_timer_timeout() -> void:
-	
-	position.x = map_startpoint;
-	plr.position.x = start_plr_posx - map_startpoint;
-	plr.velocity.x = map_speed;
-
-	plr.dead = false;
-	plr.sprite.visible = true;
-	timer_started = false;
-
-	
-	print("bigeger")
-	pass # Replace with function body.
+	_start_run()
 
 
 func _on_level_length_timeout() -> void:
-	level_end = true;
-	pass # Replace with function body.
+	level_end = true
+	plr.velocity.x = 0.0
+	level_completed.emit()

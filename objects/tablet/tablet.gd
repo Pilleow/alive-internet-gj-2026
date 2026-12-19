@@ -6,6 +6,8 @@ enum STATES {
 	SHOWN
 }
 
+const GD_LEVEL := preload("res://objects/gd/levels/geometry_dash_level1.tscn")
+
 @export var phone: Phone
 @export var tablet_state := STATES.HIDDEN
 @export var scroll_speed := 0.5
@@ -13,7 +15,9 @@ enum STATES {
 
 @onready var hand := $Hand
 @onready var frame := $Hand/Frame
+@onready var gd_viewport: SubViewport = $Hand/Frame/screenMask/SubViewport
 
+var gd_level: Node
 var rotation_on_hidden := 20.0
 var transition_time := 0.0
 
@@ -21,7 +25,20 @@ var transition_time := 0.0
 func _ready() -> void:
 	show()
 	Events.camera_sees_player.connect(check_penalty)
+	gd_level = gd_viewport.get_child(0)
+	_stop_level()
+	
+func _stop_level() -> void:
+	gd_viewport.process_mode = Node.PROCESS_MODE_DISABLED
 
+func _restart_level() -> void:
+	if is_instance_valid(gd_level):
+		gd_viewport.remove_child(gd_level)
+		gd_level.queue_free()
+	gd_level = GD_LEVEL.instantiate()
+	gd_viewport.add_child(gd_level)
+	gd_viewport.process_mode = Node.PROCESS_MODE_INHERIT
+	
 func check_penalty():
 	if tablet_state == STATES.SHOWN:
 		for cam in get_tree().get_nodes_in_group("policeCamera"):
@@ -56,9 +73,10 @@ func show_tablet() -> void:
 	Audio.set_music_low_pass(Audio.phone_low_pass)
 	tablet_state = STATES.SHOWN
 	transition_time = 0.0
-
+	_restart_level()
 
 func hide_tablet() -> void:
 	Audio.clear_music_low_pass(0.7)
 	tablet_state = STATES.HIDDEN
 	transition_time = 0.0
+	_stop_level()

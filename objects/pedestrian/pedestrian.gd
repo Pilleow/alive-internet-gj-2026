@@ -30,7 +30,8 @@ func _ready() -> void:
 	base_speed = speed + (randf()-0.5)*30
 	hair2.visible = false
 	body2.visible = false
-	progress_ratio = randf()
+	if get_parent() == Path2D:
+		progress_ratio = randf()
 	
 	direction = -1 if randf() < 0.5 else 1
 	scale.x *= direction

@@ -20,7 +20,7 @@ const REELS_DIR := "res://assets/reels/"
 @onready var current_reel: VideoStreamPlayer = $Hand/Frame/screenMask/reels/reel1
 @onready var next_reel: VideoStreamPlayer = $Hand/Frame/screenMask/reels/reel2
 
-var rotation_on_hidden := 20.0
+var rotation_on_hidden := 30.0
 var transition_time := 0.0
 var scroll_time := 1.1
 
@@ -58,7 +58,7 @@ func _physics_process(delta: float) -> void:
 		var d = Util.easeOutElastic(transition_time, 3, -10, 5, 1)
 		var state_decr = 0
 		if phone_state == STATES.SHOWN:
-			state_decr = -20
+			state_decr = -30
 			d *= -1
 		frame.rotation_degrees = -d * rotation_on_hidden + state_decr
 		transition_time += delta

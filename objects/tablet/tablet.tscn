@@ -3,7 +3,10 @@
 [ext_resource type="Script" uid="uid://d3fpciyo1val8" path="res://objects/tablet/tablet.gd" id="1_xbh78"]
 [ext_resource type="Texture2D" uid="uid://cpq4mag2co0to" path="res://assets/sprites/tablet/tablet.png" id="2_motx6"]
 [ext_resource type="Texture2D" uid="uid://d0hbl1hewnq2y" path="res://assets/sprites/tablet/tablet_mask.png" id="3_fb8o5"]
-[ext_resource type="Texture2D" uid="uid://1jwdcjon8746" path="res://assets/sprites/tablet/nine_circles.jpeg" id="4_fb8o5"]
+[ext_resource type="PackedScene" uid="uid://vy23j6t5kb7h" path="res://objects/gd/levels/geometry_dash_level1.tscn" id="4_fb8o5"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_fb8o5"]
+viewport_path = NodePath("Hand/Frame/screenMask/SubViewport")
 
 [node name="Tablet" type="CanvasLayer" unique_id=179658203]
 script = ExtResource("1_xbh78")
@@ -20,14 +23,24 @@ texture = ExtResource("2_motx6")
 offset = Vector2(-13505.818, -6813.963)
 
 [node name="screenMask" type="Sprite2D" parent="Hand/Frame" unique_id=1871933395]
-self_modulate = Color(0.030548852, 0.044867173, 0.060513668, 1)
+self_modulate = Color(0.03, 0.044499993, 0.06, 1)
 clip_children = 2
 z_index = -1
 position = Vector2(-11400.425, -6269.895)
 texture = ExtResource("3_fb8o5")
 offset = Vector2(-2105.4097, -544.2396)
 
-[node name="Sprite2D" type="Sprite2D" parent="Hand/Frame/screenMask" unique_id=2037214742]
-position = Vector2(-2035.5684, -946.782)
-scale = Vector2(5.051815, 5.051815)
-texture = ExtResource("4_fb8o5")
+[node name="SubViewport" type="SubViewport" parent="Hand/Frame/screenMask" unique_id=196722388]
+audio_listener_enable_2d = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Node2D" parent="Hand/Frame/screenMask/SubViewport" unique_id=105774755 instance=ExtResource("4_fb8o5")]
+position = Vector2(1100.7874, 1728.6241)
+rotation = -0.34906572
+scale = Vector2(0.23505762, 0.23505765)
+
+[node name="Screen" type="Sprite2D" parent="Hand/Frame/screenMask" unique_id=973083023]
+position = Vector2(-2290.3545, -931.5206)
+scale = Vector2(2.82, 2.82)
+texture = SubResource("ViewportTexture_fb8o5")
