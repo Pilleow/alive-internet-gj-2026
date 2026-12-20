@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bhj4arddp0aah" path="res://assets/sprites/map/intersection303.png" id="2_lhr64"]
 [ext_resource type="Texture2D" uid="uid://bv6aquao2gac7" path="res://assets/sprites/map/auchon.png" id="4_3vee2"]
 [ext_resource type="Script" path="res://objects/map/blocades_after_delivery.gd" id="4_rfmff"]
-[ext_resource type="PackedScene" path="res://objects/staticPrefabs/fence.tscn" id="5_3vee2"]
+[ext_resource type="PackedScene" uid="uid://bslx6r3mrhotw" path="res://objects/staticPrefabs/fence.tscn" id="5_3vee2"]
 [ext_resource type="PackedScene" uid="uid://ivw0vyf0t4d8" path="res://objects/player/car.tscn" id="5_lhr64"]
 [ext_resource type="PackedScene" uid="uid://dawfk48n7sng5" path="res://objects/staticPrefabs/delivery_area.tscn" id="7_14ns0"]
 [ext_resource type="Script" path="res://objects/staticPrefabs/delivery_area_tutorial.gd" id="7_b7gkb"]
