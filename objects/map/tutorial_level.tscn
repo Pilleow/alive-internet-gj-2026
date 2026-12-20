@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dawfk48n7sng5" path="res://objects/staticPrefabs/delivery_area.tscn" id="7_14ns0"]
 [ext_resource type="Script" path="res://objects/staticPrefabs/delivery_area_tutorial.gd" id="7_b7gkb"]
 [ext_resource type="Script" uid="uid://b5hin1mtfba1v" path="res://objects/pedestrian/pedestrian_path.gd" id="10_vfop5"]
+[ext_resource type="PackedScene" uid="uid://2sfwnjif0ul4" path="res://objects/policeCamera/police_camera.tscn" id="11_vxejm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lhr64"]
 size = Vector2(24.440674, 43.244408)
@@ -2007,19 +2008,46 @@ active = true
 visible = false
 position = Vector2(1374, 747)
 
-[node name="PedestrianPath" type="Path2D" parent="." unique_id=526315792]
+[node name="PoliceCamera" parent="." unique_id=1206527984 instance=ExtResource("11_vxejm")]
+position = Vector2(6046, 1050.0001)
+rotation = 2.1839557
+
+[node name="Pedestrians" type="Node2D" parent="." unique_id=697085030]
+
+[node name="PedestrianPath" type="Path2D" parent="Pedestrians" unique_id=526315792]
 position = Vector2(3431, 1065)
 curve = SubResource("Curve2D_vxejm")
 script = ExtResource("10_vfop5")
+frequency = 700.0
 
-[node name="PedestrianPath3" type="Path2D" parent="." unique_id=512634252]
+[node name="PedestrianPath3" type="Path2D" parent="Pedestrians" unique_id=512634252]
 position = Vector2(3432, 921)
 curve = SubResource("Curve2D_vfop5")
 script = ExtResource("10_vfop5")
+frequency = 700.0
 
-[node name="PedestrianPath2" type="Path2D" parent="." unique_id=1365596857]
+[node name="PedestrianPath2" type="Path2D" parent="Pedestrians" unique_id=1365596857]
 position = Vector2(3426, 1263)
 curve = SubResource("Curve2D_vxejm")
 script = ExtResource("10_vfop5")
+frequency = 700.0
+
+[node name="PedestrianPath4" type="Path2D" parent="Pedestrians" unique_id=518380917]
+position = Vector2(5199, 1065)
+curve = SubResource("Curve2D_vxejm")
+script = ExtResource("10_vfop5")
+frequency = 700.0
+
+[node name="PedestrianPath5" type="Path2D" parent="Pedestrians" unique_id=532948494]
+position = Vector2(5200, 921)
+curve = SubResource("Curve2D_vfop5")
+script = ExtResource("10_vfop5")
+frequency = 700.0
+
+[node name="PedestrianPath6" type="Path2D" parent="Pedestrians" unique_id=1850873619]
+position = Vector2(5194, 1263)
+curve = SubResource("Curve2D_vxejm")
+script = ExtResource("10_vfop5")
+frequency = 700.0
 
 [editable path="Car"]
