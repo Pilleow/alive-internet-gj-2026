@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dvbi40gaylg7y"]
+
+[ext_resource type="Script" uid="uid://bgcs7vabuslnn" path="res://ui/credits_screen/credits_screen.gd" id="1_0jt7u"]
+
+[node name="InputTutorialScreen" type="Control" unique_id=1408111173]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0jt7u")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2106997426]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0784314, 0.0823529, 0.129412, 1)
+
+[node name="instr" type="RichTextLabel" parent="." unique_id=2103607152]
+layout_mode = 0
+offset_left = 1152.9998
+offset_top = 281.0
+offset_right = 1594.0292
+offset_bottom = 613.0
+scale = Vector2(1.36, 1.36)
+bbcode_enabled = true
+text = "[font_size=28][b][color=#FFD700]ASSETS USED[/color][/b][/font_size]
+
+[color=#FFD700]Leadr[/color]  Live global leaderboard
+[color=#FFD700]AveriaLibre[/color]  Font"
+
+[node name="instr2" type="RichTextLabel" parent="." unique_id=614990875]
+layout_mode = 0
+offset_left = 252.0
+offset_top = 281.0
+offset_right = 819.64685
+offset_bottom = 613.0
+scale = Vector2(1.36, 1.36)
+bbcode_enabled = true
+text = "[font_size=28][b][color=#FFD700]THE TEAM[/color][/b][/font_size]
+
+[color=#FFD700]Igor Zamojski[/color]  Programmer & Graphics Designer
+[color=#FFD700]Filip Binda[/color]  Programmer
+[color=#FFD700]Seweryn Janowiak[/color]  Music Designer & Reels Editor"
+
+[node name="instr3" type="RichTextLabel" parent="." unique_id=1288217094]
+layout_mode = 0
+offset_left = 405.0
+offset_top = 656.0
+offset_right = 1221.1764
+offset_bottom = 903.54895
+scale = Vector2(1.36, 1.36)
+bbcode_enabled = true
+text = "Huge thanks to [color=#FFD700]evanciao[/color] for hosting the [b]alive internet jam 2026[/b] on itch.io, and to [color=#FFD700]you[/color] for playing our game!"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="." unique_id=1064509089]
+layout_mode = 0
+offset_left = 762.0
+offset_top = 975.0
+offset_right = 1158.0
+offset_bottom = 1020.0
+theme_override_font_sizes/font_size = 32
+text = "Press any button to return"
+horizontal_alignment = 1

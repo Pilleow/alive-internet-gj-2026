@@ -15,7 +15,7 @@ const GD_LEVEL := preload("res://objects/gd/levels/geometry_dash_level1.tscn")
 
 @onready var hand := $Hand
 @onready var frame := $Hand/Frame
-@onready var gd_viewport: SubViewport = $Hand/Frame/screenMask/SubViewport
+@onready var gd_viewport: SubViewport = %SubViewport
 
 var gd_level: Node
 var rotation_on_hidden := 20.0
@@ -35,6 +35,10 @@ func _on_attention_span_depleted():
 
 func _stop_level() -> void:
 	gd_viewport.process_mode = Node.PROCESS_MODE_DISABLED
+	if is_instance_valid(gd_level):
+		for n in gd_level.find_children("*", "", true, false):
+			if n is AudioStreamPlayer or n is AudioStreamPlayer2D:
+				n.stop()
 
 func _restart_level() -> void:
 	if is_instance_valid(gd_level):

@@ -8,7 +8,7 @@ const DELIVERY_PARENT_GROUP := "deliveryAreasGroup"
 const CAMERA_CANDIDATE_GROUP := "cameraCandidate"
 const CAMERA_PARENT_GROUP := "camerasGroup"
 
-const MAP_PERIOD_SECONDS: int = 1 #10 * 60
+const MAP_PERIOD_SECONDS: int = 10 * 60
 
 @export_group("Delivery areas")
 @export var delivery_count: int = 6

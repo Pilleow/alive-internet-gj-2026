@@ -31,6 +31,7 @@ texture = ExtResource("3_fb8o5")
 offset = Vector2(-2105.4097, -544.2396)
 
 [node name="SubViewport" type="SubViewport" parent="Hand/Frame/screenMask" unique_id=196722388]
+unique_name_in_owner = true
 audio_listener_enable_2d = true
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4

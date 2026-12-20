@@ -41,6 +41,10 @@ func _ready() -> void:
 		_sfx_players.append(_make_player(BUS_SFX))
 	_music_a = _make_player(BUS_MUSIC)
 	_music_b = _make_player(BUS_MUSIC)
+	# na webie bez watkow domyslny tryb Sample omija efekty busa (low pass nie dziala)
+	# Stream puszcza muzyke przez mikser Godota, wiec filtr dziala tez w przegladarce
+	_music_a.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
+	_music_b.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	_music_a.finished.connect(_on_music_finished.bind(_music_a))
 	_music_b.finished.connect(_on_music_finished.bind(_music_b))
 	_current_music = _music_a

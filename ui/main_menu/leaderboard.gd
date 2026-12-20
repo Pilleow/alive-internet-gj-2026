@@ -1,9 +1,9 @@
 extends PanelContainer
 
 @export var board_id := Score.BOARD_ID
-@export var limit := 10
+@export var limit := 200 # lacznie, API daje max 100 na strone
 
-const RANK_WIDTH := 50
+const RANK_WIDTH := 70
 const SCORE_WIDTH := 110
 const MEDAL_COLORS := {
 	1: Color("#FFD700"),
@@ -16,6 +16,8 @@ const ME_COLOR := Color(1.0, 0.85, 0.3, 0.18)
 @onready var rows: VBoxContainer = %Rows
 @onready var status_label: Label = %Status
 @onready var refresh_button: Button = %RefreshButton
+@onready var scroll: ScrollContainer = %Scroll
+@onready var header_box: VBoxContainer = %Header
 
 
 func _ready() -> void:
@@ -32,32 +34,49 @@ func _process(delta: float):
 func refresh() -> void:
 	for child in rows.get_children():
 		child.queue_free()
+	for child in header_box.get_children():
+		child.queue_free()
+	scroll.scroll_vertical = 0
 
 	status_label.text = "Loading..."
 	status_label.show()
 	refresh_button.disabled = true
 
-	var result = await Leadr.get_scores(board_id, limit)
-
+	var result = await Leadr.get_scores(board_id, mini(limit, 100))
 	if not is_inside_tree():
 		return
-	refresh_button.disabled = false
 
 	if not result.is_success:
+		refresh_button.disabled = false
 		status_label.text = "Error."
 		return
 
-	var items: Array = result.data.items
+	# doczytujemy kolejne strony az do limitu
+	var page = result.data
+	var items: Array = page.items.duplicate()
+	while page.has_next and items.size() < limit:
+		var next = await page.next_page()
+		if not is_inside_tree():
+			return
+		if not next.is_success:
+			break
+		page = next.data
+		items.append_array(page.items)
+	items = items.slice(0, limit)
+
+	refresh_button.disabled = false
+
 	if items.is_empty():
 		status_label.text = "There are no entries yet!"
 		return
 
 	status_label.hide()
 
-	var header := _make_row("#", "Player", "Score", Color.TRANSPARENT, null, false, 16)
-	rows.add_child(header)
-	rows.add_child(HSeparator.new())
+	# naglowek stoi w miejscu, przewijaja sie tylko wyniki
+	header_box.add_child(_make_row("#", "Player", "Score", Color.TRANSPARENT, null, false, 16))
+	header_box.add_child(HSeparator.new())
 
+	var my_row: Control = null
 	for i in items.size():
 		var score = items[i]
 		var is_me: bool = score.player_name == Score.username
@@ -68,14 +87,23 @@ func refresh() -> void:
 		elif i % 2 == 1:
 			bg = ROW_ALT_COLOR
 
-		rows.add_child(_make_row(
+		var row := _make_row(
 			"#%d" % score.rank,
 			str(score.player_name),
 			str(int(score.value)),
 			bg,
 			MEDAL_COLORS.get(score.rank),
 			is_me
-		))
+		)
+		rows.add_child(row)
+		if is_me and my_row == null:
+			my_row = row
+
+	# przewijamy do gracza, jesli jest na liscie
+	if my_row:
+		await get_tree().process_frame
+		if is_inside_tree():
+			scroll.ensure_control_visible(my_row)
 
 
 func _make_row(rank_text: String, name_text: String, value_text: String,

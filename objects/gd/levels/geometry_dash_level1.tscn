@@ -433,7 +433,6 @@ wait_time = 15.0
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1264180699]
 stream = ExtResource("5_l5lbj")
-autoplay = true
 
 [node name="PlayerGds" parent="." unique_id=844097421 instance=ExtResource("3_l5lbj")]
 position = Vector2(700, 718)
@@ -874,16 +873,16 @@ position = Vector2(10986, 764)
 position = Vector2(11058, 764)
 
 [node name="spike30" parent="Spikes" unique_id=1437209990 instance=ExtResource("2_7tqpe")]
-position = Vector2(11322, 508)
+position = Vector2(11330, 512)
 
 [node name="spike31" parent="Spikes" unique_id=826444125 instance=ExtResource("2_7tqpe")]
-position = Vector2(11418, 508)
+position = Vector2(11426, 512)
 
 [node name="spike24" parent="Spikes" unique_id=2101467134 instance=ExtResource("2_7tqpe")]
 position = Vector2(10002, 764)
 
 [node name="spike29" parent="Spikes" unique_id=14806065 instance=ExtResource("2_7tqpe")]
-position = Vector2(10514, 660)
+position = Vector2(10515, 664)
 
 [node name="spike14" parent="Spikes" unique_id=743564957 instance=ExtResource("2_7tqpe")]
 position = Vector2(8338, 764)
@@ -1238,16 +1237,16 @@ position = Vector2(10986, 764)
 position = Vector2(11058, 764)
 
 [node name="spike30" parent="Spikes2" unique_id=2117725686 instance=ExtResource("2_7tqpe")]
-position = Vector2(11322, 508)
+position = Vector2(11330, 512)
 
 [node name="spike31" parent="Spikes2" unique_id=1103690908 instance=ExtResource("2_7tqpe")]
-position = Vector2(11418, 508)
+position = Vector2(11426, 512)
 
 [node name="spike24" parent="Spikes2" unique_id=2034241573 instance=ExtResource("2_7tqpe")]
 position = Vector2(10002, 764)
 
 [node name="spike29" parent="Spikes2" unique_id=120375692 instance=ExtResource("2_7tqpe")]
-position = Vector2(10514, 660)
+position = Vector2(10515, 664)
 
 [node name="spike14" parent="Spikes2" unique_id=1138742546 instance=ExtResource("2_7tqpe")]
 position = Vector2(8338, 764)
