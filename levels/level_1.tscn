@@ -30,17 +30,11 @@ _data = {
 }
 point_count = 8
 
-[sub_resource type="Curve2D" id="Curve2D_08mmt"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 421, 50, 0, 0, 0, 0, 418, 133, 0, 0, 0, 0, 421, 272, 0, 0, 0, 0, -221, 263, 0, 0, 0, 0, -376, 143, 0, 0, 0, 0, 223, -464, 0, 0, 0, 0, 400, -424, 0, 0, 0, 0, 405, 52)
-}
-point_count = 8
-
 [sub_resource type="Curve2D" id="Curve2D_3sk1a"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 417, 46, 0, 0, 0, 0, 418, 133, 0, 0, 0, 0, 433.10773, 135.20062, 0, 0, 0, 0, 434, 165, 0, 0, 0, 0, 416, 165, 0, 0, 0, 0, 414, 275, 0, 0, 0, 0, -1140, 259, 0, 0, 0, 0, -1138, 169, 0, 0, 0, 0, -1132, 18, 0, 0, 0, 0, 417, 46)
+"points": PackedVector2Array(0, 0, 0, 0, 661, 42, 0, 0, 0, 0, 658, 115, 0, 0, 0, 0, 673, 198, 0, 0, 0, 0, 678, 272, 0, 0, 0, 0, -1182, 280, 0, 0, 0, 0, -1197, 166, 0, 0, 0, 0, -1188, 21, 0, 0, 0, 0, 417, 46)
 }
-point_count = 10
+point_count = 8
 
 [sub_resource type="Curve2D" id="Curve2D_aerfg"]
 _data = {
@@ -50,21 +44,9 @@ point_count = 5
 
 [sub_resource type="Curve2D" id="Curve2D_nmsli"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -496, 25, 0, 0, 0, 0, 14, 28, 0, 0, 0, 0, 20, 504, 0, 0, 0, 0, -94, 515, 0, 0, 0, 0, -89, 749, 0, 0, 0, 0, -86, 1024, 0, 0, 0, 0, 23, 1024, 0, 0, 0, 0, 20, 1257, 0, 0, 0, 0, 676, 1215, 0, 0, 0, 0, 695, 1734, 0, 0, 0, 0, -640, 1745, 0, 0, 0, 0, -621, 30, 0, 0, 0, 0, 622, 36, 0, 0, 0, 0, -496, 25)
+"points": PackedVector2Array(0, 0, 0, 0, -396, 53, 0, 0, 0, 0, 542, 66, 0, 0, 0, 0, 564, 679, 0, 0, 0, 0, 731, 667, 0, 0, 0, 0, 729, -479, 0, 0, 0, 0, 561, -474, 0, 0, 0, 0, 558, 653, 0, 0, 0, 0, 722, 653, 0, 0, 0, 0, 725, 926, 0, 0, 0, 0, 563, 936, 0, 0, 0, 0, 574, 1048, 0, 0, 0, 0, 579, 1212, 0, 0, 0, 0, 571, 1672, 0, 0, 0, 0, -640, 1688, 0, 0, 0, 0, -1287, 1717, 0, 0, 0, 0, -1285, 60, 0, 0, 0, 0, -396, 53)
 }
-point_count = 14
-
-[sub_resource type="Curve2D" id="Curve2D_betor"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 619, 873, 0, 0, 0, 0, -1227, 866, 0, 0, 0, 0, -1219, 18, 0, 0, 0, 0, -34.112, 26.652771, 0, 0, 0, 0, -35.39081, 559.1069, 0, 0, 0, 0, -42.124084, 838.3768, 0, 0, 0, 0, 85.15259, 839.1895, 0, 0, 0, 0, 83.59033, 530.16766, 0, 0, 0, 0, 120.37714, 527.5739, 0, 0, 0, 0, 153.40204, 338.98358, 0, 0, 0, 0, 615.8133, 346.17914, 0, 0, 0, 0, 617.42255, 537.1121, 0, 0, 0, 0, 619, 873)
-}
-point_count = 13
-
-[sub_resource type="Curve2D" id="Curve2D_vjtdm"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 622, 36, 0, 0, 0, 0, 619, 873, 0, 0, 0, 0, 87.07062, 871.022, 0, 0, 0, 0, 82.06775, 547.12866, 0, 0, 0, 0, 125.259094, 538.2119, 0, 0, 0, 0, 124.18085, 374.86, 0, 0, 0, 0, -101.33191, 365.6416, 0, 0, 0, 0, -75.53699, 534.1011, 0, 0, 0, 0, -32.48114, 546.3971, 0, 0, 0, 0, -41.0802, 896.3672, 0, 0, 0, 0, 110.95831, 895.2168, 0, 0, 0, 0, 100.735535, 1388.7222, 0, 0, 0, 0, -417.60376, 1391.7761, 0, 0, 0, 0, -446.07697, 867.61743, 0, 0, 0, 0, -574.13745, 878.8208, 0, 0, 0, 0, -574.38116, 363.32788, 0, 0, 0, 0, -1218.583, 365.57813, 0, 0, 0, 0, -1216.4426, 30.416382, 0, 0, 0, 0, 622, 36)
-}
-point_count = 19
+point_count = 17
 
 [node name="Level" type="Node2D" unique_id=1114048198]
 script = ExtResource("1_jirdo")
@@ -104,22 +86,22 @@ curve = SubResource("Curve2D_5ot28")
 script = ExtResource("7_l53as")
 
 [node name="PedestrianPath18" type="Path2D" parent="Pedestrians" unique_id=1886859720]
-position = Vector2(1783, 1683)
+position = Vector2(2035.7509, 1697.6306)
 curve = SubResource("Curve2D_5ot28")
 script = ExtResource("7_l53as")
 
 [node name="PedestrianPath19" type="Path2D" parent="Pedestrians" unique_id=1023658615]
-position = Vector2(1279, 1677)
+position = Vector2(1531.7509, 1691.6306)
 curve = SubResource("Curve2D_5ot28")
 script = ExtResource("7_l53as")
 
 [node name="PedestrianPath20" type="Path2D" parent="Pedestrians" unique_id=1309405452]
-position = Vector2(783, 1675)
+position = Vector2(1035.7509, 1689.6306)
 curve = SubResource("Curve2D_5ot28")
 script = ExtResource("7_l53as")
 
 [node name="PedestrianPath21" type="Path2D" parent="Pedestrians" unique_id=1103200885]
-position = Vector2(282, 1678)
+position = Vector2(534.75085, 1692.6306)
 curve = SubResource("Curve2D_5ot28")
 script = ExtResource("7_l53as")
 
@@ -144,12 +126,12 @@ curve = SubResource("Curve2D_gwceb")
 script = ExtResource("7_l53as")
 
 [node name="PedestrianPath10" type="Path2D" parent="Pedestrians" unique_id=1811658163]
-position = Vector2(1781, 1678)
+position = Vector2(2013, 1680)
 curve = SubResource("Curve2D_gwceb")
 script = ExtResource("7_l53as")
 
 [node name="PedestrianPath5" type="Path2D" parent="Pedestrians" unique_id=1340610661]
-position = Vector2(284.75085, 1675.2612)
+position = Vector2(539.75085, 1689.2612)
 curve = SubResource("Curve2D_btoec")
 script = ExtResource("7_l53as")
 
@@ -159,25 +141,19 @@ curve = SubResource("Curve2D_l53as")
 script = ExtResource("7_l53as")
 
 [node name="PedestrianPath6" type="Path2D" parent="Pedestrians" unique_id=1027376578]
-position = Vector2(785, 1669.6306)
+position = Vector2(1040, 1683.6306)
 curve = SubResource("Curve2D_btoec")
 script = ExtResource("7_l53as")
 
 [node name="PedestrianPath7" type="Path2D" parent="Pedestrians" unique_id=977336212]
-position = Vector2(1281, 1668.6306)
+position = Vector2(1536, 1682.6306)
 curve = SubResource("Curve2D_btoec")
 script = ExtResource("7_l53as")
 
 [node name="PedestrianPath8" type="Path2D" parent="Pedestrians" unique_id=783756374]
-position = Vector2(1785, 1673.6306)
+position = Vector2(2040, 1687.6306)
 curve = SubResource("Curve2D_btoec")
 script = ExtResource("7_l53as")
-
-[node name="PedestrianPath11" type="Path2D" parent="Pedestrians" unique_id=1736438118]
-position = Vector2(223, -450)
-curve = SubResource("Curve2D_08mmt")
-script = ExtResource("7_l53as")
-frequency = 1000.0
 
 [node name="PedestrianPath13" type="Path2D" parent="Pedestrians" unique_id=2032189568]
 position = Vector2(1755, 951)
@@ -206,27 +182,6 @@ frequency = 1000.0
 [node name="PedestrianPath24" type="Path2D" parent="Pedestrians" unique_id=1413440393]
 position = Vector2(-1317, 1500)
 curve = SubResource("Curve2D_aerfg")
-script = ExtResource("7_l53as")
-frequency = 1000.0
-
-[node name="PedestrianPath25" type="Path2D" parent="Pedestrians" unique_id=926145086]
-position = Vector2(-363.99994, -51.99994)
-rotation = 2.3498087
-curve = SubResource("Curve2D_aerfg")
-script = ExtResource("7_l53as")
-frequency = 1000.0
-
-[node name="PedestrianPath27" type="Path2D" parent="Pedestrians" unique_id=1669076008]
-position = Vector2(-1179, 47.000015)
-rotation = 2.3498087
-curve = SubResource("Curve2D_betor")
-script = ExtResource("7_l53as")
-frequency = 1000.0
-
-[node name="PedestrianPath26" type="Path2D" parent="Pedestrians" unique_id=157011831]
-position = Vector2(-1536, -299)
-rotation = 2.3498087
-curve = SubResource("Curve2D_vjtdm")
 script = ExtResource("7_l53as")
 frequency = 1000.0
 
