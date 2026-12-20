@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://bjmf37tqldqly"]
 
 [ext_resource type="Script" uid="uid://ck1alh78jhcf3" path="res://ui/lose_screen/lose_screen.gd" id="1_script"]
+[ext_resource type="AudioStream" uid="uid://boc0mbq4fra8g" path="res://assets/sfx/lose/police.mp3" id="2_ny5vw"]
+[ext_resource type="AudioStream" uid="uid://ctlrpo5y8q7bs" path="res://assets/sfx/lose/crash.mp3" id="3_et3ff"]
+[ext_resource type="AudioStream" uid="uid://2olc8un0uat8" path="res://assets/sfx/deliveries/thankYou/ty 09-2.wav" id="4_8011r"]
 
 [node name="LoseScreen" type="Control" unique_id=468073911]
 layout_mode = 3
@@ -35,9 +38,17 @@ layout_mode = 2
 [node name="VBox" type="VBoxContainer" parent="Center/Menu" unique_id=433854764]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Center/Menu/VBox" unique_id=632769331]
+[node name="MarginContainer" type="MarginContainer" parent="Center/Menu/VBox" unique_id=1795920166]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 30
+
+[node name="Title" type="Label" parent="Center/Menu/VBox/MarginContainer" unique_id=632769331]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
 text = "Stop scrolling and go back to work"
 horizontal_alignment = 1
 
@@ -54,3 +65,15 @@ custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Surrender"
+
+[node name="police" type="AudioStreamPlayer" parent="." unique_id=1467505792]
+stream = ExtResource("2_ny5vw")
+bus = &"SFX"
+
+[node name="crash" type="AudioStreamPlayer" parent="." unique_id=1842372319]
+stream = ExtResource("3_et3ff")
+bus = &"SFX"
+
+[node name="timeout" type="AudioStreamPlayer" parent="." unique_id=1400757281]
+stream = ExtResource("4_8011r")
+bus = &"SFX"

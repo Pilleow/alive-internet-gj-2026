@@ -4,6 +4,17 @@ extends Control
 @onready var _retry_button: Button = %RetryButton
 @onready var _main_menu_button: Button = %MainMenuButton
 
+func set_reason(reason: Events.FAIL_REASON):
+	match reason:
+		Events.FAIL_REASON.PENALTIES:
+			%Title.text = "You got arrested for scrolling!"
+			$police.play()
+		Events.FAIL_REASON.TIMEOUT:
+			%Title.text = "You didn't deliver in time!"
+			$timeout.play()
+		Events.FAIL_REASON.DESTROYED:
+			%Title.text = "You broke the car!"
+			$crash.play()
 
 func _ready() -> void:
 	visibility_changed.connect(_on_visibility_changed)

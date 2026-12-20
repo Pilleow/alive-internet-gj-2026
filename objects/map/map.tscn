@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dav8b0v1ckyy0"]
 
 [ext_resource type="PackedScene" uid="uid://c36jycyta5fdq" path="res://objects/houses/house_suburb.tscn" id="1_7dcko"]
+[ext_resource type="Texture2D" uid="uid://ba25uuhggqmt1" path="res://assets/sprites/misc/grass.png" id="1_cgrd1"]
 [ext_resource type="PackedScene" uid="uid://dp6h554vng01o" path="res://objects/houses/house_center.tscn" id="2_1nwa6"]
 [ext_resource type="PackedScene" uid="uid://c6fvf7vox5mqm" path="res://objects/staticPrefabs/wall.tscn" id="2_7dcko"]
 [ext_resource type="Texture2D" uid="uid://cneh34n70c8e3" path="res://assets/sprites/map/road.png" id="4_yrwf7"]
@@ -12,6 +13,12 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1nwa6"]
 size = Vector2(1000, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cgrd1"]
+size = Vector2(800, 352)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spvpp"]
+size = Vector2(460, 128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jirdo"]
 size = Vector2(9, 66)
@@ -27,12 +34,13 @@ color = Color(0, 0, 0, 1)
 
 [node name="Bg" type="Node2D" parent="." unique_id=1015281455]
 
-[node name="ColorRect5" type="ColorRect" parent="Bg" unique_id=642694174]
-offset_left = -2897.0
-offset_top = -2020.0
-offset_right = 3236.0
-offset_bottom = 2907.0
-color = Color(0.20519999, 0.38, 0.21976663, 1)
+[node name="Sprite2D" type="Sprite2D" parent="Bg" unique_id=702505717]
+texture_repeat = 2
+position = Vector2(24, 524)
+scale = Vector2(4, 4)
+texture = ExtResource("1_cgrd1")
+region_enabled = true
+region_rect = Rect2(0, 0, 2000, 1700)
 
 [node name="ColorRect6" type="ColorRect" parent="Bg" unique_id=971062669]
 offset_left = 290.0
@@ -2813,18 +2821,31 @@ offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
 
 [node name="Label" type="Label" parent="Auchon" unique_id=1884709277]
+z_index = 2
 offset_left = 254.0
-offset_top = 410.0
+offset_top = 417.0
 offset_right = 872.0
-offset_bottom = 479.0
+offset_bottom = 486.0
 scale = Vector2(-1, 1)
+theme_override_colors/font_color = Color(0.97257465, 0.76035374, 0.7440161, 1)
 theme_override_font_sizes/font_size = 50
 text = "AUCHON Der Supermarkt"
 
 [node name="Sprite2D" type="Sprite2D" parent="Auchon" unique_id=935458079]
+z_index = 2
 position = Vector2(-107, 703)
 scale = Vector2(4, 4)
 texture = ExtResource("9_n6dyj")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Auchon" unique_id=2106428738]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Auchon/StaticBody2D" unique_id=961891631]
+position = Vector2(-107, 639)
+shape = SubResource("RectangleShape2D_cgrd1")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Auchon/StaticBody2D" unique_id=811746504]
+position = Vector2(-277, 879)
+shape = SubResource("RectangleShape2D_spvpp")
 
 [node name="blockades" type="Node2D" parent="." unique_id=1028375964]
 

@@ -1,6 +1,6 @@
 extends Node
 
-const BOARD_ID := "brd_23acf05b-30d3-44ce-81d8-7a0089b9f7af"
+const BOARD_ID := "brd_b2c8336d-b11d-4daa-ae0c-5f0580fd3976"
 
 const SAVE_PATH := "user://profile.cfg"
 const STORAGE_KEY := "player_username"

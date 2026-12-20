@@ -141,12 +141,13 @@ func _current_level_wants_crosshair() -> bool:
 	return level != null and level.use_crosshair
 
 
-func _on_level_failed() -> void:
+func _on_level_failed(reason) -> void:
 	if not is_in_level or _is_changing:
 		return
 	get_tree().paused = true
 	_pause_menu.hide()
 	_lose_screen.show()
+	_lose_screen.set_reason(reason)
 	InputHints.use_crosshair(false)
 
 

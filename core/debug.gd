@@ -30,14 +30,7 @@ func _process(_delta: float) -> void:
 
 # _input a nie _unhandled_input, zeby menu nie zjadlo skrotow
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed(InputActions.DEBUG_OVERLAY):
-		_overlay.visible = not _overlay.visible
-	elif event.is_action_pressed(InputActions.DEBUG_RESTART) and Game.is_in_level:
-		Game.restart_level()
-	elif event.is_action_pressed(InputActions.DEBUG_NEXT_LEVEL) and Game.is_in_level:
-		Game.go_to_next_level()
-	elif event.is_action_pressed(InputActions.DEBUG_GOD_MODE):
-		_toggle_god_mode()
+	pass
 
 
 ## dopisuje linie do overlayu, np. Debug.watch("player", "RUN, hp 3")

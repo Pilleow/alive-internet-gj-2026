@@ -33,6 +33,9 @@ const STOP_SPEED := 10.0
 @export var drift_end_angle := 6.0
 @export var min_drift_speed := 150.0
 
+@export_group("")
+@export var tablet: Tablet
+
 var steer_angle := 0.0
 var is_drifting := false
 
@@ -95,7 +98,7 @@ func _apply_engine(delta: float) -> void:
 	var forward_speed := get_forward_speed()
 	var drive := 0.0
 	var brake := rolling_resistance
-
+	
 	if forward_speed > -STOP_SPEED:
 		drive += input.throttle * engine_power * (1.0 - forward_speed / max_speed)
 	else:
@@ -106,6 +109,8 @@ func _apply_engine(delta: float) -> void:
 	else:
 		brake += input.brake * brake_power
 
+	if tablet.tablet_state == Tablet.STATES.SHOWN:
+		brake += handbrake_power
 	if input.handbrake:
 		brake += handbrake_power
 

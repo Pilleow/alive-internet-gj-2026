@@ -52,8 +52,8 @@ func _physics_process(delta: float) -> void:
 			timer_lvl.stop()
 			timer.start()
 		return
-		
-	AttentionSpan.add(10 * delta)
+
+	AttentionSpan.add(10.0 * delta * (1 - timer_lvl.time_left/timer_lvl.wait_time))
 	position.x -= map_speed * delta
 
 

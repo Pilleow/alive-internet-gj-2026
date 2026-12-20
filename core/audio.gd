@@ -16,7 +16,7 @@ const SILENT_DB := -60.0
 # powyzej tego ucho i tak nic nie slyszy, czyli filtr "wylaczony"
 const LOW_PASS_OFF_HZ := 20500.0
 var menu_low_pass = 600.0
-var phone_low_pass = 300.0
+var phone_low_pass = 100.0
 
 # folder -> lista sciezek, zeby nie czytac dysku przy kazdym dzwieku
 var _folder_cache: Dictionary = {}

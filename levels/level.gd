@@ -12,9 +12,10 @@ extends Node2D
 
 @onready var min_score: int = Score.min
 @onready var max_score: int = Score.max
+@export var time_left_animationplayer: AnimationPlayer
 
-@export var delivery_time_limit: float = 60.0
-var delivery_time_left: float = 0.0
+@export var delivery_time_limit: float = 45.0
+var delivery_time_left: float = delivery_time_limit
 
 var max_penalties := 3
 var elapsed_time:= 0.0
@@ -58,6 +59,7 @@ func _exit_tree() -> void:
 
 func increment_total_delivered():
 	delivery_time_left = delivery_time_limit
+	Events.time_left_incremented.emit()
 	total_delivered += 1 
 	if total_delivered >= total_deliveryAreas:
 		final_score = calculate_score()
@@ -101,7 +103,7 @@ func substract_car_hp(v: float) -> void:
 	Events.car_hp_changed.emit(car_hp, max_car_hp)
 	if car_hp < min_car_hp:
 		car_hp = 0
-		Events.level_failed.emit()
+		Events.level_failed.emit(Events.FAIL_REASON.DESTROYED)
 
 
 # _notification, a nie _ready: skrypt poziomu z wlasnym _ready bez super()
@@ -116,7 +118,7 @@ func _notification(what: int) -> void:
 		var delta := get_process_delta_time()
 		calculate_score()
 		elapsed_time += delta
-		delivery_time_left = maxf(0.0, delivery_time_left - delta)
-		if delivery_time_left <= 0.0:
+		delivery_time_left = maxf(-1.0, delivery_time_left - delta)
+		if delivery_time_left <= -1.0:
 			level_finished = true
-			Events.level_failed.emit()
+			Events.level_failed.emit(Events.FAIL_REASON.TIMEOUT)
