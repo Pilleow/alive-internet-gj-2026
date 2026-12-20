@@ -44,7 +44,7 @@ func _ready() -> void:
 	Events.camera_sees_player.connect(check_penalty)
 	Events.attention_span_depleted.connect(_on_attention_span_depleted)
 	Events.level_completed.connect(hide)
-	Events.level_failed.connect(hide)
+	Events.level_failed.connect(func(_reason): hide())
 
 func _on_attention_span_depleted():
 	hide_phone()

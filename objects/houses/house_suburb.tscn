@@ -4,6 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://dk0ogaw3bkj5a" path="res://assets/sprites/house/suburbs/house_suburbs/base 2.PNG" id="2_bnjp7"]
 [ext_resource type="Texture2D" uid="uid://dfdbqtt7cekwh" path="res://assets/sprites/house/suburbs/house_suburbs/fence 1.PNG" id="3_n67di"]
 [ext_resource type="Texture2D" uid="uid://cipvbvfftq5sh" path="res://assets/sprites/house/suburbs/house_suburbs/fence 2.PNG" id="4_w1jwo"]
+[ext_resource type="Texture2D" uid="uid://iirqdfndotwb" path="res://assets/sprites/misc/lawnmower.png" id="5_or2ml"]
+[ext_resource type="Script" uid="uid://pjwdo4rimm57" path="res://objects/misc/probabilityNode2D.gd" id="5_w1jwo"]
+[ext_resource type="Texture2D" uid="uid://djob87t7jnvba" path="res://assets/sprites/misc/lounger.png" id="7_sgkjf"]
+[ext_resource type="Texture2D" uid="uid://dgk2mvfnyibkk" path="res://assets/sprites/misc/pool.png" id="8_fj11u"]
+[ext_resource type="Texture2D" uid="uid://cneh34n70c8e3" path="res://assets/sprites/map/road.png" id="9_qytw2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rrsem"]
 size = Vector2(500, 300)
@@ -140,3 +145,46 @@ texture = ExtResource("3_n67di")
 [node name="fence 2" type="Sprite2D" parent="Base" unique_id=980762297]
 scale = Vector2(4, 4)
 texture = ExtResource("4_w1jwo")
+
+[node name="lawnmower" type="Sprite2D" parent="." unique_id=120129065]
+position = Vector2(-192.99998, 93.99999)
+scale = Vector2(4, 4)
+texture = ExtResource("5_or2ml")
+script = ExtResource("5_w1jwo")
+keep_chance = 0.25
+position_variation = Vector2(10, 10)
+rotation_variation = 360.0
+
+[node name="lounger" type="Sprite2D" parent="." unique_id=287322992]
+position = Vector2(98, 93.99999)
+scale = Vector2(4, 4)
+texture = ExtResource("7_sgkjf")
+script = ExtResource("5_w1jwo")
+keep_chance = 0.25
+position_variation = Vector2(10, 10)
+rotation_variation = 360.0
+
+[node name="pool" type="Sprite2D" parent="." unique_id=884035817]
+position = Vector2(194, 93.99999)
+scale = Vector2(4, 4)
+texture = ExtResource("8_fj11u")
+script = ExtResource("5_w1jwo")
+keep_chance = 0.25
+rotation_variation = 360.0
+
+[node name="driveway" type="Sprite2D" parent="." unique_id=471566990]
+position = Vector2(15, 84)
+scale = Vector2(4, 4)
+texture = ExtResource("9_qytw2")
+region_enabled = true
+region_rect = Rect2(0, 15.242622, 11.028326, 32.757378)
+script = ExtResource("5_w1jwo")
+keep_chance = 1.0
+position_variation = Vector2(20, 0)
+
+[node name="driveway2" type="Sprite2D" parent="driveway" unique_id=961016714]
+position = Vector2(-11, 0)
+texture = ExtResource("9_qytw2")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 15.242622, 11.028326, 32.757378)

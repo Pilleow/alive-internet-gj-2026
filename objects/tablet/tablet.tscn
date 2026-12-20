@@ -46,10 +46,10 @@ scale = Vector2(2.82, 2.82)
 texture = SubResource("ViewportTexture_fb8o5")
 
 [node name="Hint" type="RichTextLabel" parent="Hand/Frame" unique_id=70561062]
-offset_left = -15478.123
-offset_top = -9069.802
-offset_right = -12632.793
-offset_bottom = -8695.802
+offset_left = -15452.314
+offset_top = -9078.517
+offset_right = -12606.984
+offset_bottom = -8704.517
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 64
 theme_override_font_sizes/normal_font_size = 164

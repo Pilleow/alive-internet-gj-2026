@@ -2,8 +2,17 @@ extends Node
 ## globalne sygnaly, tylko gdy nadawca i odbiorca sa w roznych galeziach drzewa
 ## sprawy dziecko -> rodzic robimy zwyklym sygnalem na wezle
 
+enum FAIL_REASON {
+	PENALTIES,
+	TIMEOUT,
+	DESTROYED
+}
+
 @warning_ignore("unused_signal")
-signal level_failed
+signal level_failed(reason: FAIL_REASON)
+
+@warning_ignore("unused_signal")
+signal time_left_incremented
 
 @warning_ignore("unused_signal")
 signal level_completed

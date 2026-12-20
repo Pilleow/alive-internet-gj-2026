@@ -1,5 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://chdnda7ajja8n"]
 
+[ext_resource type="FontFile" uid="uid://2ojhnthnwi3v" path="res://assets/fonts/AveriaLibre-Regular.ttf" id="1_640h2"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m58j7"]
 content_margin_left = 10.0
 content_margin_top = 4.0
@@ -202,6 +204,7 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [resource]
+default_font = ExtResource("1_640h2")
 default_font_size = 24
 Button/colors/font_color = Color(0.9098039, 0.9098039, 0.9411765, 1)
 Button/colors/font_disabled_color = Color(0.5411765, 0.54901963, 0.65882355, 1)

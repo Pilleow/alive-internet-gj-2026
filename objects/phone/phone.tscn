@@ -8,9 +8,9 @@
 script = ExtResource("1_bhkrj")
 
 [node name="HudHint" type="RichTextLabel" parent="." unique_id=846404821]
-offset_left = 25.0
+offset_left = 12.0
 offset_top = 998.0
-offset_right = 1906.0
+offset_right = 1893.0
 offset_bottom = 1079.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
@@ -59,10 +59,10 @@ scale = Vector2(1.1499996, 1.1499996)
 expand = true
 
 [node name="Hint" type="RichTextLabel" parent="Hand/Frame" unique_id=1853229040]
-offset_left = -4554.166
-offset_top = -336.82666
-offset_right = -1708.8359
-offset_bottom = 37.17334
+offset_left = -4571.7813
+offset_top = -324.74545
+offset_right = -1726.4512
+offset_bottom = 49.254547
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/normal_font_size = 48
@@ -71,10 +71,10 @@ text = "[color=#FFD700]Up[/color]    Scroll"
 horizontal_alignment = 2
 
 [node name="Hint2" type="RichTextLabel" parent="Hand/Frame" unique_id=701411107]
-offset_left = -4533.5938
-offset_top = 477.18558
-offset_right = -1688.2637
-offset_bottom = 851.18555
+offset_left = -4540.8647
+offset_top = 476.6728
+offset_right = -1695.5347
+offset_bottom = 850.6727
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/normal_font_size = 48

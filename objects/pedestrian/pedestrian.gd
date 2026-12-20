@@ -12,7 +12,7 @@ const SHIRT_COLORS: Array[String] = [
 	"#E07865", # jasny koralowy
 ]
 
-@export var near_miss_points := 10
+@export var near_miss_points := 50
 @onready var nearMissArea: Area2D = $NearMissArea2D
 
 var near_miss_started := false
