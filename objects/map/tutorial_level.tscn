@@ -1,9 +1,36 @@
-[gd_scene format=3 uid="uid://0jwltgwlmbt0"]
+[gd_scene format=3 uid="uid://dpgul0kpua367"]
 
 [ext_resource type="Texture2D" uid="uid://cneh34n70c8e3" path="res://assets/sprites/map/road.png" id="1_2n8ly"]
 [ext_resource type="PackedScene" uid="uid://d2hfhmujkc2y1" path="res://objects/staticPrefabs/tree.tscn" id="1_jklch"]
 [ext_resource type="Texture2D" uid="uid://bhj4arddp0aah" path="res://assets/sprites/map/intersection303.png" id="2_lhr64"]
 [ext_resource type="Texture2D" uid="uid://bv6aquao2gac7" path="res://assets/sprites/map/auchon.png" id="4_3vee2"]
+[ext_resource type="Script" uid="uid://hnsokk4mekj1" path="res://objects/map/blocades_after_delivery.gd" id="4_rfmff"]
+[ext_resource type="PackedScene" uid="uid://bslx6r3mrhotw" path="res://objects/staticPrefabs/fence.tscn" id="5_3vee2"]
+[ext_resource type="PackedScene" uid="uid://ivw0vyf0t4d8" path="res://objects/player/car.tscn" id="5_lhr64"]
+[ext_resource type="PackedScene" uid="uid://dawfk48n7sng5" path="res://objects/staticPrefabs/delivery_area.tscn" id="7_14ns0"]
+[ext_resource type="Script" uid="uid://drwc8ifg56ksr" path="res://objects/staticPrefabs/delivery_area_tutorial.gd" id="7_b7gkb"]
+[ext_resource type="Script" uid="uid://b5hin1mtfba1v" path="res://objects/pedestrian/pedestrian_path.gd" id="10_vfop5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lhr64"]
+size = Vector2(24.440674, 43.244408)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vee2"]
+size = Vector2(128, 60.79364)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jklch"]
+size = Vector2(9, 66)
+
+[sub_resource type="Curve2D" id="Curve2D_vxejm"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -294, -28, 0, 0, 0, 0, 66, -22, 0, 0, 0, 0, 979, -17, 0, 0, 0, 0, 1600, -22, 0, 0, 0, 0, 1603, 0, 0, 0, 0, 0, 217, -1, 0, 0, 0, 0, -287, -1, 0, 0, 0, 0, -294, -28)
+}
+point_count = 8
+
+[sub_resource type="Curve2D" id="Curve2D_vfop5"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -173, 135, 0, 0, 0, 0, -172, 326, 0, 0, 0, 0, 671, 332, 0, 0, 0, 0, 676, 137, 0, 0, 0, 0, 1601, 139, 0, 0, 0, 0, 1603, 325, 0, 0, 0, 0, 683, 330, 0, 0, 0, 0, 664, 139, 0, 0, 0, 0, -173, 135)
+}
+point_count = 9
 
 [node name="TutorialLevel" type="Node2D" unique_id=790467396]
 
@@ -11,12 +38,6 @@
 offset_right = 52800.0
 offset_bottom = 2484.0
 color = Color(0.20392157, 0.38039216, 0.21960784, 1)
-
-[node name="Tree" parent="ColorRect" unique_id=1568387038 instance=ExtResource("1_jklch")]
-position = Vector2(1240, 931)
-
-[node name="Tree2" parent="ColorRect" unique_id=1093189776 instance=ExtResource("1_jklch")]
-position = Vector2(978, 931)
 
 [node name="Road" type="Node2D" parent="." unique_id=174947440]
 position = Vector2(-7, 543)
@@ -354,3 +375,598 @@ position = Vector2(-96.00003, 815)
 rotation = 1.5707964
 scale = Vector2(4, 4)
 texture = ExtResource("4_3vee2")
+
+[node name="Area2D" type="StaticBody2D" parent="Parking" unique_id=1307038255]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Parking/Area2D" unique_id=2066739457]
+position = Vector2(-31.981232, 814.6537)
+scale = Vector2(14.403758, 18.469273)
+shape = SubResource("RectangleShape2D_lhr64")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Parking/Area2D" unique_id=1903294455]
+position = Vector2(-272.00003, 645.19995)
+scale = Vector2(1, 7.56)
+shape = SubResource("RectangleShape2D_3vee2")
+
+[node name="Blocades" type="Node2D" parent="." unique_id=1934858840]
+
+[node name="Blockade10" type="StaticBody2D" parent="Blocades" unique_id=2116726037]
+position = Vector2(1130, 1042)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocades/Blockade10" unique_id=1377872490]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_jklch")
+
+[node name="ColorRect3" type="ColorRect" parent="Blocades/Blockade10" unique_id=701110989]
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 50.0
+color = Color(0.2847639, 0.29775608, 0.34666047, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Blocades/Blockade10" unique_id=656609324]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 6.0
+offset_bottom = 50.0
+color = Color(0.38039038, 0.39699984, 0.45504516, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Blocades/Blockade10" unique_id=1557328237]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 50.0
+color = Color(0.7007, 0.7191799, 0.77, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Blocades/Blockade10" unique_id=1646079279]
+offset_left = -4.0
+offset_top = 30.0
+offset_right = 5.0
+offset_bottom = 36.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Blocades/Blockade10" unique_id=718901593]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 4.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="Blockade11" type="StaticBody2D" parent="Blocades" unique_id=1146514901]
+position = Vector2(1130, 1128)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocades/Blockade11" unique_id=259488810]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_jklch")
+
+[node name="ColorRect3" type="ColorRect" parent="Blocades/Blockade11" unique_id=1884160176]
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 50.0
+color = Color(0.2847639, 0.29775608, 0.34666047, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Blocades/Blockade11" unique_id=1937699411]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 6.0
+offset_bottom = 50.0
+color = Color(0.38039038, 0.39699984, 0.45504516, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Blocades/Blockade11" unique_id=693135192]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 50.0
+color = Color(0.7007, 0.7191799, 0.77, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Blocades/Blockade11" unique_id=1778830220]
+offset_left = -4.0
+offset_top = 30.0
+offset_right = 5.0
+offset_bottom = 36.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Blocades/Blockade11" unique_id=1431300060]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 4.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="Blockade12" type="StaticBody2D" parent="Blocades" unique_id=240013557]
+position = Vector2(1131, 1220)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocades/Blockade12" unique_id=2130037469]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_jklch")
+
+[node name="ColorRect3" type="ColorRect" parent="Blocades/Blockade12" unique_id=1349165798]
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 50.0
+color = Color(0.2847639, 0.29775608, 0.34666047, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Blocades/Blockade12" unique_id=1614754872]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 6.0
+offset_bottom = 50.0
+color = Color(0.38039038, 0.39699984, 0.45504516, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Blocades/Blockade12" unique_id=192418355]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 50.0
+color = Color(0.7007, 0.7191799, 0.77, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Blocades/Blockade12" unique_id=1796363664]
+offset_left = -4.0
+offset_top = 30.0
+offset_right = 5.0
+offset_bottom = 36.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Blocades/Blockade12" unique_id=1172791454]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 4.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="BlocadesAfterDelivery" type="Node2D" parent="Blocades" unique_id=1495506959]
+script = ExtResource("4_rfmff")
+
+[node name="Blockade13" type="StaticBody2D" parent="Blocades/BlocadesAfterDelivery" unique_id=509055117]
+position = Vector2(3094, 1035)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocades/BlocadesAfterDelivery/Blockade13" unique_id=841889795]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_jklch")
+
+[node name="ColorRect3" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade13" unique_id=1055154175]
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 50.0
+color = Color(0.2847639, 0.29775608, 0.34666047, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade13" unique_id=293142298]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 6.0
+offset_bottom = 50.0
+color = Color(0.38039038, 0.39699984, 0.45504516, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade13" unique_id=1025033790]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 50.0
+color = Color(0.7007, 0.7191799, 0.77, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade13" unique_id=698099631]
+offset_left = -4.0
+offset_top = 30.0
+offset_right = 5.0
+offset_bottom = 36.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade13" unique_id=1324403000]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 4.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="Blockade14" type="StaticBody2D" parent="Blocades/BlocadesAfterDelivery" unique_id=1112612492]
+position = Vector2(3094, 1121)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocades/BlocadesAfterDelivery/Blockade14" unique_id=1126329247]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_jklch")
+
+[node name="ColorRect3" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade14" unique_id=768307005]
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 50.0
+color = Color(0.2847639, 0.29775608, 0.34666047, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade14" unique_id=1023951222]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 6.0
+offset_bottom = 50.0
+color = Color(0.38039038, 0.39699984, 0.45504516, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade14" unique_id=389754097]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 50.0
+color = Color(0.7007, 0.7191799, 0.77, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade14" unique_id=2047449235]
+offset_left = -4.0
+offset_top = 30.0
+offset_right = 5.0
+offset_bottom = 36.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade14" unique_id=602494822]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 4.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="Blockade15" type="StaticBody2D" parent="Blocades/BlocadesAfterDelivery" unique_id=1845813984]
+position = Vector2(3095, 1213)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocades/BlocadesAfterDelivery/Blockade15" unique_id=1301295673]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_jklch")
+
+[node name="ColorRect3" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade15" unique_id=432758550]
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 50.0
+color = Color(0.2847639, 0.29775608, 0.34666047, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade15" unique_id=308425635]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 6.0
+offset_bottom = 50.0
+color = Color(0.38039038, 0.39699984, 0.45504516, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade15" unique_id=1212783691]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 50.0
+color = Color(0.7007, 0.7191799, 0.77, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade15" unique_id=904632744]
+offset_left = -4.0
+offset_top = 30.0
+offset_right = 5.0
+offset_bottom = 36.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade15" unique_id=1424701774]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 4.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="Blockade16" type="StaticBody2D" parent="Blocades/BlocadesAfterDelivery" unique_id=980145830]
+position = Vector2(3094, 767)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocades/BlocadesAfterDelivery/Blockade16" unique_id=1023025419]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_jklch")
+
+[node name="ColorRect3" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade16" unique_id=741029779]
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 50.0
+color = Color(0.2847639, 0.29775608, 0.34666047, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade16" unique_id=146571934]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 6.0
+offset_bottom = 50.0
+color = Color(0.38039038, 0.39699984, 0.45504516, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade16" unique_id=1475780701]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 50.0
+color = Color(0.7007, 0.7191799, 0.77, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade16" unique_id=1242715647]
+offset_left = -4.0
+offset_top = 30.0
+offset_right = 5.0
+offset_bottom = 36.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade16" unique_id=397816531]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 4.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="Blockade17" type="StaticBody2D" parent="Blocades/BlocadesAfterDelivery" unique_id=636906787]
+position = Vector2(3094, 853)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocades/BlocadesAfterDelivery/Blockade17" unique_id=984440359]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_jklch")
+
+[node name="ColorRect3" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade17" unique_id=699159907]
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 50.0
+color = Color(0.2847639, 0.29775608, 0.34666047, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade17" unique_id=1853470722]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 6.0
+offset_bottom = 50.0
+color = Color(0.38039038, 0.39699984, 0.45504516, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade17" unique_id=1357845731]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 50.0
+color = Color(0.7007, 0.7191799, 0.77, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade17" unique_id=1849285982]
+offset_left = -4.0
+offset_top = 30.0
+offset_right = 5.0
+offset_bottom = 36.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade17" unique_id=1277872840]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 4.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="Blockade18" type="StaticBody2D" parent="Blocades/BlocadesAfterDelivery" unique_id=2074109217]
+position = Vector2(3095, 945)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocades/BlocadesAfterDelivery/Blockade18" unique_id=1723151570]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_jklch")
+
+[node name="ColorRect3" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade18" unique_id=1681619078]
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 50.0
+color = Color(0.2847639, 0.29775608, 0.34666047, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade18" unique_id=623594102]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 6.0
+offset_bottom = 50.0
+color = Color(0.38039038, 0.39699984, 0.45504516, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade18" unique_id=1092623663]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 50.0
+color = Color(0.7007, 0.7191799, 0.77, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade18" unique_id=1136923485]
+offset_left = -4.0
+offset_top = 30.0
+offset_right = 5.0
+offset_bottom = 36.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade18" unique_id=280691333]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 4.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="Blockade19" type="StaticBody2D" parent="Blocades/BlocadesAfterDelivery" unique_id=1688588175]
+position = Vector2(3094, 1305)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocades/BlocadesAfterDelivery/Blockade19" unique_id=1521658542]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_jklch")
+
+[node name="ColorRect3" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade19" unique_id=1707125128]
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 50.0
+color = Color(0.2847639, 0.29775608, 0.34666047, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade19" unique_id=709528293]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 6.0
+offset_bottom = 50.0
+color = Color(0.38039038, 0.39699984, 0.45504516, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade19" unique_id=927443311]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 50.0
+color = Color(0.7007, 0.7191799, 0.77, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade19" unique_id=2067353797]
+offset_left = -4.0
+offset_top = 30.0
+offset_right = 5.0
+offset_bottom = 36.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade19" unique_id=974819625]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 4.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="Blockade20" type="StaticBody2D" parent="Blocades/BlocadesAfterDelivery" unique_id=629321110]
+position = Vector2(3094, 1391)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocades/BlocadesAfterDelivery/Blockade20" unique_id=1489096000]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_jklch")
+
+[node name="ColorRect3" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade20" unique_id=1506582268]
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 50.0
+color = Color(0.2847639, 0.29775608, 0.34666047, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade20" unique_id=1679068362]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 6.0
+offset_bottom = 50.0
+color = Color(0.38039038, 0.39699984, 0.45504516, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade20" unique_id=1387285687]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 50.0
+color = Color(0.7007, 0.7191799, 0.77, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade20" unique_id=114420905]
+offset_left = -4.0
+offset_top = 30.0
+offset_right = 5.0
+offset_bottom = 36.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade20" unique_id=1867133536]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 4.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="Blockade21" type="StaticBody2D" parent="Blocades/BlocadesAfterDelivery" unique_id=1773837510]
+position = Vector2(3095, 1483)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocades/BlocadesAfterDelivery/Blockade21" unique_id=37410214]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_jklch")
+
+[node name="ColorRect3" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade21" unique_id=504326794]
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 50.0
+color = Color(0.2847639, 0.29775608, 0.34666047, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade21" unique_id=252951165]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 6.0
+offset_bottom = 50.0
+color = Color(0.38039038, 0.39699984, 0.45504516, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade21" unique_id=1648135956]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 50.0
+color = Color(0.7007, 0.7191799, 0.77, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade21" unique_id=1565492650]
+offset_left = -4.0
+offset_top = 30.0
+offset_right = 5.0
+offset_bottom = 36.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade21" unique_id=1858594030]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 4.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="Trees" type="Node2D" parent="." unique_id=1523929715]
+
+[node name="Tree" parent="Trees" unique_id=1568387038 instance=ExtResource("1_jklch")]
+position = Vector2(1240, 931)
+
+[node name="Tree2" parent="Trees" unique_id=1093189776 instance=ExtResource("1_jklch")]
+position = Vector2(978, 931)
+
+[node name="Tree3" parent="Trees" unique_id=1447681312 instance=ExtResource("1_jklch")]
+position = Vector2(741, 924)
+
+[node name="Tree4" parent="Trees" unique_id=889924285 instance=ExtResource("1_jklch")]
+position = Vector2(507, 920)
+
+[node name="Tree5" parent="Trees" unique_id=270542566 instance=ExtResource("1_jklch")]
+position = Vector2(624, 742)
+
+[node name="Tree6" parent="Trees" unique_id=281123814 instance=ExtResource("1_jklch")]
+position = Vector2(738, 566)
+
+[node name="Tree7" parent="Trees" unique_id=1343618165 instance=ExtResource("1_jklch")]
+position = Vector2(545, 519)
+
+[node name="Tree8" parent="Trees" unique_id=904153482 instance=ExtResource("1_jklch")]
+position = Vector2(743, 366)
+
+[node name="Fences" type="Node2D" parent="." unique_id=505767292]
+
+[node name="Fence" parent="Fences" unique_id=2094851037 instance=ExtResource("5_3vee2")]
+position = Vector2(1132, 1334)
+rotation = 1.5707964
+
+[node name="Fence2" parent="Fences" unique_id=350994089 instance=ExtResource("5_3vee2")]
+position = Vector2(1132, 1444)
+rotation = 1.5707964
+
+[node name="Fence3" parent="Fences" unique_id=389938211 instance=ExtResource("5_3vee2")]
+position = Vector2(1132, 1552)
+rotation = 1.5707964
+
+[node name="Fence4" parent="Fences" unique_id=2070833678 instance=ExtResource("5_3vee2")]
+position = Vector2(1130, 968)
+rotation = 1.5707964
+
+[node name="Fence5" parent="Fences" unique_id=1734611762 instance=ExtResource("5_3vee2")]
+position = Vector2(1130, 858)
+rotation = 1.5707964
+
+[node name="DeliveryArea" parent="." unique_id=256333372 instance=ExtResource("7_14ns0")]
+position = Vector2(2897, 1033)
+rotation = -3.1415925
+script = ExtResource("7_b7gkb")
+active = true
+
+[node name="Car" parent="." unique_id=187657220 instance=ExtResource("5_lhr64")]
+position = Vector2(1374, 747)
+
+[node name="PedestrianPath" type="Path2D" parent="." unique_id=526315792]
+position = Vector2(3431, 1065)
+curve = SubResource("Curve2D_vxejm")
+script = ExtResource("10_vfop5")
+
+[node name="PedestrianPath3" type="Path2D" parent="." unique_id=512634252]
+position = Vector2(3432, 921)
+curve = SubResource("Curve2D_vfop5")
+script = ExtResource("10_vfop5")
+
+[node name="PedestrianPath2" type="Path2D" parent="." unique_id=1365596857]
+position = Vector2(3426, 1263)
+curve = SubResource("Curve2D_vxejm")
+script = ExtResource("10_vfop5")
+
+[editable path="Car"]
