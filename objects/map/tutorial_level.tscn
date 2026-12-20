@@ -1,14 +1,14 @@
-[gd_scene format=3 uid="uid://dpgul0kpua367"]
+[gd_scene format=3 uid="uid://ufrt27xgrxu4"]
 
 [ext_resource type="Texture2D" uid="uid://cneh34n70c8e3" path="res://assets/sprites/map/road.png" id="1_2n8ly"]
 [ext_resource type="PackedScene" uid="uid://d2hfhmujkc2y1" path="res://objects/staticPrefabs/tree.tscn" id="1_jklch"]
 [ext_resource type="Texture2D" uid="uid://bhj4arddp0aah" path="res://assets/sprites/map/intersection303.png" id="2_lhr64"]
 [ext_resource type="Texture2D" uid="uid://bv6aquao2gac7" path="res://assets/sprites/map/auchon.png" id="4_3vee2"]
-[ext_resource type="Script" uid="uid://hnsokk4mekj1" path="res://objects/map/blocades_after_delivery.gd" id="4_rfmff"]
-[ext_resource type="PackedScene" uid="uid://bslx6r3mrhotw" path="res://objects/staticPrefabs/fence.tscn" id="5_3vee2"]
+[ext_resource type="Script" path="res://objects/map/blocades_after_delivery.gd" id="4_rfmff"]
+[ext_resource type="PackedScene" path="res://objects/staticPrefabs/fence.tscn" id="5_3vee2"]
 [ext_resource type="PackedScene" uid="uid://ivw0vyf0t4d8" path="res://objects/player/car.tscn" id="5_lhr64"]
 [ext_resource type="PackedScene" uid="uid://dawfk48n7sng5" path="res://objects/staticPrefabs/delivery_area.tscn" id="7_14ns0"]
-[ext_resource type="Script" uid="uid://drwc8ifg56ksr" path="res://objects/staticPrefabs/delivery_area_tutorial.gd" id="7_b7gkb"]
+[ext_resource type="Script" path="res://objects/staticPrefabs/delivery_area_tutorial.gd" id="7_b7gkb"]
 [ext_resource type="Script" uid="uid://b5hin1mtfba1v" path="res://objects/pedestrian/pedestrian_path.gd" id="10_vfop5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lhr64"]
@@ -36,6 +36,18 @@ point_count = 9
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1675150515]
 offset_right = 52800.0
+offset_bottom = 2484.0
+color = Color(0.20392157, 0.38039216, 0.21960784, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1644366804]
+offset_left = -220.0
+offset_right = 52580.0
+offset_bottom = 2484.0
+color = Color(0.20392157, 0.38039216, 0.21960784, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1234207421]
+offset_left = -440.0
+offset_right = 52360.0
 offset_bottom = 2484.0
 color = Color(0.20392157, 0.38039216, 0.21960784, 1)
 
@@ -287,6 +299,7 @@ offset_right = -294.38785
 offset_bottom = 578.5156
 scale = Vector2(7.976627, 4.571697)
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="Parking" type="ColorRect" parent="Parking" unique_id=163833587]
 offset_left = -336.00003
@@ -294,6 +307,7 @@ offset_top = 1155.0
 offset_right = -298.00003
 offset_bottom = 1217.0
 rotation = 6.2831855
+metadata/_edit_use_anchors_ = true
 
 [node name="black" type="ColorRect" parent="Parking/Parking" unique_id=1650810213]
 layout_mode = 0
@@ -307,6 +321,7 @@ offset_left = -301.00003
 offset_top = 1155.0
 offset_right = -263.00003
 offset_bottom = 1217.0
+metadata/_edit_use_anchors_ = true
 
 [node name="black" type="ColorRect" parent="Parking/Parking2" unique_id=1574912041]
 layout_mode = 0
@@ -321,6 +336,7 @@ offset_top = 956.0
 offset_right = -188.00003
 offset_bottom = 1018.0
 rotation = 3.1415927
+metadata/_edit_use_anchors_ = true
 
 [node name="black" type="ColorRect" parent="Parking/Parking3" unique_id=1241465853]
 layout_mode = 0
@@ -328,6 +344,7 @@ offset_left = 3.0
 offset_right = 35.0
 offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="Parking5" type="ColorRect" parent="Parking" unique_id=1367601071]
 offset_left = -261.00003
@@ -335,6 +352,7 @@ offset_top = 956.0
 offset_right = -223.00003
 offset_bottom = 1018.0
 rotation = 3.1415927
+metadata/_edit_use_anchors_ = true
 
 [node name="black" type="ColorRect" parent="Parking/Parking5" unique_id=1352956264]
 layout_mode = 0
@@ -342,6 +360,7 @@ offset_left = 3.0
 offset_right = 35.0
 offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="Parking6" type="ColorRect" parent="Parking" unique_id=1281813729]
 offset_left = -296.00003
@@ -349,6 +368,7 @@ offset_top = 956.0
 offset_right = -258.00003
 offset_bottom = 1018.0
 rotation = 3.1415927
+metadata/_edit_use_anchors_ = true
 
 [node name="black" type="ColorRect" parent="Parking/Parking6" unique_id=492625706]
 layout_mode = 0
@@ -356,12 +376,14 @@ offset_left = 3.0
 offset_right = 35.0
 offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="Parking4" type="ColorRect" parent="Parking" unique_id=2133062205]
 offset_left = -266.00003
 offset_top = 1155.0
 offset_right = -228.00003
 offset_bottom = 1217.0
+metadata/_edit_use_anchors_ = true
 
 [node name="black" type="ColorRect" parent="Parking/Parking4" unique_id=1255787371]
 layout_mode = 0
@@ -369,6 +391,7 @@ offset_left = 3.0
 offset_right = 35.0
 offset_bottom = 59.0
 color = Color(0.17254902, 0.18039216, 0.1882353, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Parking" unique_id=949111189]
 position = Vector2(-96.00003, 815)
@@ -687,6 +710,48 @@ offset_right = 5.0
 offset_bottom = 4.0
 color = Color(0.5294951, 0.5468256, 0.61114186, 1)
 
+[node name="Blockade22" type="StaticBody2D" parent="Blocades/BlocadesAfterDelivery" unique_id=1901940521]
+position = Vector2(3094, 683)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocades/BlocadesAfterDelivery/Blockade22" unique_id=1446966759]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_jklch")
+
+[node name="ColorRect3" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade22" unique_id=1338967764]
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 50.0
+color = Color(0.2847639, 0.29775608, 0.34666047, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade22" unique_id=1305763251]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 6.0
+offset_bottom = 50.0
+color = Color(0.38039038, 0.39699984, 0.45504516, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade22" unique_id=1629345508]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 50.0
+color = Color(0.7007, 0.7191799, 0.77, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade22" unique_id=339653627]
+offset_left = -4.0
+offset_top = 30.0
+offset_right = 5.0
+offset_bottom = 36.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Blocades/BlocadesAfterDelivery/Blockade22" unique_id=594054728]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 4.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
 [node name="Blockade17" type="StaticBody2D" parent="Blocades/BlocadesAfterDelivery" unique_id=636906787]
 position = Vector2(3094, 853)
 
@@ -923,19 +988,1006 @@ position = Vector2(545, 519)
 [node name="Tree8" parent="Trees" unique_id=904153482 instance=ExtResource("1_jklch")]
 position = Vector2(743, 366)
 
+[node name="Tree9" parent="Trees" unique_id=875026088 instance=ExtResource("1_jklch")]
+position = Vector2(1024, 1920)
+
+[node name="Tree10" parent="Trees" unique_id=1480937368 instance=ExtResource("1_jklch")]
+position = Vector2(790, 1916)
+
+[node name="Tree11" parent="Trees" unique_id=1423417667 instance=ExtResource("1_jklch")]
+position = Vector2(907, 1738)
+
+[node name="Tree12" parent="Trees" unique_id=269642310 instance=ExtResource("1_jklch")]
+position = Vector2(1021, 1562)
+
+[node name="Tree13" parent="Trees" unique_id=1662643623 instance=ExtResource("1_jklch")]
+position = Vector2(828, 1515)
+
+[node name="Tree14" parent="Trees" unique_id=373450191 instance=ExtResource("1_jklch")]
+position = Vector2(1026, 1362)
+
+[node name="Tree15" parent="Trees" unique_id=1764647328 instance=ExtResource("1_jklch")]
+position = Vector2(718, 1724)
+
+[node name="Tree16" parent="Trees" unique_id=422919696 instance=ExtResource("1_jklch")]
+position = Vector2(484, 1720)
+
+[node name="Tree17" parent="Trees" unique_id=734062412 instance=ExtResource("1_jklch")]
+position = Vector2(601, 1542)
+
+[node name="Tree18" parent="Trees" unique_id=68929917 instance=ExtResource("1_jklch")]
+position = Vector2(715, 1366)
+
+[node name="Tree19" parent="Trees" unique_id=1979213340 instance=ExtResource("1_jklch")]
+position = Vector2(522, 1319)
+
+[node name="Tree20" parent="Trees" unique_id=203496330 instance=ExtResource("1_jklch")]
+position = Vector2(1929, 2049)
+
+[node name="Tree21" parent="Trees" unique_id=1792400270 instance=ExtResource("1_jklch")]
+position = Vector2(755, 2033)
+
+[node name="Tree22" parent="Trees" unique_id=917402428 instance=ExtResource("1_jklch")]
+position = Vector2(1625, 2077)
+
+[node name="Tree23" parent="Trees" unique_id=1577662457 instance=ExtResource("1_jklch")]
+position = Vector2(1739, 1901)
+
+[node name="Tree24" parent="Trees" unique_id=1950390767 instance=ExtResource("1_jklch")]
+position = Vector2(1546, 1854)
+
+[node name="Tree25" parent="Trees" unique_id=1596457539 instance=ExtResource("1_jklch")]
+position = Vector2(1744, 1701)
+
+[node name="Tree26" parent="Trees" unique_id=1857291780 instance=ExtResource("1_jklch")]
+position = Vector2(1436, 2063)
+
+[node name="Tree27" parent="Trees" unique_id=213408802 instance=ExtResource("1_jklch")]
+position = Vector2(1202, 2059)
+
+[node name="Tree28" parent="Trees" unique_id=508650104 instance=ExtResource("1_jklch")]
+position = Vector2(1319, 1881)
+
+[node name="Tree29" parent="Trees" unique_id=69616007 instance=ExtResource("1_jklch")]
+position = Vector2(1433, 1705)
+
+[node name="Tree30" parent="Trees" unique_id=2078824140 instance=ExtResource("1_jklch")]
+position = Vector2(1240, 1658)
+
+[node name="Tree31" parent="Trees" unique_id=1027430334 instance=ExtResource("1_jklch")]
+position = Vector2(2472, 2018)
+
+[node name="Tree32" parent="Trees" unique_id=1804741251 instance=ExtResource("1_jklch")]
+position = Vector2(2238, 2014)
+
+[node name="Tree33" parent="Trees" unique_id=1616302091 instance=ExtResource("1_jklch")]
+position = Vector2(2355, 1836)
+
+[node name="Tree34" parent="Trees" unique_id=970922590 instance=ExtResource("1_jklch")]
+position = Vector2(2469, 1660)
+
+[node name="Tree35" parent="Trees" unique_id=77428879 instance=ExtResource("1_jklch")]
+position = Vector2(2276, 1613)
+
+[node name="Tree37" parent="Trees" unique_id=1033790972 instance=ExtResource("1_jklch")]
+position = Vector2(2166, 1822)
+
+[node name="Tree38" parent="Trees" unique_id=2121252116 instance=ExtResource("1_jklch")]
+position = Vector2(1932, 1818)
+
+[node name="Tree39" parent="Trees" unique_id=579450723 instance=ExtResource("1_jklch")]
+position = Vector2(2049, 1640)
+
+[node name="Tree44" parent="Trees" unique_id=127948487 instance=ExtResource("1_jklch")]
+position = Vector2(3077, 1986)
+
+[node name="Tree45" parent="Trees" unique_id=739356942 instance=ExtResource("1_jklch")]
+position = Vector2(3191, 1810)
+
+[node name="Tree46" parent="Trees" unique_id=461864449 instance=ExtResource("1_jklch")]
+position = Vector2(2998, 1763)
+
+[node name="Tree47" parent="Trees" unique_id=558427526 instance=ExtResource("1_jklch")]
+position = Vector2(3196, 1610)
+
+[node name="Tree48" parent="Trees" unique_id=1637998913 instance=ExtResource("1_jklch")]
+position = Vector2(2888, 1972)
+
+[node name="Tree49" parent="Trees" unique_id=1478218204 instance=ExtResource("1_jklch")]
+position = Vector2(2654, 1968)
+
+[node name="Tree50" parent="Trees" unique_id=184613481 instance=ExtResource("1_jklch")]
+position = Vector2(2771, 1790)
+
+[node name="Tree51" parent="Trees" unique_id=1241794396 instance=ExtResource("1_jklch")]
+position = Vector2(2885, 1614)
+
+[node name="Tree52" parent="Trees" unique_id=1660284156 instance=ExtResource("1_jklch")]
+position = Vector2(2692, 1567)
+
+[node name="Tree53" parent="Trees" unique_id=434436836 instance=ExtResource("1_jklch")]
+position = Vector2(3858, 2016)
+
+[node name="Tree54" parent="Trees" unique_id=1363966185 instance=ExtResource("1_jklch")]
+position = Vector2(3624, 2012)
+
+[node name="Tree55" parent="Trees" unique_id=557871578 instance=ExtResource("1_jklch")]
+position = Vector2(3741, 1834)
+
+[node name="Tree56" parent="Trees" unique_id=1317735262 instance=ExtResource("1_jklch")]
+position = Vector2(3855, 1658)
+
+[node name="Tree57" parent="Trees" unique_id=1515616239 instance=ExtResource("1_jklch")]
+position = Vector2(3662, 1611)
+
+[node name="Tree59" parent="Trees" unique_id=70450590 instance=ExtResource("1_jklch")]
+position = Vector2(3552, 1820)
+
+[node name="Tree60" parent="Trees" unique_id=1698667893 instance=ExtResource("1_jklch")]
+position = Vector2(3318, 1816)
+
+[node name="Tree61" parent="Trees" unique_id=1274860847 instance=ExtResource("1_jklch")]
+position = Vector2(3435, 1638)
+
+[node name="Tree64" parent="Trees" unique_id=460669969 instance=ExtResource("1_jklch")]
+position = Vector2(4508, 2047)
+
+[node name="Tree65" parent="Trees" unique_id=1139493254 instance=ExtResource("1_jklch")]
+position = Vector2(4274, 2043)
+
+[node name="Tree66" parent="Trees" unique_id=407097899 instance=ExtResource("1_jklch")]
+position = Vector2(4391, 1865)
+
+[node name="Tree67" parent="Trees" unique_id=435845854 instance=ExtResource("1_jklch")]
+position = Vector2(4505, 1689)
+
+[node name="Tree68" parent="Trees" unique_id=1974832637 instance=ExtResource("1_jklch")]
+position = Vector2(4312, 1642)
+
+[node name="Tree70" parent="Trees" unique_id=160820059 instance=ExtResource("1_jklch")]
+position = Vector2(4202, 1851)
+
+[node name="Tree71" parent="Trees" unique_id=1424454435 instance=ExtResource("1_jklch")]
+position = Vector2(3968, 1847)
+
+[node name="Tree72" parent="Trees" unique_id=181526968 instance=ExtResource("1_jklch")]
+position = Vector2(4085, 1669)
+
+[node name="Tree58" parent="Trees" unique_id=326795040 instance=ExtResource("1_jklch")]
+position = Vector2(1873, 499)
+
+[node name="Tree62" parent="Trees" unique_id=1917282779 instance=ExtResource("1_jklch")]
+position = Vector2(1756, 317)
+
+[node name="Tree63" parent="Trees" unique_id=563461931 instance=ExtResource("1_jklch")]
+position = Vector2(1845, 99)
+
+[node name="Tree69" parent="Trees" unique_id=1684662831 instance=ExtResource("1_jklch")]
+position = Vector2(2596, 501)
+
+[node name="Tree73" parent="Trees" unique_id=1983411047 instance=ExtResource("1_jklch")]
+position = Vector2(2333, 486)
+
+[node name="Tree74" parent="Trees" unique_id=762266630 instance=ExtResource("1_jklch")]
+position = Vector2(2483, 305)
+
+[node name="Tree75" parent="Trees" unique_id=1141571538 instance=ExtResource("1_jklch")]
+position = Vector2(2458, 100)
+
+[node name="Tree76" parent="Trees" unique_id=427744579 instance=ExtResource("1_jklch")]
+position = Vector2(2143, 85)
+
+[node name="Tree77" parent="Trees" unique_id=2074085178 instance=ExtResource("1_jklch")]
+position = Vector2(2136, 449)
+
+[node name="Tree78" parent="Trees" unique_id=2095330072 instance=ExtResource("1_jklch")]
+position = Vector2(2237, 257)
+
+[node name="Tree79" parent="Trees" unique_id=1969025009 instance=ExtResource("1_jklch")]
+position = Vector2(1991, 261)
+
+[node name="Tree80" parent="Trees" unique_id=1501470600 instance=ExtResource("1_jklch")]
+position = Vector2(2845, 489)
+
+[node name="Tree81" parent="Trees" unique_id=986672521 instance=ExtResource("1_jklch")]
+position = Vector2(2728, 307)
+
+[node name="Tree82" parent="Trees" unique_id=651734970 instance=ExtResource("1_jklch")]
+position = Vector2(2817, 89)
+
+[node name="Tree83" parent="Trees" unique_id=982730907 instance=ExtResource("1_jklch")]
+position = Vector2(3568, 491)
+
+[node name="Tree84" parent="Trees" unique_id=1955739470 instance=ExtResource("1_jklch")]
+position = Vector2(3305, 476)
+
+[node name="Tree85" parent="Trees" unique_id=642765689 instance=ExtResource("1_jklch")]
+position = Vector2(3455, 295)
+
+[node name="Tree86" parent="Trees" unique_id=1507411612 instance=ExtResource("1_jklch")]
+position = Vector2(3430, 90)
+
+[node name="Tree87" parent="Trees" unique_id=11563986 instance=ExtResource("1_jklch")]
+position = Vector2(3115, 75)
+
+[node name="Tree88" parent="Trees" unique_id=1872725308 instance=ExtResource("1_jklch")]
+position = Vector2(3108, 439)
+
+[node name="Tree89" parent="Trees" unique_id=136048987 instance=ExtResource("1_jklch")]
+position = Vector2(3209, 247)
+
+[node name="Tree90" parent="Trees" unique_id=1882141991 instance=ExtResource("1_jklch")]
+position = Vector2(2963, 251)
+
+[node name="Tree91" parent="Trees" unique_id=1738306599 instance=ExtResource("1_jklch")]
+position = Vector2(3817, 487)
+
+[node name="Tree92" parent="Trees" unique_id=1354591379 instance=ExtResource("1_jklch")]
+position = Vector2(3700, 305)
+
+[node name="Tree93" parent="Trees" unique_id=779095149 instance=ExtResource("1_jklch")]
+position = Vector2(3789, 87)
+
+[node name="Tree94" parent="Trees" unique_id=1756339180 instance=ExtResource("1_jklch")]
+position = Vector2(4540, 489)
+
+[node name="Tree95" parent="Trees" unique_id=1728392002 instance=ExtResource("1_jklch")]
+position = Vector2(4277, 474)
+
+[node name="Tree96" parent="Trees" unique_id=1867786975 instance=ExtResource("1_jklch")]
+position = Vector2(4427, 293)
+
+[node name="Tree97" parent="Trees" unique_id=166288904 instance=ExtResource("1_jklch")]
+position = Vector2(4402, 88)
+
+[node name="Tree98" parent="Trees" unique_id=1063532298 instance=ExtResource("1_jklch")]
+position = Vector2(4087, 73)
+
+[node name="Tree99" parent="Trees" unique_id=1609040363 instance=ExtResource("1_jklch")]
+position = Vector2(4080, 437)
+
+[node name="Tree100" parent="Trees" unique_id=1783139022 instance=ExtResource("1_jklch")]
+position = Vector2(4181, 245)
+
+[node name="Tree101" parent="Trees" unique_id=915658579 instance=ExtResource("1_jklch")]
+position = Vector2(3935, 249)
+
+[node name="Tree102" parent="Trees" unique_id=2033604038 instance=ExtResource("1_jklch")]
+position = Vector2(4780, 507)
+
+[node name="Tree103" parent="Trees" unique_id=1262595240 instance=ExtResource("1_jklch")]
+position = Vector2(4663, 325)
+
+[node name="Tree104" parent="Trees" unique_id=610621642 instance=ExtResource("1_jklch")]
+position = Vector2(4752, 107)
+
+[node name="Tree105" parent="Trees" unique_id=1358226904 instance=ExtResource("1_jklch")]
+position = Vector2(5503, 509)
+
+[node name="Tree106" parent="Trees" unique_id=1759966872 instance=ExtResource("1_jklch")]
+position = Vector2(5240, 494)
+
+[node name="Tree107" parent="Trees" unique_id=1186214801 instance=ExtResource("1_jklch")]
+position = Vector2(5390, 313)
+
+[node name="Tree108" parent="Trees" unique_id=1479019401 instance=ExtResource("1_jklch")]
+position = Vector2(5365, 108)
+
+[node name="Tree109" parent="Trees" unique_id=1289487134 instance=ExtResource("1_jklch")]
+position = Vector2(5050, 93)
+
+[node name="Tree110" parent="Trees" unique_id=326400483 instance=ExtResource("1_jklch")]
+position = Vector2(5043, 457)
+
+[node name="Tree111" parent="Trees" unique_id=34679307 instance=ExtResource("1_jklch")]
+position = Vector2(5144, 265)
+
+[node name="Tree112" parent="Trees" unique_id=1841286704 instance=ExtResource("1_jklch")]
+position = Vector2(4898, 269)
+
+[node name="Tree113" parent="Trees" unique_id=865857117 instance=ExtResource("1_jklch")]
+position = Vector2(5736, 510)
+
+[node name="Tree114" parent="Trees" unique_id=1247085625 instance=ExtResource("1_jklch")]
+position = Vector2(5619, 328)
+
+[node name="Tree115" parent="Trees" unique_id=1736690770 instance=ExtResource("1_jklch")]
+position = Vector2(5708, 110)
+
+[node name="Tree116" parent="Trees" unique_id=967698929 instance=ExtResource("1_jklch")]
+position = Vector2(6459, 512)
+
+[node name="Tree117" parent="Trees" unique_id=202244826 instance=ExtResource("1_jklch")]
+position = Vector2(6196, 497)
+
+[node name="Tree118" parent="Trees" unique_id=1494458912 instance=ExtResource("1_jklch")]
+position = Vector2(6346, 316)
+
+[node name="Tree119" parent="Trees" unique_id=2101853980 instance=ExtResource("1_jklch")]
+position = Vector2(6321, 111)
+
+[node name="Tree120" parent="Trees" unique_id=408611269 instance=ExtResource("1_jklch")]
+position = Vector2(6006, 96)
+
+[node name="Tree121" parent="Trees" unique_id=2052093552 instance=ExtResource("1_jklch")]
+position = Vector2(5999, 460)
+
+[node name="Tree122" parent="Trees" unique_id=2134904268 instance=ExtResource("1_jklch")]
+position = Vector2(6100, 268)
+
+[node name="Tree123" parent="Trees" unique_id=1137407518 instance=ExtResource("1_jklch")]
+position = Vector2(5854, 272)
+
+[node name="Tree124" parent="Trees" unique_id=525366946 instance=ExtResource("1_jklch")]
+position = Vector2(6699, 497)
+
+[node name="Tree125" parent="Trees" unique_id=327478406 instance=ExtResource("1_jklch")]
+position = Vector2(6582, 315)
+
+[node name="Tree126" parent="Trees" unique_id=1221666338 instance=ExtResource("1_jklch")]
+position = Vector2(6671, 97)
+
+[node name="Tree127" parent="Trees" unique_id=2135673971 instance=ExtResource("1_jklch")]
+position = Vector2(7422, 499)
+
+[node name="Tree128" parent="Trees" unique_id=690785355 instance=ExtResource("1_jklch")]
+position = Vector2(7159, 484)
+
+[node name="Tree129" parent="Trees" unique_id=1774343169 instance=ExtResource("1_jklch")]
+position = Vector2(7309, 303)
+
+[node name="Tree130" parent="Trees" unique_id=1114710823 instance=ExtResource("1_jklch")]
+position = Vector2(7284, 98)
+
+[node name="Tree131" parent="Trees" unique_id=494044843 instance=ExtResource("1_jklch")]
+position = Vector2(6969, 83)
+
+[node name="Tree132" parent="Trees" unique_id=1241899599 instance=ExtResource("1_jklch")]
+position = Vector2(6962, 447)
+
+[node name="Tree133" parent="Trees" unique_id=1439229819 instance=ExtResource("1_jklch")]
+position = Vector2(7063, 255)
+
+[node name="Tree134" parent="Trees" unique_id=1680322218 instance=ExtResource("1_jklch")]
+position = Vector2(6817, 259)
+
+[node name="Tree135" parent="Trees" unique_id=1023068962 instance=ExtResource("1_jklch")]
+position = Vector2(4841, 2081)
+
+[node name="Tree136" parent="Trees" unique_id=1066395895 instance=ExtResource("1_jklch")]
+position = Vector2(4724, 1899)
+
+[node name="Tree137" parent="Trees" unique_id=1425085676 instance=ExtResource("1_jklch")]
+position = Vector2(4813, 1681)
+
+[node name="Tree138" parent="Trees" unique_id=1042230615 instance=ExtResource("1_jklch")]
+position = Vector2(5564, 2083)
+
+[node name="Tree139" parent="Trees" unique_id=1490475007 instance=ExtResource("1_jklch")]
+position = Vector2(5301, 2068)
+
+[node name="Tree140" parent="Trees" unique_id=2090027259 instance=ExtResource("1_jklch")]
+position = Vector2(5451, 1887)
+
+[node name="Tree141" parent="Trees" unique_id=1255641830 instance=ExtResource("1_jklch")]
+position = Vector2(5426, 1682)
+
+[node name="Tree142" parent="Trees" unique_id=972238924 instance=ExtResource("1_jklch")]
+position = Vector2(5111, 1667)
+
+[node name="Tree143" parent="Trees" unique_id=691083987 instance=ExtResource("1_jklch")]
+position = Vector2(5104, 2031)
+
+[node name="Tree144" parent="Trees" unique_id=1094358765 instance=ExtResource("1_jklch")]
+position = Vector2(5205, 1839)
+
+[node name="Tree145" parent="Trees" unique_id=39831156 instance=ExtResource("1_jklch")]
+position = Vector2(4959, 1843)
+
+[node name="Tree146" parent="Trees" unique_id=1805753928 instance=ExtResource("1_jklch")]
+position = Vector2(5824, 2066)
+
+[node name="Tree147" parent="Trees" unique_id=263771218 instance=ExtResource("1_jklch")]
+position = Vector2(5707, 1884)
+
+[node name="Tree148" parent="Trees" unique_id=1123051442 instance=ExtResource("1_jklch")]
+position = Vector2(5796, 1666)
+
+[node name="Tree149" parent="Trees" unique_id=1434925872 instance=ExtResource("1_jklch")]
+position = Vector2(6547, 2068)
+
+[node name="Tree150" parent="Trees" unique_id=462426190 instance=ExtResource("1_jklch")]
+position = Vector2(6284, 2053)
+
+[node name="Tree151" parent="Trees" unique_id=1554012701 instance=ExtResource("1_jklch")]
+position = Vector2(6434, 1872)
+
+[node name="Tree152" parent="Trees" unique_id=73287325 instance=ExtResource("1_jklch")]
+position = Vector2(6409, 1667)
+
+[node name="Tree153" parent="Trees" unique_id=2035262406 instance=ExtResource("1_jklch")]
+position = Vector2(6094, 1652)
+
+[node name="Tree154" parent="Trees" unique_id=1590639254 instance=ExtResource("1_jklch")]
+position = Vector2(6087, 2016)
+
+[node name="Tree155" parent="Trees" unique_id=147275533 instance=ExtResource("1_jklch")]
+position = Vector2(6188, 1824)
+
+[node name="Tree156" parent="Trees" unique_id=1129053150 instance=ExtResource("1_jklch")]
+position = Vector2(5942, 1828)
+
+[node name="Tree157" parent="Trees" unique_id=655254983 instance=ExtResource("1_jklch")]
+position = Vector2(6785, 2084)
+
+[node name="Tree158" parent="Trees" unique_id=271357707 instance=ExtResource("1_jklch")]
+position = Vector2(6668, 1902)
+
+[node name="Tree159" parent="Trees" unique_id=1593394164 instance=ExtResource("1_jklch")]
+position = Vector2(6757, 1684)
+
+[node name="Tree160" parent="Trees" unique_id=1862602906 instance=ExtResource("1_jklch")]
+position = Vector2(7508, 2086)
+
+[node name="Tree161" parent="Trees" unique_id=1431510006 instance=ExtResource("1_jklch")]
+position = Vector2(7245, 2071)
+
+[node name="Tree162" parent="Trees" unique_id=1237005204 instance=ExtResource("1_jklch")]
+position = Vector2(7395, 1890)
+
+[node name="Tree163" parent="Trees" unique_id=1488367296 instance=ExtResource("1_jklch")]
+position = Vector2(7370, 1685)
+
+[node name="Tree164" parent="Trees" unique_id=410157739 instance=ExtResource("1_jklch")]
+position = Vector2(7055, 1670)
+
+[node name="Tree165" parent="Trees" unique_id=1382184647 instance=ExtResource("1_jklch")]
+position = Vector2(7048, 2034)
+
+[node name="Tree166" parent="Trees" unique_id=652983381 instance=ExtResource("1_jklch")]
+position = Vector2(7149, 1842)
+
+[node name="Tree167" parent="Trees" unique_id=1235007671 instance=ExtResource("1_jklch")]
+position = Vector2(6903, 1846)
+
 [node name="Fences" type="Node2D" parent="." unique_id=505767292]
 
 [node name="Fence" parent="Fences" unique_id=2094851037 instance=ExtResource("5_3vee2")]
 position = Vector2(1132, 1334)
 rotation = 1.5707964
 
+[node name="Fence6" parent="Fences" unique_id=567629783 instance=ExtResource("5_3vee2")]
+position = Vector2(3043, 1543)
+rotation = 3.1415927
+
+[node name="Fence7" parent="Fences" unique_id=1781826971 instance=ExtResource("5_3vee2")]
+position = Vector2(2933, 1543)
+rotation = 3.1415927
+
+[node name="Fence8" parent="Fences" unique_id=1575506030 instance=ExtResource("5_3vee2")]
+position = Vector2(2824, 1543)
+rotation = 3.1415927
+
+[node name="Fence9" parent="Fences" unique_id=2003093990 instance=ExtResource("5_3vee2")]
+position = Vector2(2714, 1543)
+rotation = 3.1415927
+
+[node name="Fence10" parent="Fences" unique_id=946650455 instance=ExtResource("5_3vee2")]
+position = Vector2(2604, 1543)
+rotation = 3.1415927
+
+[node name="Fence11" parent="Fences" unique_id=2064321777 instance=ExtResource("5_3vee2")]
+position = Vector2(2494, 1543)
+rotation = 3.1415927
+
+[node name="Fence12" parent="Fences" unique_id=792601022 instance=ExtResource("5_3vee2")]
+position = Vector2(2385, 1543)
+rotation = 3.1415927
+
+[node name="Fence13" parent="Fences" unique_id=842923650 instance=ExtResource("5_3vee2")]
+position = Vector2(2275, 1543)
+rotation = 3.1415927
+
+[node name="Fence14" parent="Fences" unique_id=124717883 instance=ExtResource("5_3vee2")]
+position = Vector2(2315, 1543)
+rotation = 3.1415927
+
+[node name="Fence15" parent="Fences" unique_id=1230452189 instance=ExtResource("5_3vee2")]
+position = Vector2(2205, 1543)
+rotation = 3.1415927
+
+[node name="Fence16" parent="Fences" unique_id=677124072 instance=ExtResource("5_3vee2")]
+position = Vector2(2096, 1543)
+rotation = 3.1415927
+
+[node name="Fence17" parent="Fences" unique_id=707822306 instance=ExtResource("5_3vee2")]
+position = Vector2(1986, 1543)
+rotation = 3.1415927
+
+[node name="Fence18" parent="Fences" unique_id=1586948048 instance=ExtResource("5_3vee2")]
+position = Vector2(1876, 1543)
+rotation = 3.1415927
+
+[node name="Fence19" parent="Fences" unique_id=1091509324 instance=ExtResource("5_3vee2")]
+position = Vector2(1766, 1543)
+rotation = 3.1415927
+
+[node name="Fence20" parent="Fences" unique_id=83255682 instance=ExtResource("5_3vee2")]
+position = Vector2(1657, 1543)
+rotation = 3.1415927
+
+[node name="Fence21" parent="Fences" unique_id=2114953654 instance=ExtResource("5_3vee2")]
+position = Vector2(1547, 1543)
+rotation = 3.1415927
+
+[node name="Fence38" parent="Fences" unique_id=144095197 instance=ExtResource("5_3vee2")]
+position = Vector2(1437, 1543)
+rotation = 3.1415927
+
+[node name="Fence39" parent="Fences" unique_id=1722031052 instance=ExtResource("5_3vee2")]
+position = Vector2(1327, 1543)
+rotation = 3.1415927
+
+[node name="Fence40" parent="Fences" unique_id=1592262493 instance=ExtResource("5_3vee2")]
+position = Vector2(1217, 1543)
+rotation = 3.1415927
+
+[node name="Fence22" parent="Fences" unique_id=2132876488 instance=ExtResource("5_3vee2")]
+position = Vector2(3225, 652)
+rotation = 3.1415927
+
+[node name="Fence23" parent="Fences" unique_id=781533793 instance=ExtResource("5_3vee2")]
+position = Vector2(3115, 652)
+rotation = 3.1415927
+
+[node name="Fence24" parent="Fences" unique_id=239241203 instance=ExtResource("5_3vee2")]
+position = Vector2(3006, 652)
+rotation = 3.1415927
+
+[node name="Fence25" parent="Fences" unique_id=1567905419 instance=ExtResource("5_3vee2")]
+position = Vector2(2896, 652)
+rotation = 3.1415927
+
+[node name="Fence26" parent="Fences" unique_id=1367849100 instance=ExtResource("5_3vee2")]
+position = Vector2(2786, 652)
+rotation = 3.1415927
+
+[node name="Fence27" parent="Fences" unique_id=874715378 instance=ExtResource("5_3vee2")]
+position = Vector2(2676, 652)
+rotation = 3.1415927
+
+[node name="Fence28" parent="Fences" unique_id=1329185272 instance=ExtResource("5_3vee2")]
+position = Vector2(2567, 652)
+rotation = 3.1415927
+
+[node name="Fence29" parent="Fences" unique_id=1462380864 instance=ExtResource("5_3vee2")]
+position = Vector2(2457, 652)
+rotation = 3.1415927
+
+[node name="Fence30" parent="Fences" unique_id=1372866080 instance=ExtResource("5_3vee2")]
+position = Vector2(2497, 652)
+rotation = 3.1415927
+
+[node name="Fence31" parent="Fences" unique_id=1070121803 instance=ExtResource("5_3vee2")]
+position = Vector2(2387, 652)
+rotation = 3.1415927
+
+[node name="Fence32" parent="Fences" unique_id=1503614056 instance=ExtResource("5_3vee2")]
+position = Vector2(2278, 652)
+rotation = 3.1415927
+
+[node name="Fence33" parent="Fences" unique_id=1759580571 instance=ExtResource("5_3vee2")]
+position = Vector2(2168, 652)
+rotation = 3.1415927
+
+[node name="Fence34" parent="Fences" unique_id=932646817 instance=ExtResource("5_3vee2")]
+position = Vector2(2058, 652)
+rotation = 3.1415927
+
+[node name="Fence35" parent="Fences" unique_id=503393871 instance=ExtResource("5_3vee2")]
+position = Vector2(1948, 652)
+rotation = 3.1415927
+
+[node name="Fence36" parent="Fences" unique_id=1559648581 instance=ExtResource("5_3vee2")]
+position = Vector2(1839, 652)
+rotation = 3.1415927
+
+[node name="Fence37" parent="Fences" unique_id=434160636 instance=ExtResource("5_3vee2")]
+position = Vector2(1729, 652)
+rotation = 3.1415927
+
+[node name="Fence41" parent="Fences" unique_id=1610763643 instance=ExtResource("5_3vee2")]
+position = Vector2(4831, 652)
+rotation = 3.1415927
+
+[node name="Fence42" parent="Fences" unique_id=717879212 instance=ExtResource("5_3vee2")]
+position = Vector2(4721, 652)
+rotation = 3.1415927
+
+[node name="Fence43" parent="Fences" unique_id=1656224824 instance=ExtResource("5_3vee2")]
+position = Vector2(4612, 652)
+rotation = 3.1415927
+
+[node name="Fence44" parent="Fences" unique_id=494664906 instance=ExtResource("5_3vee2")]
+position = Vector2(4502, 652)
+rotation = 3.1415927
+
+[node name="Fence45" parent="Fences" unique_id=173317212 instance=ExtResource("5_3vee2")]
+position = Vector2(4392, 652)
+rotation = 3.1415927
+
+[node name="Fence46" parent="Fences" unique_id=520224428 instance=ExtResource("5_3vee2")]
+position = Vector2(4282, 652)
+rotation = 3.1415927
+
+[node name="Fence47" parent="Fences" unique_id=545005903 instance=ExtResource("5_3vee2")]
+position = Vector2(4173, 652)
+rotation = 3.1415927
+
+[node name="Fence48" parent="Fences" unique_id=311899696 instance=ExtResource("5_3vee2")]
+position = Vector2(4063, 652)
+rotation = 3.1415927
+
+[node name="Fence49" parent="Fences" unique_id=1164361071 instance=ExtResource("5_3vee2")]
+position = Vector2(4103, 652)
+rotation = 3.1415927
+
+[node name="Fence50" parent="Fences" unique_id=1505260558 instance=ExtResource("5_3vee2")]
+position = Vector2(3993, 652)
+rotation = 3.1415927
+
+[node name="Fence51" parent="Fences" unique_id=1318726997 instance=ExtResource("5_3vee2")]
+position = Vector2(3884, 652)
+rotation = 3.1415927
+
+[node name="Fence52" parent="Fences" unique_id=135540958 instance=ExtResource("5_3vee2")]
+position = Vector2(3774, 652)
+rotation = 3.1415927
+
+[node name="Fence53" parent="Fences" unique_id=738969361 instance=ExtResource("5_3vee2")]
+position = Vector2(3664, 652)
+rotation = 3.1415927
+
+[node name="Fence54" parent="Fences" unique_id=1391711798 instance=ExtResource("5_3vee2")]
+position = Vector2(3554, 652)
+rotation = 3.1415927
+
+[node name="Fence55" parent="Fences" unique_id=1675642517 instance=ExtResource("5_3vee2")]
+position = Vector2(3445, 652)
+rotation = 3.1415927
+
+[node name="Fence56" parent="Fences" unique_id=301073175 instance=ExtResource("5_3vee2")]
+position = Vector2(3335, 652)
+rotation = 3.1415927
+
+[node name="Fence57" parent="Fences" unique_id=1718703022 instance=ExtResource("5_3vee2")]
+position = Vector2(6437, 652)
+rotation = 3.1415927
+
+[node name="Fence58" parent="Fences" unique_id=884682251 instance=ExtResource("5_3vee2")]
+position = Vector2(6327, 652)
+rotation = 3.1415927
+
+[node name="Fence59" parent="Fences" unique_id=1168276179 instance=ExtResource("5_3vee2")]
+position = Vector2(6218, 652)
+rotation = 3.1415927
+
+[node name="Fence60" parent="Fences" unique_id=34561230 instance=ExtResource("5_3vee2")]
+position = Vector2(6108, 652)
+rotation = 3.1415927
+
+[node name="Fence61" parent="Fences" unique_id=1937106150 instance=ExtResource("5_3vee2")]
+position = Vector2(5998, 652)
+rotation = 3.1415927
+
+[node name="Fence62" parent="Fences" unique_id=318387620 instance=ExtResource("5_3vee2")]
+position = Vector2(5888, 652)
+rotation = 3.1415927
+
+[node name="Fence63" parent="Fences" unique_id=2059759926 instance=ExtResource("5_3vee2")]
+position = Vector2(5779, 652)
+rotation = 3.1415927
+
+[node name="Fence64" parent="Fences" unique_id=1220003063 instance=ExtResource("5_3vee2")]
+position = Vector2(5669, 652)
+rotation = 3.1415927
+
+[node name="Fence65" parent="Fences" unique_id=1770123314 instance=ExtResource("5_3vee2")]
+position = Vector2(5709, 652)
+rotation = 3.1415927
+
+[node name="Fence66" parent="Fences" unique_id=68365359 instance=ExtResource("5_3vee2")]
+position = Vector2(5599, 652)
+rotation = 3.1415927
+
+[node name="Fence67" parent="Fences" unique_id=1479999286 instance=ExtResource("5_3vee2")]
+position = Vector2(5490, 652)
+rotation = 3.1415927
+
+[node name="Fence68" parent="Fences" unique_id=1703486575 instance=ExtResource("5_3vee2")]
+position = Vector2(5380, 652)
+rotation = 3.1415927
+
+[node name="Fence69" parent="Fences" unique_id=676751690 instance=ExtResource("5_3vee2")]
+position = Vector2(5270, 652)
+rotation = 3.1415927
+
+[node name="Fence70" parent="Fences" unique_id=1352805958 instance=ExtResource("5_3vee2")]
+position = Vector2(5160, 652)
+rotation = 3.1415927
+
+[node name="Fence71" parent="Fences" unique_id=732848889 instance=ExtResource("5_3vee2")]
+position = Vector2(5051, 652)
+rotation = 3.1415927
+
+[node name="Fence72" parent="Fences" unique_id=353178859 instance=ExtResource("5_3vee2")]
+position = Vector2(4941, 652)
+rotation = 3.1415927
+
+[node name="Fence73" parent="Fences" unique_id=2097257696 instance=ExtResource("5_3vee2")]
+position = Vector2(4649, 1543)
+rotation = 3.1415927
+
+[node name="Fence74" parent="Fences" unique_id=2003171884 instance=ExtResource("5_3vee2")]
+position = Vector2(4539, 1543)
+rotation = 3.1415927
+
+[node name="Fence75" parent="Fences" unique_id=1566635591 instance=ExtResource("5_3vee2")]
+position = Vector2(4430, 1543)
+rotation = 3.1415927
+
+[node name="Fence76" parent="Fences" unique_id=1676185466 instance=ExtResource("5_3vee2")]
+position = Vector2(4320, 1543)
+rotation = 3.1415927
+
+[node name="Fence77" parent="Fences" unique_id=942752052 instance=ExtResource("5_3vee2")]
+position = Vector2(4210, 1543)
+rotation = 3.1415927
+
+[node name="Fence78" parent="Fences" unique_id=2021198570 instance=ExtResource("5_3vee2")]
+position = Vector2(4100, 1543)
+rotation = 3.1415927
+
+[node name="Fence79" parent="Fences" unique_id=1827042899 instance=ExtResource("5_3vee2")]
+position = Vector2(3991, 1543)
+rotation = 3.1415927
+
+[node name="Fence80" parent="Fences" unique_id=990121287 instance=ExtResource("5_3vee2")]
+position = Vector2(3881, 1543)
+rotation = 3.1415927
+
+[node name="Fence81" parent="Fences" unique_id=67036255 instance=ExtResource("5_3vee2")]
+position = Vector2(3921, 1543)
+rotation = 3.1415927
+
+[node name="Fence82" parent="Fences" unique_id=569351969 instance=ExtResource("5_3vee2")]
+position = Vector2(3811, 1543)
+rotation = 3.1415927
+
+[node name="Fence83" parent="Fences" unique_id=2015449843 instance=ExtResource("5_3vee2")]
+position = Vector2(3702, 1543)
+rotation = 3.1415927
+
+[node name="Fence84" parent="Fences" unique_id=978700148 instance=ExtResource("5_3vee2")]
+position = Vector2(3592, 1543)
+rotation = 3.1415927
+
+[node name="Fence85" parent="Fences" unique_id=1826392657 instance=ExtResource("5_3vee2")]
+position = Vector2(3482, 1543)
+rotation = 3.1415927
+
+[node name="Fence86" parent="Fences" unique_id=1074033012 instance=ExtResource("5_3vee2")]
+position = Vector2(3372, 1543)
+rotation = 3.1415927
+
+[node name="Fence87" parent="Fences" unique_id=1274008218 instance=ExtResource("5_3vee2")]
+position = Vector2(3263, 1543)
+rotation = 3.1415927
+
+[node name="Fence88" parent="Fences" unique_id=1703010307 instance=ExtResource("5_3vee2")]
+position = Vector2(3153, 1543)
+rotation = 3.1415927
+
+[node name="Fence89" parent="Fences" unique_id=1239855198 instance=ExtResource("5_3vee2")]
+position = Vector2(6255, 1543)
+rotation = 3.1415927
+
+[node name="Fence90" parent="Fences" unique_id=1771617015 instance=ExtResource("5_3vee2")]
+position = Vector2(6145, 1543)
+rotation = 3.1415927
+
+[node name="Fence91" parent="Fences" unique_id=1088057412 instance=ExtResource("5_3vee2")]
+position = Vector2(6036, 1543)
+rotation = 3.1415927
+
+[node name="Fence92" parent="Fences" unique_id=1824530621 instance=ExtResource("5_3vee2")]
+position = Vector2(5926, 1543)
+rotation = 3.1415927
+
+[node name="Fence93" parent="Fences" unique_id=766922971 instance=ExtResource("5_3vee2")]
+position = Vector2(5816, 1543)
+rotation = 3.1415927
+
+[node name="Fence94" parent="Fences" unique_id=190191668 instance=ExtResource("5_3vee2")]
+position = Vector2(5706, 1543)
+rotation = 3.1415927
+
+[node name="Fence95" parent="Fences" unique_id=1723815418 instance=ExtResource("5_3vee2")]
+position = Vector2(5597, 1543)
+rotation = 3.1415927
+
+[node name="Fence96" parent="Fences" unique_id=468943390 instance=ExtResource("5_3vee2")]
+position = Vector2(5487, 1543)
+rotation = 3.1415927
+
+[node name="Fence97" parent="Fences" unique_id=41739653 instance=ExtResource("5_3vee2")]
+position = Vector2(5527, 1543)
+rotation = 3.1415927
+
+[node name="Fence98" parent="Fences" unique_id=747206105 instance=ExtResource("5_3vee2")]
+position = Vector2(5417, 1543)
+rotation = 3.1415927
+
+[node name="Fence99" parent="Fences" unique_id=151919555 instance=ExtResource("5_3vee2")]
+position = Vector2(5308, 1543)
+rotation = 3.1415927
+
+[node name="Fence100" parent="Fences" unique_id=439878238 instance=ExtResource("5_3vee2")]
+position = Vector2(5198, 1543)
+rotation = 3.1415927
+
+[node name="Fence101" parent="Fences" unique_id=110053684 instance=ExtResource("5_3vee2")]
+position = Vector2(5088, 1543)
+rotation = 3.1415927
+
+[node name="Fence102" parent="Fences" unique_id=1571230572 instance=ExtResource("5_3vee2")]
+position = Vector2(4978, 1543)
+rotation = 3.1415927
+
+[node name="Fence103" parent="Fences" unique_id=572002524 instance=ExtResource("5_3vee2")]
+position = Vector2(4869, 1543)
+rotation = 3.1415927
+
+[node name="Fence104" parent="Fences" unique_id=1126199476 instance=ExtResource("5_3vee2")]
+position = Vector2(4759, 1543)
+rotation = 3.1415927
+
+[node name="Fence105" parent="Fences" unique_id=1632791087 instance=ExtResource("5_3vee2")]
+position = Vector2(7861, 1543)
+rotation = 3.1415927
+
+[node name="Fence106" parent="Fences" unique_id=360071853 instance=ExtResource("5_3vee2")]
+position = Vector2(7751, 1543)
+rotation = 3.1415927
+
+[node name="Fence107" parent="Fences" unique_id=293663695 instance=ExtResource("5_3vee2")]
+position = Vector2(7642, 1543)
+rotation = 3.1415927
+
+[node name="Fence108" parent="Fences" unique_id=325852439 instance=ExtResource("5_3vee2")]
+position = Vector2(7532, 1543)
+rotation = 3.1415927
+
+[node name="Fence109" parent="Fences" unique_id=155263642 instance=ExtResource("5_3vee2")]
+position = Vector2(7422, 1543)
+rotation = 3.1415927
+
+[node name="Fence110" parent="Fences" unique_id=217412019 instance=ExtResource("5_3vee2")]
+position = Vector2(7312, 1543)
+rotation = 3.1415927
+
+[node name="Fence111" parent="Fences" unique_id=1747944659 instance=ExtResource("5_3vee2")]
+position = Vector2(7203, 1543)
+rotation = 3.1415927
+
+[node name="Fence112" parent="Fences" unique_id=117058830 instance=ExtResource("5_3vee2")]
+position = Vector2(7093, 1543)
+rotation = 3.1415927
+
+[node name="Fence113" parent="Fences" unique_id=681758051 instance=ExtResource("5_3vee2")]
+position = Vector2(7133, 1543)
+rotation = 3.1415927
+
+[node name="Fence114" parent="Fences" unique_id=865058480 instance=ExtResource("5_3vee2")]
+position = Vector2(7023, 1543)
+rotation = 3.1415927
+
+[node name="Fence115" parent="Fences" unique_id=698753638 instance=ExtResource("5_3vee2")]
+position = Vector2(6914, 1543)
+rotation = 3.1415927
+
+[node name="Fence116" parent="Fences" unique_id=131548164 instance=ExtResource("5_3vee2")]
+position = Vector2(6804, 1543)
+rotation = 3.1415927
+
+[node name="Fence117" parent="Fences" unique_id=1706433811 instance=ExtResource("5_3vee2")]
+position = Vector2(6694, 1543)
+rotation = 3.1415927
+
+[node name="Fence118" parent="Fences" unique_id=1486789094 instance=ExtResource("5_3vee2")]
+position = Vector2(6584, 1543)
+rotation = 3.1415927
+
+[node name="Fence119" parent="Fences" unique_id=463658622 instance=ExtResource("5_3vee2")]
+position = Vector2(6475, 1543)
+rotation = 3.1415927
+
+[node name="Fence120" parent="Fences" unique_id=377058432 instance=ExtResource("5_3vee2")]
+position = Vector2(6365, 1543)
+rotation = 3.1415927
+
+[node name="Fence121" parent="Fences" unique_id=1144959532 instance=ExtResource("5_3vee2")]
+position = Vector2(8043, 652)
+rotation = 3.1415927
+
+[node name="Fence122" parent="Fences" unique_id=1755940950 instance=ExtResource("5_3vee2")]
+position = Vector2(7933, 652)
+rotation = 3.1415927
+
+[node name="Fence123" parent="Fences" unique_id=1052781970 instance=ExtResource("5_3vee2")]
+position = Vector2(7824, 652)
+rotation = 3.1415927
+
+[node name="Fence124" parent="Fences" unique_id=1608572459 instance=ExtResource("5_3vee2")]
+position = Vector2(7714, 652)
+rotation = 3.1415927
+
+[node name="Fence125" parent="Fences" unique_id=1815103926 instance=ExtResource("5_3vee2")]
+position = Vector2(7604, 652)
+rotation = 3.1415927
+
+[node name="Fence126" parent="Fences" unique_id=883558941 instance=ExtResource("5_3vee2")]
+position = Vector2(7494, 652)
+rotation = 3.1415927
+
+[node name="Fence127" parent="Fences" unique_id=1627355824 instance=ExtResource("5_3vee2")]
+position = Vector2(7385, 652)
+rotation = 3.1415927
+
+[node name="Fence128" parent="Fences" unique_id=1290766157 instance=ExtResource("5_3vee2")]
+position = Vector2(7275, 652)
+rotation = 3.1415927
+
+[node name="Fence129" parent="Fences" unique_id=965302019 instance=ExtResource("5_3vee2")]
+position = Vector2(7315, 652)
+rotation = 3.1415927
+
+[node name="Fence130" parent="Fences" unique_id=2017808358 instance=ExtResource("5_3vee2")]
+position = Vector2(7205, 652)
+rotation = 3.1415927
+
+[node name="Fence131" parent="Fences" unique_id=1269250499 instance=ExtResource("5_3vee2")]
+position = Vector2(7096, 652)
+rotation = 3.1415927
+
+[node name="Fence132" parent="Fences" unique_id=2109640421 instance=ExtResource("5_3vee2")]
+position = Vector2(6986, 652)
+rotation = 3.1415927
+
+[node name="Fence133" parent="Fences" unique_id=1565938256 instance=ExtResource("5_3vee2")]
+position = Vector2(6876, 652)
+rotation = 3.1415927
+
+[node name="Fence134" parent="Fences" unique_id=10810134 instance=ExtResource("5_3vee2")]
+position = Vector2(6766, 652)
+rotation = 3.1415927
+
+[node name="Fence135" parent="Fences" unique_id=543341441 instance=ExtResource("5_3vee2")]
+position = Vector2(6657, 652)
+rotation = 3.1415927
+
+[node name="Fence136" parent="Fences" unique_id=1230159996 instance=ExtResource("5_3vee2")]
+position = Vector2(6547, 652)
+rotation = 3.1415927
+
 [node name="Fence2" parent="Fences" unique_id=350994089 instance=ExtResource("5_3vee2")]
 position = Vector2(1132, 1444)
 rotation = 1.5707964
 
 [node name="Fence3" parent="Fences" unique_id=389938211 instance=ExtResource("5_3vee2")]
-position = Vector2(1132, 1552)
-rotation = 1.5707964
+position = Vector2(1147.9999, 1520.9999)
+rotation = 0.9513632
+scale = Vector2(0.50261724, 1)
 
 [node name="Fence4" parent="Fences" unique_id=2070833678 instance=ExtResource("5_3vee2")]
 position = Vector2(1130, 968)
@@ -952,6 +2004,7 @@ script = ExtResource("7_b7gkb")
 active = true
 
 [node name="Car" parent="." unique_id=187657220 instance=ExtResource("5_lhr64")]
+visible = false
 position = Vector2(1374, 747)
 
 [node name="PedestrianPath" type="Path2D" parent="." unique_id=526315792]
