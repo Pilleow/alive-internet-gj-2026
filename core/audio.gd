@@ -48,7 +48,7 @@ func _ready() -> void:
 	_music_a.finished.connect(_on_music_finished.bind(_music_a))
 	_music_b.finished.connect(_on_music_finished.bind(_music_b))
 	_current_music = _music_a
-	set_bus_volume(BUS_MUSIC, 0.2)
+	set_bus_volume(BUS_MUSIC, 0.35)
 	set_bus_volume(BUS_SFX, 0.5)
 	_setup_low_pass()
 

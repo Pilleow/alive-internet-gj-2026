@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://chgcrde2p4pkh" path="res://objects/gd/scripts/geometry_dash_level_1.gd" id="1_4g8lg"]
 [ext_resource type="PackedScene" uid="uid://bwqm1gkgov8s" path="res://objects/gd/obj/spike_gd.tscn" id="2_7tqpe"]
+[ext_resource type="AudioStream" uid="uid://b8e4qopurlxh" path="res://assets/music/gd.wav" id="2_l5lbj"]
 [ext_resource type="PackedScene" uid="uid://b8p3sil3c0ane" path="res://objects/gd/obj/Player_gd.tscn" id="3_l5lbj"]
+[ext_resource type="FontFile" uid="uid://jss24bq4djh3" path="res://assets/fonts/oxy.TTF" id="4_2ve1a"]
 [ext_resource type="PackedScene" uid="uid://dviues6u54jmy" path="res://objects/gd/obj/platform.tscn" id="4_7tqpe"]
-[ext_resource type="AudioStream" uid="uid://cmv3hlw35xvn1" path="res://assets/music/gd/geometry_dash_level_shorter.wav" id="5_l5lbj"]
+[ext_resource type="FontFile" uid="uid://be6wvqv2600ss" path="res://assets/fonts/pusab.otf" id="4_iv4u4"]
+[ext_resource type="Texture2D" uid="uid://dlgrc4tf1tebs" path="res://assets/sprites/ui/gd.png" id="7_274vf"]
+[ext_resource type="AudioStream" uid="uid://b4i31g0sb4imm" path="res://assets/sfx/gd.wav" id="8_k38yy"]
 
 [sub_resource type="GDScript" id="GDScript_l5lbj"]
 script/source = "extends Node2D
@@ -126,6 +130,59 @@ shader_parameter/softness = 0.67900003155398
 shader_parameter/bloom_threshold = 0.658000031255
 shader_parameter/bloom_intensity = 3.0
 shader_parameter/bloom_radius = 3.042000120745
+
+[sub_resource type="Animation" id="Animation_k1jda"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Score:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2ve1a"]
+resource_name = "show"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Score:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1.05, 1.05), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k1jda"]
+_data = {
+&"RESET": SubResource("Animation_k1jda"),
+&"show": SubResource("Animation_2ve1a")
+}
+
+[sub_resource type="GDScript" id="GDScript_274vf"]
+script/source = "extends Area2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	body_entered.connect(_a)
+
+func _a(b):
+	if b.name == \"PlayerGds\":
+		$AudioStreamPlayer.play() 
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_274vf"]
+size = Vector2(446, 843)
 
 [node name="Node2D" type="Node2D" unique_id=105774755]
 position = Vector2(-2, 4)
@@ -432,7 +489,8 @@ one_shot = true
 wait_time = 15.0
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1264180699]
-stream = ExtResource("5_l5lbj")
+stream = ExtResource("2_l5lbj")
+volume_db = -2.0
 
 [node name="PlayerGds" parent="." unique_id=844097421 instance=ExtResource("3_l5lbj")]
 position = Vector2(700, 718)
@@ -672,10 +730,47 @@ offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Platforms" type="Node2D" parent="." unique_id=2031201414]
+[node name="Score" type="CanvasLayer" parent="." unique_id=1292043064]
 
-[node name="platform11" parent="Platforms" unique_id=750160506 instance=ExtResource("4_7tqpe")]
-position = Vector2(1618, 276)
+[node name="Score" type="Node2D" parent="Score" unique_id=151845452]
+position = Vector2(927, 466)
+scale = Vector2(1e-05, 1e-05)
+
+[node name="Highscore" type="Label" parent="Score/Score" unique_id=819401531]
+offset_left = -922.0
+offset_top = -275.0
+offset_right = 987.0
+offset_bottom = 35.519775
+theme_override_colors/font_color = Color(1, 0.92156863, 0.011764706, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 50
+theme_override_constants/shadow_outline_size = 70
+theme_override_fonts/font = ExtResource("4_2ve1a")
+theme_override_font_sizes/font_size = 170
+text = "NEW BEST!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="Score/Score" unique_id=903178105]
+offset_left = -922.0
+offset_top = -60.0
+offset_right = 987.0
+offset_bottom = 250.51978
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 35
+theme_override_fonts/font = ExtResource("4_iv4u4")
+theme_override_font_sizes/font_size = 105
+text = "99%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Score" unique_id=520738438]
+libraries/ = SubResource("AnimationLibrary_k1jda")
+
+[node name="Platforms" type="Node2D" parent="." unique_id=2031201414]
 
 [node name="platform2" parent="Platforms" unique_id=1552317143 instance=ExtResource("4_7tqpe")]
 position = Vector2(3531, 765)
@@ -825,13 +920,6 @@ position = Vector2(5078, 556)
 
 [node name="spike" parent="Spikes" unique_id=653250612 instance=ExtResource("2_7tqpe")]
 position = Vector2(2031, 765)
-
-[node name="spike10" parent="Spikes" unique_id=408518900 instance=ExtResource("2_7tqpe")]
-position = Vector2(1626, 764)
-
-[node name="spike8" parent="Spikes" unique_id=412552147 instance=ExtResource("2_7tqpe")]
-position = Vector2(1618, 276)
-rotation = -3.1415927
 
 [node name="spike2" parent="Spikes" unique_id=739016137 instance=ExtResource("2_7tqpe")]
 position = Vector2(2731, 765)
@@ -1124,9 +1212,6 @@ position = Vector2(5078, 556)
 [node name="Spikes2" type="Node2D" parent="." unique_id=1173265783]
 position = Vector2(11866, 0)
 
-[node name="spike" parent="Spikes2" unique_id=1471571766 instance=ExtResource("2_7tqpe")]
-position = Vector2(2031, 765)
-
 [node name="spike10" parent="Spikes2" unique_id=1210245777 instance=ExtResource("2_7tqpe")]
 position = Vector2(1626, 764)
 
@@ -1163,69 +1248,6 @@ position = Vector2(12466, 764)
 
 [node name="spike20" parent="Spikes2" unique_id=1563818986 instance=ExtResource("2_7tqpe")]
 position = Vector2(12538, 764)
-
-[node name="spike44" parent="Spikes2" unique_id=374225116 instance=ExtResource("2_7tqpe")]
-position = Vector2(12612, 764)
-
-[node name="spike45" parent="Spikes2" unique_id=163524528 instance=ExtResource("2_7tqpe")]
-position = Vector2(12676, 764)
-
-[node name="spike46" parent="Spikes2" unique_id=254406834 instance=ExtResource("2_7tqpe")]
-position = Vector2(12748, 764)
-
-[node name="spike47" parent="Spikes2" unique_id=525186648 instance=ExtResource("2_7tqpe")]
-position = Vector2(12811, 764)
-
-[node name="spike48" parent="Spikes2" unique_id=969244108 instance=ExtResource("2_7tqpe")]
-position = Vector2(12875, 764)
-
-[node name="spike49" parent="Spikes2" unique_id=1809143228 instance=ExtResource("2_7tqpe")]
-position = Vector2(12947, 764)
-
-[node name="spike50" parent="Spikes2" unique_id=385064276 instance=ExtResource("2_7tqpe")]
-position = Vector2(13021, 764)
-
-[node name="spike51" parent="Spikes2" unique_id=1129643808 instance=ExtResource("2_7tqpe")]
-position = Vector2(13085, 764)
-
-[node name="spike52" parent="Spikes2" unique_id=1997600960 instance=ExtResource("2_7tqpe")]
-position = Vector2(13157, 764)
-
-[node name="spike53" parent="Spikes2" unique_id=1769006246 instance=ExtResource("2_7tqpe")]
-position = Vector2(13227, 764)
-
-[node name="spike54" parent="Spikes2" unique_id=1944116208 instance=ExtResource("2_7tqpe")]
-position = Vector2(13291, 764)
-
-[node name="spike55" parent="Spikes2" unique_id=1553169814 instance=ExtResource("2_7tqpe")]
-position = Vector2(13363, 764)
-
-[node name="spike56" parent="Spikes2" unique_id=742550939 instance=ExtResource("2_7tqpe")]
-position = Vector2(13437, 764)
-
-[node name="spike57" parent="Spikes2" unique_id=1920051287 instance=ExtResource("2_7tqpe")]
-position = Vector2(13501, 764)
-
-[node name="spike58" parent="Spikes2" unique_id=1810979443 instance=ExtResource("2_7tqpe")]
-position = Vector2(13573, 764)
-
-[node name="spike59" parent="Spikes2" unique_id=2043280920 instance=ExtResource("2_7tqpe")]
-position = Vector2(13636, 764)
-
-[node name="spike60" parent="Spikes2" unique_id=1307875082 instance=ExtResource("2_7tqpe")]
-position = Vector2(13700, 764)
-
-[node name="spike61" parent="Spikes2" unique_id=815661918 instance=ExtResource("2_7tqpe")]
-position = Vector2(13772, 764)
-
-[node name="spike62" parent="Spikes2" unique_id=1448280563 instance=ExtResource("2_7tqpe")]
-position = Vector2(13846, 764)
-
-[node name="spike63" parent="Spikes2" unique_id=1991438276 instance=ExtResource("2_7tqpe")]
-position = Vector2(13910, 764)
-
-[node name="spike64" parent="Spikes2" unique_id=1591985107 instance=ExtResource("2_7tqpe")]
-position = Vector2(13982, 764)
 
 [node name="spike21" parent="Spikes2" unique_id=2039288793 instance=ExtResource("2_7tqpe")]
 position = Vector2(10922, 764)
@@ -1334,6 +1356,1878 @@ position = Vector2(5131, 765)
 
 [node name="spike7" parent="Spikes2" unique_id=736182834 instance=ExtResource("2_7tqpe")]
 position = Vector2(5031, 765)
+
+[node name="Platforms3" type="Node2D" parent="." unique_id=659749586]
+position = Vector2(23732, 0)
+
+[node name="platform11" parent="Platforms3" unique_id=1457279380 instance=ExtResource("4_7tqpe")]
+position = Vector2(1618, 276)
+
+[node name="platform2" parent="Platforms3" unique_id=1067924140 instance=ExtResource("4_7tqpe")]
+position = Vector2(3531, 765)
+
+[node name="platform3" parent="Platforms3" unique_id=408169215 instance=ExtResource("4_7tqpe")]
+position = Vector2(3631, 765)
+
+[node name="platform4" parent="Platforms3" unique_id=186472733 instance=ExtResource("4_7tqpe")]
+position = Vector2(3890, 676)
+
+[node name="platform5" parent="Platforms3" unique_id=1133056926 instance=ExtResource("4_7tqpe")]
+position = Vector2(3990, 676)
+
+[node name="platform6" parent="Platforms3" unique_id=470155210 instance=ExtResource("4_7tqpe")]
+position = Vector2(4274, 572)
+
+[node name="platform7" parent="Platforms3" unique_id=1361551547 instance=ExtResource("4_7tqpe")]
+position = Vector2(4374, 572)
+
+[node name="platform8" parent="Platforms3" unique_id=295532642 instance=ExtResource("4_7tqpe")]
+position = Vector2(4650, 463)
+
+[node name="platform9" parent="Platforms3" unique_id=359039140 instance=ExtResource("4_7tqpe")]
+position = Vector2(4750, 463)
+
+[node name="platform10" parent="Platforms3" unique_id=1574781083 instance=ExtResource("4_7tqpe")]
+position = Vector2(4750, 463)
+
+[node name="platform15" parent="Platforms3" unique_id=1824907871 instance=ExtResource("4_7tqpe")]
+position = Vector2(8234, 196)
+
+[node name="platform16" parent="Platforms3" unique_id=1696177963 instance=ExtResource("4_7tqpe")]
+position = Vector2(8338, 196)
+
+[node name="platform43" parent="Platforms3" unique_id=1295943036 instance=ExtResource("4_7tqpe")]
+position = Vector2(4650, 92)
+
+[node name="platform44" parent="Platforms3" unique_id=980275221 instance=ExtResource("4_7tqpe")]
+position = Vector2(4754, 92)
+
+[node name="platform45" parent="Platforms3" unique_id=581300846 instance=ExtResource("4_7tqpe")]
+position = Vector2(4274, 92)
+
+[node name="platform46" parent="Platforms3" unique_id=1495600483 instance=ExtResource("4_7tqpe")]
+position = Vector2(4378, 92)
+
+[node name="platform47" parent="Platforms3" unique_id=31359566 instance=ExtResource("4_7tqpe")]
+position = Vector2(3898, 100)
+
+[node name="platform48" parent="Platforms3" unique_id=498703030 instance=ExtResource("4_7tqpe")]
+position = Vector2(4002, 100)
+
+[node name="platform49" parent="Platforms3" unique_id=1769890714 instance=ExtResource("4_7tqpe")]
+position = Vector2(3522, 100)
+
+[node name="platform50" parent="Platforms3" unique_id=696205608 instance=ExtResource("4_7tqpe")]
+position = Vector2(3626, 100)
+
+[node name="platform41" parent="Platforms3" unique_id=909169202 instance=ExtResource("4_7tqpe")]
+position = Vector2(6042, 180)
+
+[node name="platform42" parent="Platforms3" unique_id=190020276 instance=ExtResource("4_7tqpe")]
+position = Vector2(6842, 180)
+
+[node name="platform39" parent="Platforms3" unique_id=1202599738 instance=ExtResource("4_7tqpe")]
+position = Vector2(9354, 188)
+
+[node name="platform40" parent="Platforms3" unique_id=707745057 instance=ExtResource("4_7tqpe")]
+position = Vector2(9458, 188)
+
+[node name="platform35" parent="Platforms3" unique_id=184793134 instance=ExtResource("4_7tqpe")]
+position = Vector2(11258, 100)
+
+[node name="platform36" parent="Platforms3" unique_id=1338995716 instance=ExtResource("4_7tqpe")]
+position = Vector2(11362, 100)
+
+[node name="platform37" parent="Platforms3" unique_id=31679233 instance=ExtResource("4_7tqpe")]
+position = Vector2(11466, 100)
+
+[node name="platform38" parent="Platforms3" unique_id=1005219132 instance=ExtResource("4_7tqpe")]
+position = Vector2(11570, 100)
+
+[node name="platform17" parent="Platforms3" unique_id=159489797 instance=ExtResource("4_7tqpe")]
+position = Vector2(8434, 764)
+
+[node name="platform18" parent="Platforms3" unique_id=1109609693 instance=ExtResource("4_7tqpe")]
+position = Vector2(9434, 764)
+
+[node name="platform19" parent="Platforms3" unique_id=466258381 instance=ExtResource("4_7tqpe")]
+position = Vector2(11018, 612)
+
+[node name="platform20" parent="Platforms3" unique_id=331952994 instance=ExtResource("4_7tqpe")]
+position = Vector2(11122, 612)
+
+[node name="platform21" parent="Platforms3" unique_id=91463502 instance=ExtResource("4_7tqpe")]
+position = Vector2(11226, 612)
+
+[node name="platform22" parent="Platforms3" unique_id=928501087 instance=ExtResource("4_7tqpe")]
+position = Vector2(11330, 612)
+
+[node name="platform23" parent="Platforms3" unique_id=373893424 instance=ExtResource("4_7tqpe")]
+position = Vector2(11426, 612)
+
+[node name="platform24" parent="Platforms3" unique_id=1032170992 instance=ExtResource("4_7tqpe")]
+position = Vector2(11530, 612)
+
+[node name="platform25" parent="Platforms3" unique_id=528673620 instance=ExtResource("4_7tqpe")]
+position = Vector2(11634, 612)
+
+[node name="platform26" parent="Platforms3" unique_id=1628740912 instance=ExtResource("4_7tqpe")]
+position = Vector2(11738, 612)
+
+[node name="platform27" parent="Platforms3" unique_id=2025407625 instance=ExtResource("4_7tqpe")]
+position = Vector2(10106, 764)
+
+[node name="platform28" parent="Platforms3" unique_id=1934552135 instance=ExtResource("4_7tqpe")]
+position = Vector2(10210, 764)
+
+[node name="platform29" parent="Platforms3" unique_id=1803521966 instance=ExtResource("4_7tqpe")]
+position = Vector2(10314, 764)
+
+[node name="platform30" parent="Platforms3" unique_id=160046917 instance=ExtResource("4_7tqpe")]
+position = Vector2(10418, 764)
+
+[node name="platform31" parent="Platforms3" unique_id=644747575 instance=ExtResource("4_7tqpe")]
+position = Vector2(10514, 764)
+
+[node name="platform32" parent="Platforms3" unique_id=635114172 instance=ExtResource("4_7tqpe")]
+position = Vector2(10618, 764)
+
+[node name="platform33" parent="Platforms3" unique_id=1954331775 instance=ExtResource("4_7tqpe")]
+position = Vector2(10722, 764)
+
+[node name="platform34" parent="Platforms3" unique_id=1511341806 instance=ExtResource("4_7tqpe")]
+position = Vector2(10826, 764)
+
+[node name="platform12" parent="Platforms3" unique_id=995281615 instance=ExtResource("4_7tqpe")]
+position = Vector2(4978, 556)
+
+[node name="platform13" parent="Platforms3" unique_id=547854508 instance=ExtResource("4_7tqpe")]
+position = Vector2(5078, 556)
+
+[node name="platform14" parent="Platforms3" unique_id=207415759 instance=ExtResource("4_7tqpe")]
+position = Vector2(5078, 556)
+
+[node name="Spikes3" type="Node2D" parent="." unique_id=82966404]
+position = Vector2(23732, 0)
+
+[node name="spike" parent="Spikes3" unique_id=2061375467 instance=ExtResource("2_7tqpe")]
+position = Vector2(2031, 765)
+
+[node name="spike10" parent="Spikes3" unique_id=1314723690 instance=ExtResource("2_7tqpe")]
+position = Vector2(1626, 764)
+
+[node name="spike8" parent="Spikes3" unique_id=1828256773 instance=ExtResource("2_7tqpe")]
+position = Vector2(1618, 276)
+rotation = -3.1415927
+
+[node name="spike2" parent="Spikes3" unique_id=699486810 instance=ExtResource("2_7tqpe")]
+position = Vector2(2731, 765)
+
+[node name="spike3" parent="Spikes3" unique_id=1002377191 instance=ExtResource("2_7tqpe")]
+position = Vector2(2831, 765)
+
+[node name="spike9" parent="Spikes3" unique_id=22667152 instance=ExtResource("2_7tqpe")]
+position = Vector2(3434, 764)
+
+[node name="spike4" parent="Spikes3" unique_id=1061227911 instance=ExtResource("2_7tqpe")]
+position = Vector2(5231, 765)
+
+[node name="spike11" parent="Spikes3" unique_id=67067763 instance=ExtResource("2_7tqpe")]
+position = Vector2(6042, 764)
+
+[node name="spike12" parent="Spikes3" unique_id=1714412078 instance=ExtResource("2_7tqpe")]
+position = Vector2(6850, 764)
+
+[node name="spike13" parent="Spikes3" unique_id=748471793 instance=ExtResource("2_7tqpe")]
+position = Vector2(8242, 764)
+
+[node name="spike18" parent="Spikes3" unique_id=94241849 instance=ExtResource("2_7tqpe")]
+position = Vector2(12402, 764)
+
+[node name="spike19" parent="Spikes3" unique_id=1572700899 instance=ExtResource("2_7tqpe")]
+position = Vector2(12466, 764)
+
+[node name="spike20" parent="Spikes3" unique_id=1290977489 instance=ExtResource("2_7tqpe")]
+position = Vector2(12538, 764)
+
+[node name="spike21" parent="Spikes3" unique_id=1909822983 instance=ExtResource("2_7tqpe")]
+position = Vector2(10922, 764)
+
+[node name="spike22" parent="Spikes3" unique_id=1310559115 instance=ExtResource("2_7tqpe")]
+position = Vector2(10986, 764)
+
+[node name="spike23" parent="Spikes3" unique_id=1755923794 instance=ExtResource("2_7tqpe")]
+position = Vector2(11058, 764)
+
+[node name="spike30" parent="Spikes3" unique_id=57267242 instance=ExtResource("2_7tqpe")]
+position = Vector2(11330, 512)
+
+[node name="spike31" parent="Spikes3" unique_id=1554602778 instance=ExtResource("2_7tqpe")]
+position = Vector2(11426, 512)
+
+[node name="spike24" parent="Spikes3" unique_id=239943731 instance=ExtResource("2_7tqpe")]
+position = Vector2(10002, 764)
+
+[node name="spike29" parent="Spikes3" unique_id=220461929 instance=ExtResource("2_7tqpe")]
+position = Vector2(10515, 664)
+
+[node name="spike14" parent="Spikes3" unique_id=637404823 instance=ExtResource("2_7tqpe")]
+position = Vector2(8338, 764)
+
+[node name="spike17" parent="Spikes3" unique_id=932147947 instance=ExtResource("2_7tqpe")]
+position = Vector2(9330, 764)
+
+[node name="spike15" parent="Spikes3" unique_id=693794266 instance=ExtResource("2_7tqpe")]
+position = Vector2(8234, 196)
+rotation = -3.1415927
+
+[node name="spike16" parent="Spikes3" unique_id=1017060068 instance=ExtResource("2_7tqpe")]
+position = Vector2(8338, 196)
+rotation = -3.1415927
+
+[node name="spike36" parent="Spikes3" unique_id=1489793504 instance=ExtResource("2_7tqpe")]
+position = Vector2(4650, 92)
+rotation = -3.1415927
+
+[node name="spike37" parent="Spikes3" unique_id=1601911408 instance=ExtResource("2_7tqpe")]
+position = Vector2(4754, 92)
+rotation = -3.1415927
+
+[node name="spike38" parent="Spikes3" unique_id=488499988 instance=ExtResource("2_7tqpe")]
+position = Vector2(4274, 92)
+rotation = -3.1415927
+
+[node name="spike39" parent="Spikes3" unique_id=1356671888 instance=ExtResource("2_7tqpe")]
+position = Vector2(4378, 92)
+rotation = -3.1415927
+
+[node name="spike40" parent="Spikes3" unique_id=1919459997 instance=ExtResource("2_7tqpe")]
+position = Vector2(3898, 100)
+rotation = -3.1415927
+
+[node name="spike41" parent="Spikes3" unique_id=404520829 instance=ExtResource("2_7tqpe")]
+position = Vector2(4002, 100)
+rotation = -3.1415927
+
+[node name="spike42" parent="Spikes3" unique_id=1480314834 instance=ExtResource("2_7tqpe")]
+position = Vector2(3522, 100)
+rotation = -3.1415927
+
+[node name="spike43" parent="Spikes3" unique_id=342974196 instance=ExtResource("2_7tqpe")]
+position = Vector2(3626, 100)
+rotation = -3.1415927
+
+[node name="spike34" parent="Spikes3" unique_id=1897697047 instance=ExtResource("2_7tqpe")]
+position = Vector2(6042, 180)
+rotation = -3.1415927
+
+[node name="spike35" parent="Spikes3" unique_id=1505172251 instance=ExtResource("2_7tqpe")]
+position = Vector2(6842, 180)
+rotation = -3.1415927
+
+[node name="spike32" parent="Spikes3" unique_id=711766717 instance=ExtResource("2_7tqpe")]
+position = Vector2(9354, 188)
+rotation = -3.1415927
+
+[node name="spike33" parent="Spikes3" unique_id=1833571386 instance=ExtResource("2_7tqpe")]
+position = Vector2(9458, 188)
+rotation = -3.1415927
+
+[node name="spike25" parent="Spikes3" unique_id=253472989 instance=ExtResource("2_7tqpe")]
+position = Vector2(11258, 100)
+rotation = -3.1415927
+
+[node name="spike26" parent="Spikes3" unique_id=227410001 instance=ExtResource("2_7tqpe")]
+position = Vector2(11362, 100)
+rotation = -3.1415927
+
+[node name="spike27" parent="Spikes3" unique_id=1596532988 instance=ExtResource("2_7tqpe")]
+position = Vector2(11466, 100)
+rotation = -3.1415927
+
+[node name="spike28" parent="Spikes3" unique_id=209686802 instance=ExtResource("2_7tqpe")]
+position = Vector2(11570, 100)
+rotation = -3.1415927
+
+[node name="spike5" parent="Spikes3" unique_id=769861972 instance=ExtResource("2_7tqpe")]
+position = Vector2(4931, 765)
+
+[node name="spike6" parent="Spikes3" unique_id=53296839 instance=ExtResource("2_7tqpe")]
+position = Vector2(5131, 765)
+
+[node name="spike7" parent="Spikes3" unique_id=627236626 instance=ExtResource("2_7tqpe")]
+position = Vector2(5031, 765)
+
+[node name="Platforms4" type="Node2D" parent="." unique_id=2043711560]
+position = Vector2(35598, 0)
+
+[node name="platform11" parent="Platforms4" unique_id=1029223667 instance=ExtResource("4_7tqpe")]
+position = Vector2(1618, 276)
+
+[node name="platform2" parent="Platforms4" unique_id=1233869824 instance=ExtResource("4_7tqpe")]
+position = Vector2(3531, 765)
+
+[node name="platform3" parent="Platforms4" unique_id=2066001796 instance=ExtResource("4_7tqpe")]
+position = Vector2(3631, 765)
+
+[node name="platform4" parent="Platforms4" unique_id=2047717332 instance=ExtResource("4_7tqpe")]
+position = Vector2(3890, 676)
+
+[node name="platform5" parent="Platforms4" unique_id=1994386381 instance=ExtResource("4_7tqpe")]
+position = Vector2(3990, 676)
+
+[node name="platform6" parent="Platforms4" unique_id=507020437 instance=ExtResource("4_7tqpe")]
+position = Vector2(4274, 572)
+
+[node name="platform7" parent="Platforms4" unique_id=1352931461 instance=ExtResource("4_7tqpe")]
+position = Vector2(4374, 572)
+
+[node name="platform8" parent="Platforms4" unique_id=20438573 instance=ExtResource("4_7tqpe")]
+position = Vector2(4650, 463)
+
+[node name="platform9" parent="Platforms4" unique_id=498223311 instance=ExtResource("4_7tqpe")]
+position = Vector2(4750, 463)
+
+[node name="platform10" parent="Platforms4" unique_id=1295155562 instance=ExtResource("4_7tqpe")]
+position = Vector2(4750, 463)
+
+[node name="platform15" parent="Platforms4" unique_id=687760735 instance=ExtResource("4_7tqpe")]
+position = Vector2(8234, 196)
+
+[node name="platform16" parent="Platforms4" unique_id=1688770345 instance=ExtResource("4_7tqpe")]
+position = Vector2(8338, 196)
+
+[node name="platform43" parent="Platforms4" unique_id=1878385458 instance=ExtResource("4_7tqpe")]
+position = Vector2(4650, 92)
+
+[node name="platform44" parent="Platforms4" unique_id=290499449 instance=ExtResource("4_7tqpe")]
+position = Vector2(4754, 92)
+
+[node name="platform45" parent="Platforms4" unique_id=214841979 instance=ExtResource("4_7tqpe")]
+position = Vector2(4274, 92)
+
+[node name="platform46" parent="Platforms4" unique_id=900167681 instance=ExtResource("4_7tqpe")]
+position = Vector2(4378, 92)
+
+[node name="platform47" parent="Platforms4" unique_id=908523543 instance=ExtResource("4_7tqpe")]
+position = Vector2(3898, 100)
+
+[node name="platform48" parent="Platforms4" unique_id=27527104 instance=ExtResource("4_7tqpe")]
+position = Vector2(4002, 100)
+
+[node name="platform49" parent="Platforms4" unique_id=1822357956 instance=ExtResource("4_7tqpe")]
+position = Vector2(3522, 100)
+
+[node name="platform50" parent="Platforms4" unique_id=1882480474 instance=ExtResource("4_7tqpe")]
+position = Vector2(3626, 100)
+
+[node name="platform41" parent="Platforms4" unique_id=696639645 instance=ExtResource("4_7tqpe")]
+position = Vector2(6042, 180)
+
+[node name="platform42" parent="Platforms4" unique_id=664730221 instance=ExtResource("4_7tqpe")]
+position = Vector2(6842, 180)
+
+[node name="platform39" parent="Platforms4" unique_id=1497241505 instance=ExtResource("4_7tqpe")]
+position = Vector2(9354, 188)
+
+[node name="platform40" parent="Platforms4" unique_id=445170192 instance=ExtResource("4_7tqpe")]
+position = Vector2(9458, 188)
+
+[node name="platform35" parent="Platforms4" unique_id=1971983526 instance=ExtResource("4_7tqpe")]
+position = Vector2(11258, 100)
+
+[node name="platform36" parent="Platforms4" unique_id=1093631172 instance=ExtResource("4_7tqpe")]
+position = Vector2(11362, 100)
+
+[node name="platform37" parent="Platforms4" unique_id=562964982 instance=ExtResource("4_7tqpe")]
+position = Vector2(11466, 100)
+
+[node name="platform38" parent="Platforms4" unique_id=2083557089 instance=ExtResource("4_7tqpe")]
+position = Vector2(11570, 100)
+
+[node name="platform17" parent="Platforms4" unique_id=1124041586 instance=ExtResource("4_7tqpe")]
+position = Vector2(8434, 764)
+
+[node name="platform18" parent="Platforms4" unique_id=675729317 instance=ExtResource("4_7tqpe")]
+position = Vector2(9434, 764)
+
+[node name="platform19" parent="Platforms4" unique_id=1074122035 instance=ExtResource("4_7tqpe")]
+position = Vector2(11018, 612)
+
+[node name="platform20" parent="Platforms4" unique_id=1721274832 instance=ExtResource("4_7tqpe")]
+position = Vector2(11122, 612)
+
+[node name="platform21" parent="Platforms4" unique_id=599455279 instance=ExtResource("4_7tqpe")]
+position = Vector2(11226, 612)
+
+[node name="platform22" parent="Platforms4" unique_id=2055677509 instance=ExtResource("4_7tqpe")]
+position = Vector2(11330, 612)
+
+[node name="platform23" parent="Platforms4" unique_id=382297550 instance=ExtResource("4_7tqpe")]
+position = Vector2(11426, 612)
+
+[node name="platform24" parent="Platforms4" unique_id=1398914730 instance=ExtResource("4_7tqpe")]
+position = Vector2(11530, 612)
+
+[node name="platform25" parent="Platforms4" unique_id=631933673 instance=ExtResource("4_7tqpe")]
+position = Vector2(11634, 612)
+
+[node name="platform26" parent="Platforms4" unique_id=925239667 instance=ExtResource("4_7tqpe")]
+position = Vector2(11738, 612)
+
+[node name="platform27" parent="Platforms4" unique_id=587346371 instance=ExtResource("4_7tqpe")]
+position = Vector2(10106, 764)
+
+[node name="platform28" parent="Platforms4" unique_id=52322108 instance=ExtResource("4_7tqpe")]
+position = Vector2(10210, 764)
+
+[node name="platform29" parent="Platforms4" unique_id=1820382622 instance=ExtResource("4_7tqpe")]
+position = Vector2(10314, 764)
+
+[node name="platform30" parent="Platforms4" unique_id=1286079689 instance=ExtResource("4_7tqpe")]
+position = Vector2(10418, 764)
+
+[node name="platform31" parent="Platforms4" unique_id=1160069381 instance=ExtResource("4_7tqpe")]
+position = Vector2(10514, 764)
+
+[node name="platform32" parent="Platforms4" unique_id=242758307 instance=ExtResource("4_7tqpe")]
+position = Vector2(10618, 764)
+
+[node name="platform33" parent="Platforms4" unique_id=1802139611 instance=ExtResource("4_7tqpe")]
+position = Vector2(10722, 764)
+
+[node name="platform34" parent="Platforms4" unique_id=262010505 instance=ExtResource("4_7tqpe")]
+position = Vector2(10826, 764)
+
+[node name="platform12" parent="Platforms4" unique_id=2132812622 instance=ExtResource("4_7tqpe")]
+position = Vector2(4978, 556)
+
+[node name="platform13" parent="Platforms4" unique_id=855763579 instance=ExtResource("4_7tqpe")]
+position = Vector2(5078, 556)
+
+[node name="platform14" parent="Platforms4" unique_id=1190119250 instance=ExtResource("4_7tqpe")]
+position = Vector2(5078, 556)
+
+[node name="Spikes4" type="Node2D" parent="." unique_id=1772444105]
+position = Vector2(35598, 0)
+
+[node name="spike10" parent="Spikes4" unique_id=169865692 instance=ExtResource("2_7tqpe")]
+position = Vector2(1626, 764)
+
+[node name="spike8" parent="Spikes4" unique_id=1056308733 instance=ExtResource("2_7tqpe")]
+position = Vector2(1618, 276)
+rotation = -3.1415927
+
+[node name="spike2" parent="Spikes4" unique_id=844713114 instance=ExtResource("2_7tqpe")]
+position = Vector2(2731, 765)
+
+[node name="spike3" parent="Spikes4" unique_id=634249571 instance=ExtResource("2_7tqpe")]
+position = Vector2(2831, 765)
+
+[node name="spike9" parent="Spikes4" unique_id=1671251260 instance=ExtResource("2_7tqpe")]
+position = Vector2(3434, 764)
+
+[node name="spike4" parent="Spikes4" unique_id=465661304 instance=ExtResource("2_7tqpe")]
+position = Vector2(5231, 765)
+
+[node name="spike11" parent="Spikes4" unique_id=1480125196 instance=ExtResource("2_7tqpe")]
+position = Vector2(6042, 764)
+
+[node name="spike12" parent="Spikes4" unique_id=1350329589 instance=ExtResource("2_7tqpe")]
+position = Vector2(6850, 764)
+
+[node name="spike13" parent="Spikes4" unique_id=953788215 instance=ExtResource("2_7tqpe")]
+position = Vector2(8242, 764)
+
+[node name="spike18" parent="Spikes4" unique_id=1706800676 instance=ExtResource("2_7tqpe")]
+position = Vector2(12402, 764)
+
+[node name="spike19" parent="Spikes4" unique_id=842653303 instance=ExtResource("2_7tqpe")]
+position = Vector2(12466, 764)
+
+[node name="spike20" parent="Spikes4" unique_id=682075459 instance=ExtResource("2_7tqpe")]
+position = Vector2(12538, 764)
+
+[node name="spike21" parent="Spikes4" unique_id=1325969200 instance=ExtResource("2_7tqpe")]
+position = Vector2(10922, 764)
+
+[node name="spike22" parent="Spikes4" unique_id=362556034 instance=ExtResource("2_7tqpe")]
+position = Vector2(10986, 764)
+
+[node name="spike23" parent="Spikes4" unique_id=1337155204 instance=ExtResource("2_7tqpe")]
+position = Vector2(11058, 764)
+
+[node name="spike30" parent="Spikes4" unique_id=1928290768 instance=ExtResource("2_7tqpe")]
+position = Vector2(11330, 512)
+
+[node name="spike31" parent="Spikes4" unique_id=530539566 instance=ExtResource("2_7tqpe")]
+position = Vector2(11426, 512)
+
+[node name="spike24" parent="Spikes4" unique_id=2133303827 instance=ExtResource("2_7tqpe")]
+position = Vector2(10002, 764)
+
+[node name="spike29" parent="Spikes4" unique_id=1163004700 instance=ExtResource("2_7tqpe")]
+position = Vector2(10515, 664)
+
+[node name="spike14" parent="Spikes4" unique_id=735314074 instance=ExtResource("2_7tqpe")]
+position = Vector2(8338, 764)
+
+[node name="spike17" parent="Spikes4" unique_id=932414726 instance=ExtResource("2_7tqpe")]
+position = Vector2(9330, 764)
+
+[node name="spike15" parent="Spikes4" unique_id=609715434 instance=ExtResource("2_7tqpe")]
+position = Vector2(8234, 196)
+rotation = -3.1415927
+
+[node name="spike16" parent="Spikes4" unique_id=1289673946 instance=ExtResource("2_7tqpe")]
+position = Vector2(8338, 196)
+rotation = -3.1415927
+
+[node name="spike36" parent="Spikes4" unique_id=1706780111 instance=ExtResource("2_7tqpe")]
+position = Vector2(4650, 92)
+rotation = -3.1415927
+
+[node name="spike37" parent="Spikes4" unique_id=1118816799 instance=ExtResource("2_7tqpe")]
+position = Vector2(4754, 92)
+rotation = -3.1415927
+
+[node name="spike38" parent="Spikes4" unique_id=337022007 instance=ExtResource("2_7tqpe")]
+position = Vector2(4274, 92)
+rotation = -3.1415927
+
+[node name="spike39" parent="Spikes4" unique_id=1683405992 instance=ExtResource("2_7tqpe")]
+position = Vector2(4378, 92)
+rotation = -3.1415927
+
+[node name="spike40" parent="Spikes4" unique_id=1303982800 instance=ExtResource("2_7tqpe")]
+position = Vector2(3898, 100)
+rotation = -3.1415927
+
+[node name="spike41" parent="Spikes4" unique_id=1012749799 instance=ExtResource("2_7tqpe")]
+position = Vector2(4002, 100)
+rotation = -3.1415927
+
+[node name="spike42" parent="Spikes4" unique_id=1765884137 instance=ExtResource("2_7tqpe")]
+position = Vector2(3522, 100)
+rotation = -3.1415927
+
+[node name="spike43" parent="Spikes4" unique_id=2029947350 instance=ExtResource("2_7tqpe")]
+position = Vector2(3626, 100)
+rotation = -3.1415927
+
+[node name="spike34" parent="Spikes4" unique_id=436625341 instance=ExtResource("2_7tqpe")]
+position = Vector2(6042, 180)
+rotation = -3.1415927
+
+[node name="spike35" parent="Spikes4" unique_id=1490760714 instance=ExtResource("2_7tqpe")]
+position = Vector2(6842, 180)
+rotation = -3.1415927
+
+[node name="spike32" parent="Spikes4" unique_id=707717078 instance=ExtResource("2_7tqpe")]
+position = Vector2(9354, 188)
+rotation = -3.1415927
+
+[node name="spike33" parent="Spikes4" unique_id=1208134055 instance=ExtResource("2_7tqpe")]
+position = Vector2(9458, 188)
+rotation = -3.1415927
+
+[node name="spike25" parent="Spikes4" unique_id=456463626 instance=ExtResource("2_7tqpe")]
+position = Vector2(11258, 100)
+rotation = -3.1415927
+
+[node name="spike26" parent="Spikes4" unique_id=112934757 instance=ExtResource("2_7tqpe")]
+position = Vector2(11362, 100)
+rotation = -3.1415927
+
+[node name="spike27" parent="Spikes4" unique_id=825137707 instance=ExtResource("2_7tqpe")]
+position = Vector2(11466, 100)
+rotation = -3.1415927
+
+[node name="spike28" parent="Spikes4" unique_id=1566045985 instance=ExtResource("2_7tqpe")]
+position = Vector2(11570, 100)
+rotation = -3.1415927
+
+[node name="spike5" parent="Spikes4" unique_id=1571954870 instance=ExtResource("2_7tqpe")]
+position = Vector2(4931, 765)
+
+[node name="spike6" parent="Spikes4" unique_id=240708875 instance=ExtResource("2_7tqpe")]
+position = Vector2(5131, 765)
+
+[node name="spike7" parent="Spikes4" unique_id=1314337756 instance=ExtResource("2_7tqpe")]
+position = Vector2(5031, 765)
+
+[node name="Platforms5" type="Node2D" parent="." unique_id=1846958892]
+position = Vector2(47504, 0)
+
+[node name="platform11" parent="Platforms5" unique_id=1699745083 instance=ExtResource("4_7tqpe")]
+position = Vector2(1618, 276)
+
+[node name="platform2" parent="Platforms5" unique_id=366748490 instance=ExtResource("4_7tqpe")]
+position = Vector2(3531, 765)
+
+[node name="platform3" parent="Platforms5" unique_id=340481635 instance=ExtResource("4_7tqpe")]
+position = Vector2(3631, 765)
+
+[node name="platform4" parent="Platforms5" unique_id=1879533102 instance=ExtResource("4_7tqpe")]
+position = Vector2(3890, 676)
+
+[node name="platform5" parent="Platforms5" unique_id=1613917500 instance=ExtResource("4_7tqpe")]
+position = Vector2(3990, 676)
+
+[node name="platform6" parent="Platforms5" unique_id=976623589 instance=ExtResource("4_7tqpe")]
+position = Vector2(4274, 572)
+
+[node name="platform7" parent="Platforms5" unique_id=2028189674 instance=ExtResource("4_7tqpe")]
+position = Vector2(4374, 572)
+
+[node name="platform8" parent="Platforms5" unique_id=421078064 instance=ExtResource("4_7tqpe")]
+position = Vector2(4650, 463)
+
+[node name="platform9" parent="Platforms5" unique_id=1697162661 instance=ExtResource("4_7tqpe")]
+position = Vector2(4750, 463)
+
+[node name="platform10" parent="Platforms5" unique_id=235779279 instance=ExtResource("4_7tqpe")]
+position = Vector2(4750, 463)
+
+[node name="platform15" parent="Platforms5" unique_id=1689923443 instance=ExtResource("4_7tqpe")]
+position = Vector2(8234, 196)
+
+[node name="platform16" parent="Platforms5" unique_id=797150935 instance=ExtResource("4_7tqpe")]
+position = Vector2(8338, 196)
+
+[node name="platform43" parent="Platforms5" unique_id=1987313439 instance=ExtResource("4_7tqpe")]
+position = Vector2(4650, 92)
+
+[node name="platform44" parent="Platforms5" unique_id=1968422732 instance=ExtResource("4_7tqpe")]
+position = Vector2(4754, 92)
+
+[node name="platform45" parent="Platforms5" unique_id=346404815 instance=ExtResource("4_7tqpe")]
+position = Vector2(4274, 92)
+
+[node name="platform46" parent="Platforms5" unique_id=656606982 instance=ExtResource("4_7tqpe")]
+position = Vector2(4378, 92)
+
+[node name="platform47" parent="Platforms5" unique_id=127987390 instance=ExtResource("4_7tqpe")]
+position = Vector2(3898, 100)
+
+[node name="platform48" parent="Platforms5" unique_id=1976526004 instance=ExtResource("4_7tqpe")]
+position = Vector2(4002, 100)
+
+[node name="platform49" parent="Platforms5" unique_id=160808439 instance=ExtResource("4_7tqpe")]
+position = Vector2(3522, 100)
+
+[node name="platform50" parent="Platforms5" unique_id=754199601 instance=ExtResource("4_7tqpe")]
+position = Vector2(3626, 100)
+
+[node name="platform41" parent="Platforms5" unique_id=1730719467 instance=ExtResource("4_7tqpe")]
+position = Vector2(6042, 180)
+
+[node name="platform42" parent="Platforms5" unique_id=615318819 instance=ExtResource("4_7tqpe")]
+position = Vector2(6842, 180)
+
+[node name="platform39" parent="Platforms5" unique_id=81316651 instance=ExtResource("4_7tqpe")]
+position = Vector2(9354, 188)
+
+[node name="platform40" parent="Platforms5" unique_id=1473070203 instance=ExtResource("4_7tqpe")]
+position = Vector2(9458, 188)
+
+[node name="platform35" parent="Platforms5" unique_id=1315627100 instance=ExtResource("4_7tqpe")]
+position = Vector2(11258, 100)
+
+[node name="platform36" parent="Platforms5" unique_id=1294966400 instance=ExtResource("4_7tqpe")]
+position = Vector2(11362, 100)
+
+[node name="platform37" parent="Platforms5" unique_id=2118090003 instance=ExtResource("4_7tqpe")]
+position = Vector2(11466, 100)
+
+[node name="platform38" parent="Platforms5" unique_id=1375909808 instance=ExtResource("4_7tqpe")]
+position = Vector2(11570, 100)
+
+[node name="platform17" parent="Platforms5" unique_id=965079741 instance=ExtResource("4_7tqpe")]
+position = Vector2(8434, 764)
+
+[node name="platform18" parent="Platforms5" unique_id=1579860103 instance=ExtResource("4_7tqpe")]
+position = Vector2(9434, 764)
+
+[node name="platform19" parent="Platforms5" unique_id=1303989549 instance=ExtResource("4_7tqpe")]
+position = Vector2(11018, 612)
+
+[node name="platform20" parent="Platforms5" unique_id=149894397 instance=ExtResource("4_7tqpe")]
+position = Vector2(11122, 612)
+
+[node name="platform21" parent="Platforms5" unique_id=530762741 instance=ExtResource("4_7tqpe")]
+position = Vector2(11226, 612)
+
+[node name="platform22" parent="Platforms5" unique_id=1745541269 instance=ExtResource("4_7tqpe")]
+position = Vector2(11330, 612)
+
+[node name="platform23" parent="Platforms5" unique_id=715941177 instance=ExtResource("4_7tqpe")]
+position = Vector2(11426, 612)
+
+[node name="platform24" parent="Platforms5" unique_id=1748502050 instance=ExtResource("4_7tqpe")]
+position = Vector2(11530, 612)
+
+[node name="platform25" parent="Platforms5" unique_id=1586782111 instance=ExtResource("4_7tqpe")]
+position = Vector2(11634, 612)
+
+[node name="platform26" parent="Platforms5" unique_id=410700387 instance=ExtResource("4_7tqpe")]
+position = Vector2(11738, 612)
+
+[node name="platform27" parent="Platforms5" unique_id=1787621820 instance=ExtResource("4_7tqpe")]
+position = Vector2(10106, 764)
+
+[node name="platform28" parent="Platforms5" unique_id=1251448390 instance=ExtResource("4_7tqpe")]
+position = Vector2(10210, 764)
+
+[node name="platform29" parent="Platforms5" unique_id=1312279161 instance=ExtResource("4_7tqpe")]
+position = Vector2(10314, 764)
+
+[node name="platform30" parent="Platforms5" unique_id=1522171098 instance=ExtResource("4_7tqpe")]
+position = Vector2(10418, 764)
+
+[node name="platform31" parent="Platforms5" unique_id=560350948 instance=ExtResource("4_7tqpe")]
+position = Vector2(10514, 764)
+
+[node name="platform32" parent="Platforms5" unique_id=37344688 instance=ExtResource("4_7tqpe")]
+position = Vector2(10618, 764)
+
+[node name="platform33" parent="Platforms5" unique_id=619421243 instance=ExtResource("4_7tqpe")]
+position = Vector2(10722, 764)
+
+[node name="platform34" parent="Platforms5" unique_id=1414698589 instance=ExtResource("4_7tqpe")]
+position = Vector2(10826, 764)
+
+[node name="platform12" parent="Platforms5" unique_id=27379519 instance=ExtResource("4_7tqpe")]
+position = Vector2(4978, 556)
+
+[node name="platform13" parent="Platforms5" unique_id=1268061566 instance=ExtResource("4_7tqpe")]
+position = Vector2(5078, 556)
+
+[node name="platform14" parent="Platforms5" unique_id=674498670 instance=ExtResource("4_7tqpe")]
+position = Vector2(5078, 556)
+
+[node name="Spikes5" type="Node2D" parent="." unique_id=680875891]
+position = Vector2(47504, 0)
+
+[node name="spike" parent="Spikes5" unique_id=1594039587 instance=ExtResource("2_7tqpe")]
+position = Vector2(2031, 765)
+
+[node name="spike10" parent="Spikes5" unique_id=111648022 instance=ExtResource("2_7tqpe")]
+position = Vector2(1626, 764)
+
+[node name="spike8" parent="Spikes5" unique_id=1144621519 instance=ExtResource("2_7tqpe")]
+position = Vector2(1618, 276)
+rotation = -3.1415927
+
+[node name="spike2" parent="Spikes5" unique_id=29595694 instance=ExtResource("2_7tqpe")]
+position = Vector2(2731, 765)
+
+[node name="spike3" parent="Spikes5" unique_id=686937533 instance=ExtResource("2_7tqpe")]
+position = Vector2(2831, 765)
+
+[node name="spike9" parent="Spikes5" unique_id=224157618 instance=ExtResource("2_7tqpe")]
+position = Vector2(3434, 764)
+
+[node name="spike4" parent="Spikes5" unique_id=42402852 instance=ExtResource("2_7tqpe")]
+position = Vector2(5231, 765)
+
+[node name="spike11" parent="Spikes5" unique_id=1114867789 instance=ExtResource("2_7tqpe")]
+position = Vector2(6042, 764)
+
+[node name="spike12" parent="Spikes5" unique_id=821581921 instance=ExtResource("2_7tqpe")]
+position = Vector2(6850, 764)
+
+[node name="spike13" parent="Spikes5" unique_id=788082792 instance=ExtResource("2_7tqpe")]
+position = Vector2(8242, 764)
+
+[node name="spike18" parent="Spikes5" unique_id=297028494 instance=ExtResource("2_7tqpe")]
+position = Vector2(12402, 764)
+
+[node name="spike19" parent="Spikes5" unique_id=1968691023 instance=ExtResource("2_7tqpe")]
+position = Vector2(12466, 764)
+
+[node name="spike20" parent="Spikes5" unique_id=1258391764 instance=ExtResource("2_7tqpe")]
+position = Vector2(12538, 764)
+
+[node name="spike21" parent="Spikes5" unique_id=1505145169 instance=ExtResource("2_7tqpe")]
+position = Vector2(10922, 764)
+
+[node name="spike22" parent="Spikes5" unique_id=6545219 instance=ExtResource("2_7tqpe")]
+position = Vector2(10986, 764)
+
+[node name="spike23" parent="Spikes5" unique_id=1482589045 instance=ExtResource("2_7tqpe")]
+position = Vector2(11058, 764)
+
+[node name="spike30" parent="Spikes5" unique_id=714287469 instance=ExtResource("2_7tqpe")]
+position = Vector2(11330, 512)
+
+[node name="spike31" parent="Spikes5" unique_id=769631238 instance=ExtResource("2_7tqpe")]
+position = Vector2(11426, 512)
+
+[node name="spike24" parent="Spikes5" unique_id=389798982 instance=ExtResource("2_7tqpe")]
+position = Vector2(10002, 764)
+
+[node name="spike29" parent="Spikes5" unique_id=504116544 instance=ExtResource("2_7tqpe")]
+position = Vector2(10515, 664)
+
+[node name="spike14" parent="Spikes5" unique_id=759791307 instance=ExtResource("2_7tqpe")]
+position = Vector2(8338, 764)
+
+[node name="spike17" parent="Spikes5" unique_id=881337416 instance=ExtResource("2_7tqpe")]
+position = Vector2(9330, 764)
+
+[node name="spike15" parent="Spikes5" unique_id=1629634830 instance=ExtResource("2_7tqpe")]
+position = Vector2(8234, 196)
+rotation = -3.1415927
+
+[node name="spike16" parent="Spikes5" unique_id=588504546 instance=ExtResource("2_7tqpe")]
+position = Vector2(8338, 196)
+rotation = -3.1415927
+
+[node name="spike36" parent="Spikes5" unique_id=629575674 instance=ExtResource("2_7tqpe")]
+position = Vector2(4650, 92)
+rotation = -3.1415927
+
+[node name="spike37" parent="Spikes5" unique_id=1261068150 instance=ExtResource("2_7tqpe")]
+position = Vector2(4754, 92)
+rotation = -3.1415927
+
+[node name="spike38" parent="Spikes5" unique_id=186738435 instance=ExtResource("2_7tqpe")]
+position = Vector2(4274, 92)
+rotation = -3.1415927
+
+[node name="spike39" parent="Spikes5" unique_id=608816870 instance=ExtResource("2_7tqpe")]
+position = Vector2(4378, 92)
+rotation = -3.1415927
+
+[node name="spike40" parent="Spikes5" unique_id=1893867662 instance=ExtResource("2_7tqpe")]
+position = Vector2(3898, 100)
+rotation = -3.1415927
+
+[node name="spike41" parent="Spikes5" unique_id=502096167 instance=ExtResource("2_7tqpe")]
+position = Vector2(4002, 100)
+rotation = -3.1415927
+
+[node name="spike42" parent="Spikes5" unique_id=1066668589 instance=ExtResource("2_7tqpe")]
+position = Vector2(3522, 100)
+rotation = -3.1415927
+
+[node name="spike43" parent="Spikes5" unique_id=2113621183 instance=ExtResource("2_7tqpe")]
+position = Vector2(3626, 100)
+rotation = -3.1415927
+
+[node name="spike34" parent="Spikes5" unique_id=1460834294 instance=ExtResource("2_7tqpe")]
+position = Vector2(6042, 180)
+rotation = -3.1415927
+
+[node name="spike35" parent="Spikes5" unique_id=1210253048 instance=ExtResource("2_7tqpe")]
+position = Vector2(6842, 180)
+rotation = -3.1415927
+
+[node name="spike32" parent="Spikes5" unique_id=690681990 instance=ExtResource("2_7tqpe")]
+position = Vector2(9354, 188)
+rotation = -3.1415927
+
+[node name="spike33" parent="Spikes5" unique_id=144100258 instance=ExtResource("2_7tqpe")]
+position = Vector2(9458, 188)
+rotation = -3.1415927
+
+[node name="spike25" parent="Spikes5" unique_id=981662535 instance=ExtResource("2_7tqpe")]
+position = Vector2(11258, 100)
+rotation = -3.1415927
+
+[node name="spike26" parent="Spikes5" unique_id=134491822 instance=ExtResource("2_7tqpe")]
+position = Vector2(11362, 100)
+rotation = -3.1415927
+
+[node name="spike27" parent="Spikes5" unique_id=202601246 instance=ExtResource("2_7tqpe")]
+position = Vector2(11466, 100)
+rotation = -3.1415927
+
+[node name="spike28" parent="Spikes5" unique_id=1168636337 instance=ExtResource("2_7tqpe")]
+position = Vector2(11570, 100)
+rotation = -3.1415927
+
+[node name="spike5" parent="Spikes5" unique_id=1346240381 instance=ExtResource("2_7tqpe")]
+position = Vector2(4931, 765)
+
+[node name="spike6" parent="Spikes5" unique_id=369634044 instance=ExtResource("2_7tqpe")]
+position = Vector2(5131, 765)
+
+[node name="spike7" parent="Spikes5" unique_id=1567422383 instance=ExtResource("2_7tqpe")]
+position = Vector2(5031, 765)
+
+[node name="Platforms6" type="Node2D" parent="." unique_id=1780977061]
+position = Vector2(59370, 0)
+
+[node name="platform11" parent="Platforms6" unique_id=666514739 instance=ExtResource("4_7tqpe")]
+position = Vector2(1618, 276)
+
+[node name="platform2" parent="Platforms6" unique_id=67144879 instance=ExtResource("4_7tqpe")]
+position = Vector2(3531, 765)
+
+[node name="platform3" parent="Platforms6" unique_id=947326297 instance=ExtResource("4_7tqpe")]
+position = Vector2(3631, 765)
+
+[node name="platform4" parent="Platforms6" unique_id=657638878 instance=ExtResource("4_7tqpe")]
+position = Vector2(3890, 676)
+
+[node name="platform5" parent="Platforms6" unique_id=899251984 instance=ExtResource("4_7tqpe")]
+position = Vector2(3990, 676)
+
+[node name="platform6" parent="Platforms6" unique_id=1509196411 instance=ExtResource("4_7tqpe")]
+position = Vector2(4274, 572)
+
+[node name="platform7" parent="Platforms6" unique_id=1321945238 instance=ExtResource("4_7tqpe")]
+position = Vector2(4374, 572)
+
+[node name="platform8" parent="Platforms6" unique_id=1968903480 instance=ExtResource("4_7tqpe")]
+position = Vector2(4650, 463)
+
+[node name="platform9" parent="Platforms6" unique_id=1583914121 instance=ExtResource("4_7tqpe")]
+position = Vector2(4750, 463)
+
+[node name="platform10" parent="Platforms6" unique_id=697104004 instance=ExtResource("4_7tqpe")]
+position = Vector2(4750, 463)
+
+[node name="platform15" parent="Platforms6" unique_id=781080420 instance=ExtResource("4_7tqpe")]
+position = Vector2(8234, 196)
+
+[node name="platform16" parent="Platforms6" unique_id=897222994 instance=ExtResource("4_7tqpe")]
+position = Vector2(8338, 196)
+
+[node name="platform43" parent="Platforms6" unique_id=764150218 instance=ExtResource("4_7tqpe")]
+position = Vector2(4650, 92)
+
+[node name="platform44" parent="Platforms6" unique_id=1188424386 instance=ExtResource("4_7tqpe")]
+position = Vector2(4754, 92)
+
+[node name="platform45" parent="Platforms6" unique_id=1021226642 instance=ExtResource("4_7tqpe")]
+position = Vector2(4274, 92)
+
+[node name="platform46" parent="Platforms6" unique_id=838753433 instance=ExtResource("4_7tqpe")]
+position = Vector2(4378, 92)
+
+[node name="platform47" parent="Platforms6" unique_id=1942179364 instance=ExtResource("4_7tqpe")]
+position = Vector2(3898, 100)
+
+[node name="platform48" parent="Platforms6" unique_id=1846972573 instance=ExtResource("4_7tqpe")]
+position = Vector2(4002, 100)
+
+[node name="platform49" parent="Platforms6" unique_id=533577858 instance=ExtResource("4_7tqpe")]
+position = Vector2(3522, 100)
+
+[node name="platform50" parent="Platforms6" unique_id=1095347534 instance=ExtResource("4_7tqpe")]
+position = Vector2(3626, 100)
+
+[node name="platform41" parent="Platforms6" unique_id=1301470499 instance=ExtResource("4_7tqpe")]
+position = Vector2(6042, 180)
+
+[node name="platform42" parent="Platforms6" unique_id=7827884 instance=ExtResource("4_7tqpe")]
+position = Vector2(6842, 180)
+
+[node name="platform39" parent="Platforms6" unique_id=1152059255 instance=ExtResource("4_7tqpe")]
+position = Vector2(9354, 188)
+
+[node name="platform40" parent="Platforms6" unique_id=1051559271 instance=ExtResource("4_7tqpe")]
+position = Vector2(9458, 188)
+
+[node name="platform35" parent="Platforms6" unique_id=1873949300 instance=ExtResource("4_7tqpe")]
+position = Vector2(11258, 100)
+
+[node name="platform36" parent="Platforms6" unique_id=848981838 instance=ExtResource("4_7tqpe")]
+position = Vector2(11362, 100)
+
+[node name="platform37" parent="Platforms6" unique_id=2069013133 instance=ExtResource("4_7tqpe")]
+position = Vector2(11466, 100)
+
+[node name="platform38" parent="Platforms6" unique_id=948759186 instance=ExtResource("4_7tqpe")]
+position = Vector2(11570, 100)
+
+[node name="platform17" parent="Platforms6" unique_id=912783721 instance=ExtResource("4_7tqpe")]
+position = Vector2(8434, 764)
+
+[node name="platform18" parent="Platforms6" unique_id=1677075884 instance=ExtResource("4_7tqpe")]
+position = Vector2(9434, 764)
+
+[node name="platform19" parent="Platforms6" unique_id=955223788 instance=ExtResource("4_7tqpe")]
+position = Vector2(11018, 612)
+
+[node name="platform20" parent="Platforms6" unique_id=891921621 instance=ExtResource("4_7tqpe")]
+position = Vector2(11122, 612)
+
+[node name="platform21" parent="Platforms6" unique_id=286827597 instance=ExtResource("4_7tqpe")]
+position = Vector2(11226, 612)
+
+[node name="platform22" parent="Platforms6" unique_id=627784367 instance=ExtResource("4_7tqpe")]
+position = Vector2(11330, 612)
+
+[node name="platform23" parent="Platforms6" unique_id=585372619 instance=ExtResource("4_7tqpe")]
+position = Vector2(11426, 612)
+
+[node name="platform24" parent="Platforms6" unique_id=428109868 instance=ExtResource("4_7tqpe")]
+position = Vector2(11530, 612)
+
+[node name="platform25" parent="Platforms6" unique_id=991094013 instance=ExtResource("4_7tqpe")]
+position = Vector2(11634, 612)
+
+[node name="platform26" parent="Platforms6" unique_id=215761752 instance=ExtResource("4_7tqpe")]
+position = Vector2(11738, 612)
+
+[node name="platform27" parent="Platforms6" unique_id=1567121493 instance=ExtResource("4_7tqpe")]
+position = Vector2(10106, 764)
+
+[node name="platform28" parent="Platforms6" unique_id=901356722 instance=ExtResource("4_7tqpe")]
+position = Vector2(10210, 764)
+
+[node name="platform29" parent="Platforms6" unique_id=84176119 instance=ExtResource("4_7tqpe")]
+position = Vector2(10314, 764)
+
+[node name="platform30" parent="Platforms6" unique_id=590055956 instance=ExtResource("4_7tqpe")]
+position = Vector2(10418, 764)
+
+[node name="platform31" parent="Platforms6" unique_id=889401233 instance=ExtResource("4_7tqpe")]
+position = Vector2(10514, 764)
+
+[node name="platform32" parent="Platforms6" unique_id=845040626 instance=ExtResource("4_7tqpe")]
+position = Vector2(10618, 764)
+
+[node name="platform33" parent="Platforms6" unique_id=1971130947 instance=ExtResource("4_7tqpe")]
+position = Vector2(10722, 764)
+
+[node name="platform34" parent="Platforms6" unique_id=1730732690 instance=ExtResource("4_7tqpe")]
+position = Vector2(10826, 764)
+
+[node name="platform12" parent="Platforms6" unique_id=1946653408 instance=ExtResource("4_7tqpe")]
+position = Vector2(4978, 556)
+
+[node name="platform13" parent="Platforms6" unique_id=951494566 instance=ExtResource("4_7tqpe")]
+position = Vector2(5078, 556)
+
+[node name="platform14" parent="Platforms6" unique_id=1671111796 instance=ExtResource("4_7tqpe")]
+position = Vector2(5078, 556)
+
+[node name="Spikes6" type="Node2D" parent="." unique_id=2086055138]
+position = Vector2(59370, 0)
+
+[node name="spike10" parent="Spikes6" unique_id=261797307 instance=ExtResource("2_7tqpe")]
+position = Vector2(1626, 764)
+
+[node name="spike8" parent="Spikes6" unique_id=1332355671 instance=ExtResource("2_7tqpe")]
+position = Vector2(1618, 276)
+rotation = -3.1415927
+
+[node name="spike2" parent="Spikes6" unique_id=2124411817 instance=ExtResource("2_7tqpe")]
+position = Vector2(2731, 765)
+
+[node name="spike3" parent="Spikes6" unique_id=59124915 instance=ExtResource("2_7tqpe")]
+position = Vector2(2831, 765)
+
+[node name="spike9" parent="Spikes6" unique_id=245981058 instance=ExtResource("2_7tqpe")]
+position = Vector2(3434, 764)
+
+[node name="spike4" parent="Spikes6" unique_id=1726527148 instance=ExtResource("2_7tqpe")]
+position = Vector2(5231, 765)
+
+[node name="spike11" parent="Spikes6" unique_id=637239080 instance=ExtResource("2_7tqpe")]
+position = Vector2(6042, 764)
+
+[node name="spike12" parent="Spikes6" unique_id=2079967007 instance=ExtResource("2_7tqpe")]
+position = Vector2(6850, 764)
+
+[node name="spike13" parent="Spikes6" unique_id=1127489937 instance=ExtResource("2_7tqpe")]
+position = Vector2(8242, 764)
+
+[node name="spike18" parent="Spikes6" unique_id=1026162705 instance=ExtResource("2_7tqpe")]
+position = Vector2(12402, 764)
+
+[node name="spike19" parent="Spikes6" unique_id=1693240854 instance=ExtResource("2_7tqpe")]
+position = Vector2(12466, 764)
+
+[node name="spike20" parent="Spikes6" unique_id=706781272 instance=ExtResource("2_7tqpe")]
+position = Vector2(12538, 764)
+
+[node name="spike21" parent="Spikes6" unique_id=1607367795 instance=ExtResource("2_7tqpe")]
+position = Vector2(10922, 764)
+
+[node name="spike22" parent="Spikes6" unique_id=57639916 instance=ExtResource("2_7tqpe")]
+position = Vector2(10986, 764)
+
+[node name="spike23" parent="Spikes6" unique_id=758532949 instance=ExtResource("2_7tqpe")]
+position = Vector2(11058, 764)
+
+[node name="spike30" parent="Spikes6" unique_id=1092968618 instance=ExtResource("2_7tqpe")]
+position = Vector2(11330, 512)
+
+[node name="spike31" parent="Spikes6" unique_id=1891015861 instance=ExtResource("2_7tqpe")]
+position = Vector2(11426, 512)
+
+[node name="spike24" parent="Spikes6" unique_id=284934567 instance=ExtResource("2_7tqpe")]
+position = Vector2(10002, 764)
+
+[node name="spike29" parent="Spikes6" unique_id=1371792992 instance=ExtResource("2_7tqpe")]
+position = Vector2(10515, 664)
+
+[node name="spike14" parent="Spikes6" unique_id=50585862 instance=ExtResource("2_7tqpe")]
+position = Vector2(8338, 764)
+
+[node name="spike17" parent="Spikes6" unique_id=1745081862 instance=ExtResource("2_7tqpe")]
+position = Vector2(9330, 764)
+
+[node name="spike15" parent="Spikes6" unique_id=777160370 instance=ExtResource("2_7tqpe")]
+position = Vector2(8234, 196)
+rotation = -3.1415927
+
+[node name="spike16" parent="Spikes6" unique_id=1224126314 instance=ExtResource("2_7tqpe")]
+position = Vector2(8338, 196)
+rotation = -3.1415927
+
+[node name="spike36" parent="Spikes6" unique_id=477181161 instance=ExtResource("2_7tqpe")]
+position = Vector2(4650, 92)
+rotation = -3.1415927
+
+[node name="spike37" parent="Spikes6" unique_id=454662550 instance=ExtResource("2_7tqpe")]
+position = Vector2(4754, 92)
+rotation = -3.1415927
+
+[node name="spike38" parent="Spikes6" unique_id=1338513266 instance=ExtResource("2_7tqpe")]
+position = Vector2(4274, 92)
+rotation = -3.1415927
+
+[node name="spike39" parent="Spikes6" unique_id=365233209 instance=ExtResource("2_7tqpe")]
+position = Vector2(4378, 92)
+rotation = -3.1415927
+
+[node name="spike40" parent="Spikes6" unique_id=828439091 instance=ExtResource("2_7tqpe")]
+position = Vector2(3898, 100)
+rotation = -3.1415927
+
+[node name="spike41" parent="Spikes6" unique_id=251779205 instance=ExtResource("2_7tqpe")]
+position = Vector2(4002, 100)
+rotation = -3.1415927
+
+[node name="spike42" parent="Spikes6" unique_id=1168294694 instance=ExtResource("2_7tqpe")]
+position = Vector2(3522, 100)
+rotation = -3.1415927
+
+[node name="spike43" parent="Spikes6" unique_id=1110136753 instance=ExtResource("2_7tqpe")]
+position = Vector2(3626, 100)
+rotation = -3.1415927
+
+[node name="spike34" parent="Spikes6" unique_id=1199723647 instance=ExtResource("2_7tqpe")]
+position = Vector2(6042, 180)
+rotation = -3.1415927
+
+[node name="spike35" parent="Spikes6" unique_id=948642786 instance=ExtResource("2_7tqpe")]
+position = Vector2(6842, 180)
+rotation = -3.1415927
+
+[node name="spike32" parent="Spikes6" unique_id=956852485 instance=ExtResource("2_7tqpe")]
+position = Vector2(9354, 188)
+rotation = -3.1415927
+
+[node name="spike33" parent="Spikes6" unique_id=561110656 instance=ExtResource("2_7tqpe")]
+position = Vector2(9458, 188)
+rotation = -3.1415927
+
+[node name="spike25" parent="Spikes6" unique_id=559631561 instance=ExtResource("2_7tqpe")]
+position = Vector2(11258, 100)
+rotation = -3.1415927
+
+[node name="spike26" parent="Spikes6" unique_id=1707921778 instance=ExtResource("2_7tqpe")]
+position = Vector2(11362, 100)
+rotation = -3.1415927
+
+[node name="spike27" parent="Spikes6" unique_id=1546003907 instance=ExtResource("2_7tqpe")]
+position = Vector2(11466, 100)
+rotation = -3.1415927
+
+[node name="spike28" parent="Spikes6" unique_id=494684173 instance=ExtResource("2_7tqpe")]
+position = Vector2(11570, 100)
+rotation = -3.1415927
+
+[node name="spike5" parent="Spikes6" unique_id=576944786 instance=ExtResource("2_7tqpe")]
+position = Vector2(4931, 765)
+
+[node name="spike6" parent="Spikes6" unique_id=787280153 instance=ExtResource("2_7tqpe")]
+position = Vector2(5131, 765)
+
+[node name="spike7" parent="Spikes6" unique_id=447638387 instance=ExtResource("2_7tqpe")]
+position = Vector2(5031, 765)
+
+[node name="Platforms7" type="Node2D" parent="." unique_id=627100409]
+position = Vector2(71236, 0)
+
+[node name="platform11" parent="Platforms7" unique_id=1719336768 instance=ExtResource("4_7tqpe")]
+position = Vector2(1618, 276)
+
+[node name="platform2" parent="Platforms7" unique_id=1601885522 instance=ExtResource("4_7tqpe")]
+position = Vector2(3531, 765)
+
+[node name="platform3" parent="Platforms7" unique_id=871219684 instance=ExtResource("4_7tqpe")]
+position = Vector2(3631, 765)
+
+[node name="platform4" parent="Platforms7" unique_id=780141317 instance=ExtResource("4_7tqpe")]
+position = Vector2(3890, 676)
+
+[node name="platform5" parent="Platforms7" unique_id=259836211 instance=ExtResource("4_7tqpe")]
+position = Vector2(3990, 676)
+
+[node name="platform6" parent="Platforms7" unique_id=1245477032 instance=ExtResource("4_7tqpe")]
+position = Vector2(4274, 572)
+
+[node name="platform7" parent="Platforms7" unique_id=1491571984 instance=ExtResource("4_7tqpe")]
+position = Vector2(4374, 572)
+
+[node name="platform8" parent="Platforms7" unique_id=1458315379 instance=ExtResource("4_7tqpe")]
+position = Vector2(4650, 463)
+
+[node name="platform9" parent="Platforms7" unique_id=72320656 instance=ExtResource("4_7tqpe")]
+position = Vector2(4750, 463)
+
+[node name="platform10" parent="Platforms7" unique_id=1408906727 instance=ExtResource("4_7tqpe")]
+position = Vector2(4750, 463)
+
+[node name="platform15" parent="Platforms7" unique_id=1755314679 instance=ExtResource("4_7tqpe")]
+position = Vector2(8234, 196)
+
+[node name="platform16" parent="Platforms7" unique_id=1663435337 instance=ExtResource("4_7tqpe")]
+position = Vector2(8338, 196)
+
+[node name="platform43" parent="Platforms7" unique_id=745507672 instance=ExtResource("4_7tqpe")]
+position = Vector2(4650, 92)
+
+[node name="platform44" parent="Platforms7" unique_id=8554725 instance=ExtResource("4_7tqpe")]
+position = Vector2(4754, 92)
+
+[node name="platform45" parent="Platforms7" unique_id=273954330 instance=ExtResource("4_7tqpe")]
+position = Vector2(4274, 92)
+
+[node name="platform46" parent="Platforms7" unique_id=33606731 instance=ExtResource("4_7tqpe")]
+position = Vector2(4378, 92)
+
+[node name="platform47" parent="Platforms7" unique_id=2014472884 instance=ExtResource("4_7tqpe")]
+position = Vector2(3898, 100)
+
+[node name="platform48" parent="Platforms7" unique_id=1200400914 instance=ExtResource("4_7tqpe")]
+position = Vector2(4002, 100)
+
+[node name="platform49" parent="Platforms7" unique_id=176181955 instance=ExtResource("4_7tqpe")]
+position = Vector2(3522, 100)
+
+[node name="platform50" parent="Platforms7" unique_id=1828132434 instance=ExtResource("4_7tqpe")]
+position = Vector2(3626, 100)
+
+[node name="platform41" parent="Platforms7" unique_id=1265437672 instance=ExtResource("4_7tqpe")]
+position = Vector2(6042, 180)
+
+[node name="platform42" parent="Platforms7" unique_id=900672088 instance=ExtResource("4_7tqpe")]
+position = Vector2(6842, 180)
+
+[node name="platform39" parent="Platforms7" unique_id=719304109 instance=ExtResource("4_7tqpe")]
+position = Vector2(9354, 188)
+
+[node name="platform40" parent="Platforms7" unique_id=1427634427 instance=ExtResource("4_7tqpe")]
+position = Vector2(9458, 188)
+
+[node name="platform35" parent="Platforms7" unique_id=1950983609 instance=ExtResource("4_7tqpe")]
+position = Vector2(11258, 100)
+
+[node name="platform36" parent="Platforms7" unique_id=578507161 instance=ExtResource("4_7tqpe")]
+position = Vector2(11362, 100)
+
+[node name="platform37" parent="Platforms7" unique_id=365679755 instance=ExtResource("4_7tqpe")]
+position = Vector2(11466, 100)
+
+[node name="platform38" parent="Platforms7" unique_id=971673649 instance=ExtResource("4_7tqpe")]
+position = Vector2(11570, 100)
+
+[node name="platform17" parent="Platforms7" unique_id=1323521242 instance=ExtResource("4_7tqpe")]
+position = Vector2(8434, 764)
+
+[node name="platform18" parent="Platforms7" unique_id=1688145647 instance=ExtResource("4_7tqpe")]
+position = Vector2(9434, 764)
+
+[node name="platform19" parent="Platforms7" unique_id=815755230 instance=ExtResource("4_7tqpe")]
+position = Vector2(11018, 612)
+
+[node name="platform20" parent="Platforms7" unique_id=1090719609 instance=ExtResource("4_7tqpe")]
+position = Vector2(11122, 612)
+
+[node name="platform21" parent="Platforms7" unique_id=117104834 instance=ExtResource("4_7tqpe")]
+position = Vector2(11226, 612)
+
+[node name="platform22" parent="Platforms7" unique_id=1187605372 instance=ExtResource("4_7tqpe")]
+position = Vector2(11330, 612)
+
+[node name="platform23" parent="Platforms7" unique_id=1145426874 instance=ExtResource("4_7tqpe")]
+position = Vector2(11426, 612)
+
+[node name="platform24" parent="Platforms7" unique_id=1197968001 instance=ExtResource("4_7tqpe")]
+position = Vector2(11530, 612)
+
+[node name="platform25" parent="Platforms7" unique_id=1382808910 instance=ExtResource("4_7tqpe")]
+position = Vector2(11634, 612)
+
+[node name="platform26" parent="Platforms7" unique_id=1452001351 instance=ExtResource("4_7tqpe")]
+position = Vector2(11738, 612)
+
+[node name="platform27" parent="Platforms7" unique_id=1597931209 instance=ExtResource("4_7tqpe")]
+position = Vector2(10106, 764)
+
+[node name="platform28" parent="Platforms7" unique_id=66187483 instance=ExtResource("4_7tqpe")]
+position = Vector2(10210, 764)
+
+[node name="platform29" parent="Platforms7" unique_id=1082896366 instance=ExtResource("4_7tqpe")]
+position = Vector2(10314, 764)
+
+[node name="platform30" parent="Platforms7" unique_id=372388107 instance=ExtResource("4_7tqpe")]
+position = Vector2(10418, 764)
+
+[node name="platform31" parent="Platforms7" unique_id=954223876 instance=ExtResource("4_7tqpe")]
+position = Vector2(10514, 764)
+
+[node name="platform32" parent="Platforms7" unique_id=1932672847 instance=ExtResource("4_7tqpe")]
+position = Vector2(10618, 764)
+
+[node name="platform33" parent="Platforms7" unique_id=66199137 instance=ExtResource("4_7tqpe")]
+position = Vector2(10722, 764)
+
+[node name="platform34" parent="Platforms7" unique_id=861813031 instance=ExtResource("4_7tqpe")]
+position = Vector2(10826, 764)
+
+[node name="platform12" parent="Platforms7" unique_id=926041411 instance=ExtResource("4_7tqpe")]
+position = Vector2(4978, 556)
+
+[node name="platform13" parent="Platforms7" unique_id=706580538 instance=ExtResource("4_7tqpe")]
+position = Vector2(5078, 556)
+
+[node name="platform14" parent="Platforms7" unique_id=1750605163 instance=ExtResource("4_7tqpe")]
+position = Vector2(5078, 556)
+
+[node name="Spikes7" type="Node2D" parent="." unique_id=1160524722]
+position = Vector2(71236, 0)
+
+[node name="spike" parent="Spikes7" unique_id=260570862 instance=ExtResource("2_7tqpe")]
+position = Vector2(2031, 765)
+
+[node name="spike10" parent="Spikes7" unique_id=1274913050 instance=ExtResource("2_7tqpe")]
+position = Vector2(1626, 764)
+
+[node name="spike8" parent="Spikes7" unique_id=863124703 instance=ExtResource("2_7tqpe")]
+position = Vector2(1618, 276)
+rotation = -3.1415927
+
+[node name="spike2" parent="Spikes7" unique_id=2027803883 instance=ExtResource("2_7tqpe")]
+position = Vector2(2731, 765)
+
+[node name="spike3" parent="Spikes7" unique_id=321807648 instance=ExtResource("2_7tqpe")]
+position = Vector2(2831, 765)
+
+[node name="spike9" parent="Spikes7" unique_id=1165550153 instance=ExtResource("2_7tqpe")]
+position = Vector2(3434, 764)
+
+[node name="spike4" parent="Spikes7" unique_id=1646337959 instance=ExtResource("2_7tqpe")]
+position = Vector2(5231, 765)
+
+[node name="spike11" parent="Spikes7" unique_id=11894250 instance=ExtResource("2_7tqpe")]
+position = Vector2(6042, 764)
+
+[node name="spike12" parent="Spikes7" unique_id=555332608 instance=ExtResource("2_7tqpe")]
+position = Vector2(6850, 764)
+
+[node name="spike13" parent="Spikes7" unique_id=1319442169 instance=ExtResource("2_7tqpe")]
+position = Vector2(8242, 764)
+
+[node name="spike18" parent="Spikes7" unique_id=1577128590 instance=ExtResource("2_7tqpe")]
+position = Vector2(12402, 764)
+
+[node name="spike19" parent="Spikes7" unique_id=1620315972 instance=ExtResource("2_7tqpe")]
+position = Vector2(12466, 764)
+
+[node name="spike20" parent="Spikes7" unique_id=2075806891 instance=ExtResource("2_7tqpe")]
+position = Vector2(12538, 764)
+
+[node name="spike21" parent="Spikes7" unique_id=1572246393 instance=ExtResource("2_7tqpe")]
+position = Vector2(10922, 764)
+
+[node name="spike22" parent="Spikes7" unique_id=806409622 instance=ExtResource("2_7tqpe")]
+position = Vector2(10986, 764)
+
+[node name="spike23" parent="Spikes7" unique_id=2045100525 instance=ExtResource("2_7tqpe")]
+position = Vector2(11058, 764)
+
+[node name="spike30" parent="Spikes7" unique_id=1183253162 instance=ExtResource("2_7tqpe")]
+position = Vector2(11330, 512)
+
+[node name="spike31" parent="Spikes7" unique_id=477051134 instance=ExtResource("2_7tqpe")]
+position = Vector2(11426, 512)
+
+[node name="spike24" parent="Spikes7" unique_id=1446275299 instance=ExtResource("2_7tqpe")]
+position = Vector2(10002, 764)
+
+[node name="spike29" parent="Spikes7" unique_id=1909521545 instance=ExtResource("2_7tqpe")]
+position = Vector2(10515, 664)
+
+[node name="spike14" parent="Spikes7" unique_id=1707086423 instance=ExtResource("2_7tqpe")]
+position = Vector2(8338, 764)
+
+[node name="spike17" parent="Spikes7" unique_id=1855607695 instance=ExtResource("2_7tqpe")]
+position = Vector2(9330, 764)
+
+[node name="spike15" parent="Spikes7" unique_id=882726610 instance=ExtResource("2_7tqpe")]
+position = Vector2(8234, 196)
+rotation = -3.1415927
+
+[node name="spike16" parent="Spikes7" unique_id=1630681457 instance=ExtResource("2_7tqpe")]
+position = Vector2(8338, 196)
+rotation = -3.1415927
+
+[node name="spike36" parent="Spikes7" unique_id=84301766 instance=ExtResource("2_7tqpe")]
+position = Vector2(4650, 92)
+rotation = -3.1415927
+
+[node name="spike37" parent="Spikes7" unique_id=969237572 instance=ExtResource("2_7tqpe")]
+position = Vector2(4754, 92)
+rotation = -3.1415927
+
+[node name="spike38" parent="Spikes7" unique_id=1782908717 instance=ExtResource("2_7tqpe")]
+position = Vector2(4274, 92)
+rotation = -3.1415927
+
+[node name="spike39" parent="Spikes7" unique_id=1830063961 instance=ExtResource("2_7tqpe")]
+position = Vector2(4378, 92)
+rotation = -3.1415927
+
+[node name="spike40" parent="Spikes7" unique_id=93430318 instance=ExtResource("2_7tqpe")]
+position = Vector2(3898, 100)
+rotation = -3.1415927
+
+[node name="spike41" parent="Spikes7" unique_id=1725342951 instance=ExtResource("2_7tqpe")]
+position = Vector2(4002, 100)
+rotation = -3.1415927
+
+[node name="spike42" parent="Spikes7" unique_id=1336770172 instance=ExtResource("2_7tqpe")]
+position = Vector2(3522, 100)
+rotation = -3.1415927
+
+[node name="spike43" parent="Spikes7" unique_id=1259032558 instance=ExtResource("2_7tqpe")]
+position = Vector2(3626, 100)
+rotation = -3.1415927
+
+[node name="spike34" parent="Spikes7" unique_id=2000356373 instance=ExtResource("2_7tqpe")]
+position = Vector2(6042, 180)
+rotation = -3.1415927
+
+[node name="spike35" parent="Spikes7" unique_id=867366405 instance=ExtResource("2_7tqpe")]
+position = Vector2(6842, 180)
+rotation = -3.1415927
+
+[node name="spike32" parent="Spikes7" unique_id=377256275 instance=ExtResource("2_7tqpe")]
+position = Vector2(9354, 188)
+rotation = -3.1415927
+
+[node name="spike33" parent="Spikes7" unique_id=1928571677 instance=ExtResource("2_7tqpe")]
+position = Vector2(9458, 188)
+rotation = -3.1415927
+
+[node name="spike25" parent="Spikes7" unique_id=1786357433 instance=ExtResource("2_7tqpe")]
+position = Vector2(11258, 100)
+rotation = -3.1415927
+
+[node name="spike26" parent="Spikes7" unique_id=1428278231 instance=ExtResource("2_7tqpe")]
+position = Vector2(11362, 100)
+rotation = -3.1415927
+
+[node name="spike27" parent="Spikes7" unique_id=1699136046 instance=ExtResource("2_7tqpe")]
+position = Vector2(11466, 100)
+rotation = -3.1415927
+
+[node name="spike28" parent="Spikes7" unique_id=495656500 instance=ExtResource("2_7tqpe")]
+position = Vector2(11570, 100)
+rotation = -3.1415927
+
+[node name="spike5" parent="Spikes7" unique_id=188079705 instance=ExtResource("2_7tqpe")]
+position = Vector2(4931, 765)
+
+[node name="spike6" parent="Spikes7" unique_id=715972920 instance=ExtResource("2_7tqpe")]
+position = Vector2(5131, 765)
+
+[node name="spike7" parent="Spikes7" unique_id=1947669386 instance=ExtResource("2_7tqpe")]
+position = Vector2(5031, 765)
+
+[node name="Platforms8" type="Node2D" parent="." unique_id=631429097]
+position = Vector2(83102, 0)
+
+[node name="platform11" parent="Platforms8" unique_id=523797326 instance=ExtResource("4_7tqpe")]
+position = Vector2(1618, 276)
+
+[node name="platform2" parent="Platforms8" unique_id=192371608 instance=ExtResource("4_7tqpe")]
+position = Vector2(3531, 765)
+
+[node name="platform3" parent="Platforms8" unique_id=2017446568 instance=ExtResource("4_7tqpe")]
+position = Vector2(3631, 765)
+
+[node name="platform4" parent="Platforms8" unique_id=341197068 instance=ExtResource("4_7tqpe")]
+position = Vector2(3890, 676)
+
+[node name="platform5" parent="Platforms8" unique_id=1548532202 instance=ExtResource("4_7tqpe")]
+position = Vector2(3990, 676)
+
+[node name="platform6" parent="Platforms8" unique_id=556532581 instance=ExtResource("4_7tqpe")]
+position = Vector2(4274, 572)
+
+[node name="platform7" parent="Platforms8" unique_id=405161412 instance=ExtResource("4_7tqpe")]
+position = Vector2(4374, 572)
+
+[node name="platform8" parent="Platforms8" unique_id=1815791421 instance=ExtResource("4_7tqpe")]
+position = Vector2(4650, 463)
+
+[node name="platform9" parent="Platforms8" unique_id=2125649357 instance=ExtResource("4_7tqpe")]
+position = Vector2(4750, 463)
+
+[node name="platform10" parent="Platforms8" unique_id=1802755384 instance=ExtResource("4_7tqpe")]
+position = Vector2(4750, 463)
+
+[node name="platform15" parent="Platforms8" unique_id=660584965 instance=ExtResource("4_7tqpe")]
+position = Vector2(8234, 196)
+
+[node name="platform16" parent="Platforms8" unique_id=1892018213 instance=ExtResource("4_7tqpe")]
+position = Vector2(8338, 196)
+
+[node name="platform43" parent="Platforms8" unique_id=1075513139 instance=ExtResource("4_7tqpe")]
+position = Vector2(4650, 92)
+
+[node name="platform44" parent="Platforms8" unique_id=854741908 instance=ExtResource("4_7tqpe")]
+position = Vector2(4754, 92)
+
+[node name="platform45" parent="Platforms8" unique_id=1457205443 instance=ExtResource("4_7tqpe")]
+position = Vector2(4274, 92)
+
+[node name="platform46" parent="Platforms8" unique_id=216416025 instance=ExtResource("4_7tqpe")]
+position = Vector2(4378, 92)
+
+[node name="platform47" parent="Platforms8" unique_id=587277199 instance=ExtResource("4_7tqpe")]
+position = Vector2(3898, 100)
+
+[node name="platform48" parent="Platforms8" unique_id=1717735891 instance=ExtResource("4_7tqpe")]
+position = Vector2(4002, 100)
+
+[node name="platform49" parent="Platforms8" unique_id=1005652342 instance=ExtResource("4_7tqpe")]
+position = Vector2(3522, 100)
+
+[node name="platform50" parent="Platforms8" unique_id=2086277198 instance=ExtResource("4_7tqpe")]
+position = Vector2(3626, 100)
+
+[node name="platform41" parent="Platforms8" unique_id=700837181 instance=ExtResource("4_7tqpe")]
+position = Vector2(6042, 180)
+
+[node name="platform42" parent="Platforms8" unique_id=2106077662 instance=ExtResource("4_7tqpe")]
+position = Vector2(6842, 180)
+
+[node name="platform39" parent="Platforms8" unique_id=1052078967 instance=ExtResource("4_7tqpe")]
+position = Vector2(9354, 188)
+
+[node name="platform40" parent="Platforms8" unique_id=1061351212 instance=ExtResource("4_7tqpe")]
+position = Vector2(9458, 188)
+
+[node name="platform35" parent="Platforms8" unique_id=1965285586 instance=ExtResource("4_7tqpe")]
+position = Vector2(11258, 100)
+
+[node name="platform36" parent="Platforms8" unique_id=2085462047 instance=ExtResource("4_7tqpe")]
+position = Vector2(11362, 100)
+
+[node name="platform37" parent="Platforms8" unique_id=1651223051 instance=ExtResource("4_7tqpe")]
+position = Vector2(11466, 100)
+
+[node name="platform38" parent="Platforms8" unique_id=1792737110 instance=ExtResource("4_7tqpe")]
+position = Vector2(11570, 100)
+
+[node name="platform17" parent="Platforms8" unique_id=411706480 instance=ExtResource("4_7tqpe")]
+position = Vector2(8434, 764)
+
+[node name="platform18" parent="Platforms8" unique_id=1744739569 instance=ExtResource("4_7tqpe")]
+position = Vector2(9434, 764)
+
+[node name="platform19" parent="Platforms8" unique_id=842840108 instance=ExtResource("4_7tqpe")]
+position = Vector2(11018, 612)
+
+[node name="platform20" parent="Platforms8" unique_id=225628013 instance=ExtResource("4_7tqpe")]
+position = Vector2(11122, 612)
+
+[node name="platform21" parent="Platforms8" unique_id=1957443819 instance=ExtResource("4_7tqpe")]
+position = Vector2(11226, 612)
+
+[node name="platform22" parent="Platforms8" unique_id=1052283175 instance=ExtResource("4_7tqpe")]
+position = Vector2(11330, 612)
+
+[node name="platform23" parent="Platforms8" unique_id=1033398944 instance=ExtResource("4_7tqpe")]
+position = Vector2(11426, 612)
+
+[node name="platform24" parent="Platforms8" unique_id=351297899 instance=ExtResource("4_7tqpe")]
+position = Vector2(11530, 612)
+
+[node name="platform25" parent="Platforms8" unique_id=705424906 instance=ExtResource("4_7tqpe")]
+position = Vector2(11634, 612)
+
+[node name="platform26" parent="Platforms8" unique_id=264787425 instance=ExtResource("4_7tqpe")]
+position = Vector2(11738, 612)
+
+[node name="platform27" parent="Platforms8" unique_id=2083688786 instance=ExtResource("4_7tqpe")]
+position = Vector2(10106, 764)
+
+[node name="platform28" parent="Platforms8" unique_id=1587203571 instance=ExtResource("4_7tqpe")]
+position = Vector2(10210, 764)
+
+[node name="platform29" parent="Platforms8" unique_id=2020965359 instance=ExtResource("4_7tqpe")]
+position = Vector2(10314, 764)
+
+[node name="platform30" parent="Platforms8" unique_id=2062850855 instance=ExtResource("4_7tqpe")]
+position = Vector2(10418, 764)
+
+[node name="platform31" parent="Platforms8" unique_id=955529422 instance=ExtResource("4_7tqpe")]
+position = Vector2(10514, 764)
+
+[node name="platform32" parent="Platforms8" unique_id=750006694 instance=ExtResource("4_7tqpe")]
+position = Vector2(10618, 764)
+
+[node name="platform33" parent="Platforms8" unique_id=1575298627 instance=ExtResource("4_7tqpe")]
+position = Vector2(10722, 764)
+
+[node name="platform34" parent="Platforms8" unique_id=1068557764 instance=ExtResource("4_7tqpe")]
+position = Vector2(10826, 764)
+
+[node name="platform12" parent="Platforms8" unique_id=1470587544 instance=ExtResource("4_7tqpe")]
+position = Vector2(4978, 556)
+
+[node name="platform13" parent="Platforms8" unique_id=1385115719 instance=ExtResource("4_7tqpe")]
+position = Vector2(5078, 556)
+
+[node name="platform14" parent="Platforms8" unique_id=1442404605 instance=ExtResource("4_7tqpe")]
+position = Vector2(5078, 556)
+
+[node name="Spikes8" type="Node2D" parent="." unique_id=1687801947]
+position = Vector2(83102, 0)
+
+[node name="spike10" parent="Spikes8" unique_id=124668936 instance=ExtResource("2_7tqpe")]
+position = Vector2(1626, 764)
+
+[node name="spike8" parent="Spikes8" unique_id=272266610 instance=ExtResource("2_7tqpe")]
+position = Vector2(1618, 276)
+rotation = -3.1415927
+
+[node name="spike2" parent="Spikes8" unique_id=772905503 instance=ExtResource("2_7tqpe")]
+position = Vector2(2731, 765)
+
+[node name="spike3" parent="Spikes8" unique_id=638795158 instance=ExtResource("2_7tqpe")]
+position = Vector2(2831, 765)
+
+[node name="spike9" parent="Spikes8" unique_id=1413916632 instance=ExtResource("2_7tqpe")]
+position = Vector2(3434, 764)
+
+[node name="spike4" parent="Spikes8" unique_id=693040505 instance=ExtResource("2_7tqpe")]
+position = Vector2(5231, 765)
+
+[node name="spike11" parent="Spikes8" unique_id=885922090 instance=ExtResource("2_7tqpe")]
+position = Vector2(6042, 764)
+
+[node name="spike12" parent="Spikes8" unique_id=1015786619 instance=ExtResource("2_7tqpe")]
+position = Vector2(6850, 764)
+
+[node name="spike13" parent="Spikes8" unique_id=301498565 instance=ExtResource("2_7tqpe")]
+position = Vector2(8242, 764)
+
+[node name="spike18" parent="Spikes8" unique_id=1872999083 instance=ExtResource("2_7tqpe")]
+position = Vector2(12402, 764)
+
+[node name="spike19" parent="Spikes8" unique_id=29478276 instance=ExtResource("2_7tqpe")]
+position = Vector2(12466, 764)
+
+[node name="spike20" parent="Spikes8" unique_id=1449428994 instance=ExtResource("2_7tqpe")]
+position = Vector2(12538, 764)
+
+[node name="spike44" parent="Spikes8" unique_id=1849545298 instance=ExtResource("2_7tqpe")]
+position = Vector2(12604, 764)
+
+[node name="spike45" parent="Spikes8" unique_id=351768536 instance=ExtResource("2_7tqpe")]
+position = Vector2(12668, 764)
+
+[node name="spike46" parent="Spikes8" unique_id=197588249 instance=ExtResource("2_7tqpe")]
+position = Vector2(12740, 764)
+
+[node name="spike47" parent="Spikes8" unique_id=127173390 instance=ExtResource("2_7tqpe")]
+position = Vector2(12812, 764)
+
+[node name="spike48" parent="Spikes8" unique_id=1856024622 instance=ExtResource("2_7tqpe")]
+position = Vector2(12876, 764)
+
+[node name="spike49" parent="Spikes8" unique_id=677876475 instance=ExtResource("2_7tqpe")]
+position = Vector2(12948, 764)
+
+[node name="spike50" parent="Spikes8" unique_id=1352141506 instance=ExtResource("2_7tqpe")]
+position = Vector2(13014, 764)
+
+[node name="spike51" parent="Spikes8" unique_id=1313335426 instance=ExtResource("2_7tqpe")]
+position = Vector2(13078, 764)
+
+[node name="spike52" parent="Spikes8" unique_id=1700798501 instance=ExtResource("2_7tqpe")]
+position = Vector2(13150, 764)
+
+[node name="spike53" parent="Spikes8" unique_id=1042250625 instance=ExtResource("2_7tqpe")]
+position = Vector2(13216, 764)
+
+[node name="spike54" parent="Spikes8" unique_id=988481312 instance=ExtResource("2_7tqpe")]
+position = Vector2(13280, 764)
+
+[node name="spike55" parent="Spikes8" unique_id=231409979 instance=ExtResource("2_7tqpe")]
+position = Vector2(13352, 764)
+
+[node name="spike56" parent="Spikes8" unique_id=1853984350 instance=ExtResource("2_7tqpe")]
+position = Vector2(13415, 764)
+
+[node name="spike57" parent="Spikes8" unique_id=639299139 instance=ExtResource("2_7tqpe")]
+position = Vector2(13479, 764)
+
+[node name="spike58" parent="Spikes8" unique_id=2139355090 instance=ExtResource("2_7tqpe")]
+position = Vector2(13551, 764)
+
+[node name="spike59" parent="Spikes8" unique_id=360739562 instance=ExtResource("2_7tqpe")]
+position = Vector2(13632, 764)
+
+[node name="spike60" parent="Spikes8" unique_id=1463306737 instance=ExtResource("2_7tqpe")]
+position = Vector2(13696, 764)
+
+[node name="spike61" parent="Spikes8" unique_id=1160279629 instance=ExtResource("2_7tqpe")]
+position = Vector2(13768, 764)
+
+[node name="spike21" parent="Spikes8" unique_id=1078586759 instance=ExtResource("2_7tqpe")]
+position = Vector2(10922, 764)
+
+[node name="spike22" parent="Spikes8" unique_id=173838536 instance=ExtResource("2_7tqpe")]
+position = Vector2(10986, 764)
+
+[node name="spike23" parent="Spikes8" unique_id=316658978 instance=ExtResource("2_7tqpe")]
+position = Vector2(11058, 764)
+
+[node name="spike30" parent="Spikes8" unique_id=1386544146 instance=ExtResource("2_7tqpe")]
+position = Vector2(11330, 512)
+
+[node name="spike31" parent="Spikes8" unique_id=666693986 instance=ExtResource("2_7tqpe")]
+position = Vector2(11426, 512)
+
+[node name="spike24" parent="Spikes8" unique_id=1977471006 instance=ExtResource("2_7tqpe")]
+position = Vector2(10002, 764)
+
+[node name="spike29" parent="Spikes8" unique_id=1031627009 instance=ExtResource("2_7tqpe")]
+position = Vector2(10515, 664)
+
+[node name="spike14" parent="Spikes8" unique_id=836680375 instance=ExtResource("2_7tqpe")]
+position = Vector2(8338, 764)
+
+[node name="spike17" parent="Spikes8" unique_id=1318355451 instance=ExtResource("2_7tqpe")]
+position = Vector2(9330, 764)
+
+[node name="spike15" parent="Spikes8" unique_id=1866123465 instance=ExtResource("2_7tqpe")]
+position = Vector2(8234, 196)
+rotation = -3.1415927
+
+[node name="spike16" parent="Spikes8" unique_id=281073612 instance=ExtResource("2_7tqpe")]
+position = Vector2(8338, 196)
+rotation = -3.1415927
+
+[node name="spike36" parent="Spikes8" unique_id=1266218983 instance=ExtResource("2_7tqpe")]
+position = Vector2(4650, 92)
+rotation = -3.1415927
+
+[node name="spike37" parent="Spikes8" unique_id=677295303 instance=ExtResource("2_7tqpe")]
+position = Vector2(4754, 92)
+rotation = -3.1415927
+
+[node name="spike38" parent="Spikes8" unique_id=307713477 instance=ExtResource("2_7tqpe")]
+position = Vector2(4274, 92)
+rotation = -3.1415927
+
+[node name="spike39" parent="Spikes8" unique_id=805446987 instance=ExtResource("2_7tqpe")]
+position = Vector2(4378, 92)
+rotation = -3.1415927
+
+[node name="spike40" parent="Spikes8" unique_id=660400092 instance=ExtResource("2_7tqpe")]
+position = Vector2(3898, 100)
+rotation = -3.1415927
+
+[node name="spike41" parent="Spikes8" unique_id=1672920017 instance=ExtResource("2_7tqpe")]
+position = Vector2(4002, 100)
+rotation = -3.1415927
+
+[node name="spike42" parent="Spikes8" unique_id=965870074 instance=ExtResource("2_7tqpe")]
+position = Vector2(3522, 100)
+rotation = -3.1415927
+
+[node name="spike43" parent="Spikes8" unique_id=2126902106 instance=ExtResource("2_7tqpe")]
+position = Vector2(3626, 100)
+rotation = -3.1415927
+
+[node name="spike34" parent="Spikes8" unique_id=1939500022 instance=ExtResource("2_7tqpe")]
+position = Vector2(6042, 180)
+rotation = -3.1415927
+
+[node name="spike35" parent="Spikes8" unique_id=1124767933 instance=ExtResource("2_7tqpe")]
+position = Vector2(6842, 180)
+rotation = -3.1415927
+
+[node name="spike32" parent="Spikes8" unique_id=1886828017 instance=ExtResource("2_7tqpe")]
+position = Vector2(9354, 188)
+rotation = -3.1415927
+
+[node name="spike33" parent="Spikes8" unique_id=1470170798 instance=ExtResource("2_7tqpe")]
+position = Vector2(9458, 188)
+rotation = -3.1415927
+
+[node name="spike25" parent="Spikes8" unique_id=51364648 instance=ExtResource("2_7tqpe")]
+position = Vector2(11258, 100)
+rotation = -3.1415927
+
+[node name="spike26" parent="Spikes8" unique_id=2027637987 instance=ExtResource("2_7tqpe")]
+position = Vector2(11362, 100)
+rotation = -3.1415927
+
+[node name="spike27" parent="Spikes8" unique_id=1493178292 instance=ExtResource("2_7tqpe")]
+position = Vector2(11466, 100)
+rotation = -3.1415927
+
+[node name="spike28" parent="Spikes8" unique_id=1096535317 instance=ExtResource("2_7tqpe")]
+position = Vector2(11570, 100)
+rotation = -3.1415927
+
+[node name="spike5" parent="Spikes8" unique_id=523592029 instance=ExtResource("2_7tqpe")]
+position = Vector2(4931, 765)
+
+[node name="spike6" parent="Spikes8" unique_id=358271308 instance=ExtResource("2_7tqpe")]
+position = Vector2(5131, 765)
+
+[node name="spike7" parent="Spikes8" unique_id=1467181568 instance=ExtResource("2_7tqpe")]
+position = Vector2(5031, 765)
+
+[node name="Start" type="Marker2D" parent="." unique_id=2004783089]
+position = Vector2(703, 717)
+
+[node name="End" type="Marker2D" parent="." unique_id=845469495]
+position = Vector2(95368, 631)
+
+[node name="Gd" type="Sprite2D" parent="." unique_id=1750663750]
+position = Vector2(95489, 358)
+texture = ExtResource("7_274vf")
+
+[node name="Area2D" type="Area2D" parent="Gd" unique_id=390254411]
+position = Vector2(-551, 0)
+script = SubResource("GDScript_274vf")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Gd/Area2D" unique_id=62932895]
+stream = ExtResource("8_k38yy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gd/Area2D" unique_id=190121427]
+position = Vector2(-864, 1)
+shape = SubResource("RectangleShape2D_274vf")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="level_length" to="." method="_on_level_length_timeout"]

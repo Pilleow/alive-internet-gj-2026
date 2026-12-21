@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://32tfllnbng4g"]
+
+[ext_resource type="Script" uid="uid://civktyjswa4u7" path="res://objects/staticPrefabs/blockade.gd" id="1_1vy25"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jklch"]
+size = Vector2(9, 148)
+
+[node name="Blockade11" type="StaticBody2D" unique_id=479731364]
+script = ExtResource("1_1vy25")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1933390097]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_jklch")
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=200958610]
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 50.0
+color = Color(0.2847639, 0.29775608, 0.34666047, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1134135139]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 6.0
+offset_bottom = 50.0
+color = Color(0.38039038, 0.39699984, 0.45504516, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=25197329]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 50.0
+color = Color(0.7007, 0.7191799, 0.77, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=1918171275]
+offset_left = -4.0
+offset_top = 30.0
+offset_right = 5.0
+offset_bottom = 36.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="." unique_id=168197822]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 4.0
+color = Color(0.5294951, 0.5468256, 0.61114186, 1)

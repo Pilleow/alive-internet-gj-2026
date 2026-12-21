@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c06jdt1gt1qio" path="res://core/game.gd" id="1_game"]
 [ext_resource type="PackedScene" uid="uid://djgq2f3452f4k" path="res://ui/main_menu/main_menu.tscn" id="2_menu"]
 [ext_resource type="PackedScene" uid="uid://bixofj62ri0lp" path="res://ui/win_screen/win_screen.tscn" id="3_win"]
-[ext_resource type="PackedScene" uid="uid://bwms6lwj3lg5v" path="res://ui/input_tutorial_screen/input_tutorial_screen.tscn" id="4_gjr3k"]
+[ext_resource type="PackedScene" uid="uid://ufrt27xgrxu4" path="res://objects/map/tutorial_level.tscn" id="4_gjr3k"]
 [ext_resource type="PackedScene" uid="uid://cydatjb5nlfxc" path="res://ui/pause_menu/pause_menu.tscn" id="5_pause"]
 [ext_resource type="PackedScene" uid="uid://bjmf37tqldqly" path="res://ui/lose_screen/lose_screen.tscn" id="6_lose"]
 [ext_resource type="PackedScene" uid="uid://cgp7xhuh5egib" path="res://levels/level_1.tscn" id="7_example_level"]

@@ -40,19 +40,21 @@ render_target_update_mode = 4
 position = Vector2(1100.7874, 1728.6241)
 rotation = -0.34906572
 scale = Vector2(0.23505762, 0.23505765)
+canLeave = false
 
 [node name="Screen" type="Sprite2D" parent="Hand/Frame/screenMask" unique_id=973083023]
-position = Vector2(-2290.3545, -931.5206)
+position = Vector2(-2048.2874, -924.90686)
 scale = Vector2(2.82, 2.82)
 texture = SubResource("ViewportTexture_fb8o5")
 
 [node name="Hint" type="RichTextLabel" parent="Hand/Frame" unique_id=70561062]
-offset_left = -15452.314
-offset_top = -9078.517
-offset_right = -12606.984
-offset_bottom = -8704.517
+offset_left = -14884.403
+offset_top = -5974.3384
+offset_right = -12039.073
+offset_bottom = -5600.3384
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 64
 theme_override_font_sizes/normal_font_size = 164
 bbcode_enabled = true
 text = "[color=#FFD700]Space [/color]   Jump"
+horizontal_alignment = 1

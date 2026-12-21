@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://7juv8q8f86l8"
-path="res://.godot/imported/AveriaLibre-LightItalic.ttf-7088c0084c8d952234f9e352d2fdca08.fontdata"
+uid="uid://be6wvqv2600ss"
+path="res://.godot/imported/pusab.otf-7c1d155316276b9a7296d1e8df62f2b8.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/AveriaLibre-LightItalic.ttf"
-dest_files=["res://.godot/imported/AveriaLibre-LightItalic.ttf-7088c0084c8d952234f9e352d2fdca08.fontdata"]
+source_file="res://assets/fonts/pusab.otf"
+dest_files=["res://.godot/imported/pusab.otf-7c1d155316276b9a7296d1e8df62f2b8.fontdata"]
 
 [params]
 

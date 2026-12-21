@@ -15,6 +15,15 @@ signal level_failed(reason: FAIL_REASON)
 signal time_left_incremented
 
 @warning_ignore("unused_signal")
+signal disable_phone
+
+@warning_ignore("unused_signal")
+signal enable_phone
+
+@warning_ignore("unused_signal")
+signal tablet_finished
+
+@warning_ignore("unused_signal")
 signal level_completed
 
 @warning_ignore("unused_signal")

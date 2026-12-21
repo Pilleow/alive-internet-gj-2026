@@ -81,4 +81,5 @@ func hide_tablet() -> void:
 	Audio.clear_music_low_pass()
 	tablet_state = STATES.HIDDEN
 	transition_time = 0.0
+	Events.tablet_finished.emit()
 	_stop_level()

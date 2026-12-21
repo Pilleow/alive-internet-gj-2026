@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-@export_range(0.5, 5.0) var decay: float = 3.0
+@export_range(0.5, 5.0) var decay: float = 4.0
 
 @onready var pbar = $ProgressBar
 @export var tablet: Tablet

@@ -12,7 +12,7 @@ const REELS_DIR := "res://assets/reels/"
 @export var tablet: Tablet
 @export var phone_state := STATES.HIDDEN
 @export var scroll_speed := 0.5
-@export var attention_increase := 3.0
+@export var attention_increase := 5.0
 
 @onready var hudHint := $HudHint
 @onready var hand := $Hand
@@ -27,6 +27,7 @@ var scroll_time := 1.1
 
 var reel_paths: Array[String] = []
 var bag: Array = []
+var disabled := false
 var last_path := ""
 
 
@@ -45,6 +46,17 @@ func _ready() -> void:
 	Events.attention_span_depleted.connect(_on_attention_span_depleted)
 	Events.level_completed.connect(hide)
 	Events.level_failed.connect(func(_reason): hide())
+	Events.enable_phone.connect(_enable)
+	Events.disable_phone.connect(_disable)
+
+func _enable():
+	disabled = false
+	$HudHint.show()
+
+func _disable():
+	disabled = true
+	hide_phone()
+	$HudHint.hide()
 
 func _on_attention_span_depleted():
 	hide_phone()
@@ -84,6 +96,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if disabled:
+		return
 	if tablet.tablet_state == Tablet.STATES.HIDDEN:
 		if event.is_action_pressed("open_phone") and phone_state == STATES.HIDDEN:
 			show_phone()

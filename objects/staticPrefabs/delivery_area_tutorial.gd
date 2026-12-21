@@ -4,6 +4,7 @@ extends Area2D
 @onready var progressbar: ProgressBar = $CanvasLayer/ProgressBar
 var car: Node2D = null
 @export var active := true
+@export var sound := true
 
 
 func _ready() -> void:
@@ -58,7 +59,7 @@ func _on_timer_timeout() -> void:
 	$Zone.hide()
 	$Box.show()
 	$CanvasLayer/ProgressBar.hide()
-	if not $Pedestrian.runover:
+	if not $Pedestrian.runover and sound:
 		$AudioStreamPlayer2D.play()
 	remove_from_group("deliveryArea")
 	Events.delivery_completed.emit()

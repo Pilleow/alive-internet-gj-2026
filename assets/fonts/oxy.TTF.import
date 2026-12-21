@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://16hqkqdpwdqu"
-path="res://.godot/imported/AveriaLibre-Bold.ttf-e6b6ad821e235d85f7dc08fecfe025fb.fontdata"
+uid="uid://jss24bq4djh3"
+path="res://.godot/imported/oxy.TTF-cf3fbc01a92d17002d4e7551bfaa9068.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/AveriaLibre-Bold.ttf"
-dest_files=["res://.godot/imported/AveriaLibre-Bold.ttf-e6b6ad821e235d85f7dc08fecfe025fb.fontdata"]
+source_file="res://assets/fonts/oxy.TTF"
+dest_files=["res://.godot/imported/oxy.TTF-cf3fbc01a92d17002d4e7551bfaa9068.fontdata"]
 
 [params]
 

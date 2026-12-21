@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://db1h7tdgfaxj" path="res://levels/level.gd" id="1_jirdo"]
 [ext_resource type="PackedScene" uid="uid://ivw0vyf0t4d8" path="res://objects/player/car.tscn" id="2_bt44k"]
-[ext_resource type="AudioStream" uid="uid://c767ljqoavj7p" path="res://assets/music/main_theme_auchan.wav" id="2_gwceb"]
+[ext_resource type="AudioStream" uid="uid://bc6ars2e1nnb8" path="res://assets/music/main_theme.wav" id="2_n46q3"]
 [ext_resource type="PackedScene" uid="uid://dav8b0v1ckyy0" path="res://objects/map/map.tscn" id="4_kx6l7"]
 [ext_resource type="Script" uid="uid://b5hin1mtfba1v" path="res://objects/pedestrian/pedestrian_path.gd" id="7_l53as"]
 
@@ -50,7 +50,7 @@ point_count = 17
 
 [node name="Level" type="Node2D" unique_id=1114048198]
 script = ExtResource("1_jirdo")
-music = ExtResource("2_gwceb")
+music = ExtResource("2_n46q3")
 
 [node name="Map" parent="." unique_id=1414994076 instance=ExtResource("4_kx6l7")]
 
