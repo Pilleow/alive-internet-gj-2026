@@ -330,6 +330,12 @@ rotation = 1.5707964
 scale = Vector2(5, 5)
 texture = ExtResource("1_2n8ly")
 
+[node name="Road36" type="Sprite2D" parent="Objects/Road" unique_id=1073474741]
+position = Vector2(297, 606)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+texture = ExtResource("1_2n8ly")
+
 [node name="Road33" type="Sprite2D" parent="Objects/Road" unique_id=1672082928]
 position = Vector2(777, 606)
 rotation = 1.5707964
@@ -734,6 +740,24 @@ position = Vector2(715, 1366)
 
 [node name="Tree19" parent="Objects/Trees" unique_id=1979213340 instance=ExtResource("1_jklch")]
 position = Vector2(522, 1319)
+
+[node name="Tree36" parent="Objects/Trees" unique_id=1775846587 instance=ExtResource("1_jklch")]
+position = Vector2(267, 920)
+
+[node name="Tree40" parent="Objects/Trees" unique_id=1752411139 instance=ExtResource("1_jklch")]
+position = Vector2(384, 742)
+
+[node name="Tree41" parent="Objects/Trees" unique_id=899246838 instance=ExtResource("1_jklch")]
+position = Vector2(305, 519)
+
+[node name="Tree42" parent="Objects/Trees" unique_id=331871108 instance=ExtResource("1_jklch")]
+position = Vector2(244, 1720)
+
+[node name="Tree43" parent="Objects/Trees" unique_id=283461288 instance=ExtResource("1_jklch")]
+position = Vector2(361, 1542)
+
+[node name="Tree252" parent="Objects/Trees" unique_id=783401511 instance=ExtResource("1_jklch")]
+position = Vector2(282, 1319)
 
 [node name="Tree20" parent="Objects/Trees" unique_id=203496330 instance=ExtResource("1_jklch")]
 position = Vector2(1929, 2049)
