@@ -22,6 +22,16 @@
 script/source = "extends Node2D
 
 
+func _ready():
+	Events.police_penalizes_player.connect(_on_penalty)
+
+
+func _on_penalty():
+	if $Car.find_child(\"PolicePenalty\").penalties >= 2:
+		$PoliceCamera.queue_free()
+		$PoliceCameraHint.show()
+
+
 func _process(delta: float) -> void:
 	Audio.set_music_low_pass(Audio.menu_low_pass)
 "
@@ -193,7 +203,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 3.25208, 4.07, 9.45, 9.94, 12.25, 12.95632, 15.766666),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": ["Now, I'll give you a little secret, but don't tell our manager.", "", "If you get extremely tired of driving around, as indicated by the attention span down here,", "", "...you can take out your phone and start scrolling. (just kidding please don't do it in real life)", "", "But don't get caught by the cameras, or else they will report it.", ""]
+"values": ["Now, I'll give you a little secret, but don't tell our manager.", "", "If you get extremely tired of driving around, as indicated by the attention span down here,", "", "...you can pull out your phone and start scrolling. (just kidding please don't do it in real life)", "", "But don't get caught by the cameras, or else they will report it.", ""]
 }
 
 [sub_resource type="Animation" id="Animation_giact"]
@@ -2264,5 +2274,13 @@ texture = ExtResource("18_mv8me")
 root_node = NodePath("../../Point2")
 libraries/ = SubResource("AnimationLibrary_el01p")
 autoplay = &"welcome"
+
+[node name="PoliceCameraHint" type="Label" parent="." unique_id=332679283]
+visible = false
+offset_left = 4439.0
+offset_top = 1102.0
+offset_right = 4764.0
+offset_bottom = 1131.0
+text = "okay you get it atp move on"
 
 [editable path="Car"]
